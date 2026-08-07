@@ -46,8 +46,7 @@ export default function LivePreviewPage() {
     borderStyleKey,
   } = useSession();
 
-  // Guard: halaman ini butuh sesi yang sudah dibuat (template + source + sessionId).
-  // Kalau user landing langsung di sini (refresh/URL manual), tendang balik ke awal.
+  // Guard
   useEffect(() => {
     if (!template || !source || !sessionId) {
       navigate("/template", { replace: true });
@@ -63,7 +62,6 @@ export default function LivePreviewPage() {
       setProgress(p);
       return p;
     } catch {
-      // Non-fatal — indikator slot cuma informatif, jangan blocking halaman.
       return null;
     }
   }
@@ -97,6 +95,7 @@ export default function LivePreviewPage() {
           slotAspect={
             template.slot_layout[0] ? `${template.slot_layout[0].width} / ${template.slot_layout[0].height}` : "4 / 3"
           }
+          onBack={() => navigate("/customize")}
           onProceed={(deviceId, duration) => {
             setCameraDeviceId(deviceId);
             setCountdownDuration(duration);
@@ -108,6 +107,7 @@ export default function LivePreviewPage() {
           sessionId={sessionId}
           slotTotal={progress?.slot_total ?? template.slot_count}
           onProgressChange={setProgress}
+          onBack={() => navigate("/customize")}
           onAllSlotsFilled={async () => {
             await api.compositeSession(sessionId);
             navigate("/review");
@@ -119,7 +119,7 @@ export default function LivePreviewPage() {
 }
 
 // ---------------------------------------------------------------------------
-// Jalur Kamera: live preview + device picker + pilih durasi countdown.
+// CameraCapture
 // ---------------------------------------------------------------------------
 
 interface CameraCaptureProps {
@@ -127,10 +127,12 @@ interface CameraCaptureProps {
   savedDeviceId: string | null;
   borderStyleKey: string | null;
   slotAspect: string;
+  onBack: () => void;
   onProceed: (deviceId: string, duration: 3 | 5) => void;
 }
 
-function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onProceed }: CameraCaptureProps) {
+function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onBack, onProceed }: CameraCaptureProps) {
+  // ... (kode ref & state tetap sama) ...
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
@@ -159,7 +161,6 @@ function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onProceed }:
       }
       setIsReady(true);
 
-      // Baru bisa dapat label device (izin browser) setelah getUserMedia sukses.
       const list = await navigator.mediaDevices.enumerateDevices();
       const videoInputs = list.filter((d) => d.kind === "videoinput");
       setDevices(videoInputs);
@@ -242,35 +243,42 @@ function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onProceed }:
             className={`${styles.durationButton} ${duration === d ? styles.durationButtonActive : ""}`}
             onClick={() => setDuration(d)}
           >
-            {d} detik
+            {d} Detik
           </button>
         ))}
       </div>
 
-      <button
-        type="button"
-        className={styles.cta}
-        disabled={!isReady || !selectedDeviceId}
-        onClick={() => selectedDeviceId && onProceed(selectedDeviceId, duration)}
-      >
-        Ambil gambar
-      </button>
+      {/* CTA Bar dengan tombol Kembali & Ambil Gambar */}
+      <div className={styles.ctaBar}>
+        <button type="button" className={styles.backButton} onClick={onBack}>
+          Kembali
+        </button>
+        <button
+          type="button"
+          className={styles.cta}
+          disabled={!isReady || !selectedDeviceId}
+          onClick={() => selectedDeviceId && onProceed(selectedDeviceId, duration)}
+        >
+          Ambil gambar
+        </button>
+      </div>
     </div>
   );
 }
 
 // ---------------------------------------------------------------------------
-// Jalur Galeri: upload file per slot, tanpa Countdown, langsung ke /review.
+// GalleryUpload
 // ---------------------------------------------------------------------------
 
 interface GalleryUploadProps {
   sessionId: number;
   slotTotal: number;
   onProgressChange: (progress: SessionProgress) => void;
+  onBack: () => void;
   onAllSlotsFilled: () => void;
 }
 
-function GalleryUpload({ sessionId, slotTotal, onProgressChange, onAllSlotsFilled }: GalleryUploadProps) {
+function GalleryUpload({ sessionId, slotTotal, onProgressChange, onBack, onAllSlotsFilled }: GalleryUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previews, setPreviews] = useState<UploadedPreview[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -278,7 +286,7 @@ function GalleryUpload({ sessionId, slotTotal, onProgressChange, onAllSlotsFille
 
   async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    e.target.value = ""; // reset input supaya bisa pilih file yang sama lagi kalau perlu
+    e.target.value = "";
     if (!file) return;
 
     setErrorMessage("");
@@ -323,14 +331,20 @@ function GalleryUpload({ sessionId, slotTotal, onProgressChange, onAllSlotsFille
         disabled={uploading || remainingSlots === 0}
       />
 
-      <button
-        type="button"
-        className={styles.cta}
-        disabled={uploading || remainingSlots === 0}
-        onClick={() => fileInputRef.current?.click()}
-      >
-        {uploading ? "Mengunggah..." : `Pilih foto (${remainingSlots} lagi)`}
-      </button>
+      {/* CTA Bar dengan tombol Kembali & Pilih Foto */}
+      <div className={styles.ctaBar}>
+        <button type="button" className={styles.backButton} onClick={onBack}>
+          Kembali
+        </button>
+        <button
+          type="button"
+          className={styles.cta}
+          disabled={uploading || remainingSlots === 0}
+          onClick={() => fileInputRef.current?.click()}
+        >
+          {uploading ? "Mengunggah..." : `Pilih foto (${remainingSlots} lagi)`}
+        </button>
+      </div>
     </div>
   );
 }

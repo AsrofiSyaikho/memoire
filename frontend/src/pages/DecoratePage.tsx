@@ -15,7 +15,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import { useSession } from "../context/SessionContext";
-import { EMOJI_LIST, STICKERS, renderDecorationGlyph, type DecorationItem } from "../decorations/catalog";
+import {
+  EMOJI_LIST,
+  STICKERS,
+  getBorderStyleFooterRatio,
+  renderDecorationGlyph,
+  type DecorationItem,
+} from "../decorations/catalog";
 import DecorationEditor from "../components/DecorationEditor";
 import styles from "./DecoratePage.module.css";
 
@@ -27,7 +33,7 @@ function createId(): string {
 
 export default function DecoratePage() {
   const navigate = useNavigate();
-  const { template, sessionId } = useSession();
+  const { template, sessionId, borderStyleKey } = useSession();
 
   const [decorations, setDecorations] = useState<DecorationItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -38,6 +44,11 @@ export default function DecoratePage() {
     navigate("/review", { replace: true });
     return null;
   }
+
+  const lastSlot = template.slot_layout[template.slot_layout.length - 1];
+  const footerRatio = getBorderStyleFooterRatio(borderStyleKey);
+  const footerHeightPx = lastSlot ? Math.round(lastSlot.height * footerRatio) : 0;
+  const decorateCanvasHeight = template.canvas_height + footerHeightPx;
 
   function addDecoration(patch: Pick<DecorationItem, "type" | "key" | "char">) {
     const jitterX = ((decorations.length % 3) - 1) * 0.06;
@@ -80,7 +91,7 @@ export default function DecoratePage() {
       <div className={styles.canvasWrap}>
         <DecorationEditor
           canvasWidth={template.canvas_width}
-          canvasHeight={template.canvas_height}
+          canvasHeight={decorateCanvasHeight}
           background={
             <img
               src={api.getSessionDownloadUrl(sessionId)}

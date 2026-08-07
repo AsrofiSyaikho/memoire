@@ -2,7 +2,12 @@
 // decorations/catalog.ts) jadi buffer PNG siap di-composite lewat sharp.
 // Dipakai oleh processing/pipeline.ts.
 import sharp from "sharp";
-import { buildDecorationsSvg, getBorderStylePath, type DecorationItem } from "./catalog";
+import {
+  buildDecorationsSvg,
+  getBorderStylePath,
+  isBorderStrokeVisible,
+  type DecorationItem,
+} from "./catalog";
 
 const INK = "#1a1a1a";
 
@@ -47,15 +52,14 @@ export async function applyBorderToSlot(
   const path = getBorderStylePath(borderStyleKey, slotWidth, slotHeight);
   if (!path) return photoBuffer;
 
+  const strokeVisible = isBorderStrokeVisible(borderStyleKey);
   const strokeWidth = Math.max(4, Math.min(slotWidth, slotHeight) * 0.025);
 
   const maskSvg = `<svg width="${slotWidth}" height="${slotHeight}" viewBox="0 0 ${slotWidth} ${slotHeight}" xmlns="http://www.w3.org/2000/svg"><path d="${path}" fill="#ffffff"/></svg>`;
   const strokeSvg = `<svg width="${slotWidth}" height="${slotHeight}" viewBox="0 0 ${slotWidth} ${slotHeight}" xmlns="http://www.w3.org/2000/svg"><path d="${path}" fill="none" stroke="${INK}" stroke-width="${strokeWidth}"/></svg>`;
 
-  const [maskBuffer, strokeBuffer] = await Promise.all([
-    sharp(Buffer.from(maskSvg)).png().toBuffer(),
-    sharp(Buffer.from(strokeSvg)).png().toBuffer(),
-  ]);
+  const maskBuffer = await sharp(Buffer.from(maskSvg)).png().toBuffer();
+  const strokeBuffer = strokeVisible ? await sharp(Buffer.from(strokeSvg)).png().toBuffer() : null;
 
   // 1) Mask: dest-in blend supaya foto ke-clip persis ke shape (area di luar
   //    shape jadi transparan, akan menampakkan warna dasar canvas krem/putih
@@ -67,8 +71,56 @@ export async function applyBorderToSlot(
     .toBuffer();
 
   // 2) Stroke: gambar garis bingkai di tepi shape yang sama, di atas hasil masking.
-  return sharp(masked)
-    .composite([{ input: strokeBuffer, blend: "over" }])
-    .png()
-    .toBuffer();
+  if (!strokeBuffer) return masked;
+
+  return sharp(masked).composite([{ input: strokeBuffer, blend: "over" }]).png().toBuffer();
+}
+
+/**
+ * Render footer border tambahan yang digambar SEKALI di bawah slot terakhir.
+ * Saat ini dipakai oleh style `polaroid-strip` saja.
+ */
+export async function renderBorderFooterLayer(
+  borderStyleKey: string | null,
+  slotWidth: number,
+  slotHeight: number,
+  footerHeight: number
+): Promise<Buffer | null> {
+  if (!borderStyleKey || footerHeight <= 0) return null;
+  if (borderStyleKey !== "polaroid-strip") return null;
+  const strokeVisible = isBorderStrokeVisible(borderStyleKey);
+
+  const insetSide = Math.min(slotWidth, slotHeight) * 0.05;
+  const strokeWidth = Math.max(4, Math.min(slotWidth, slotHeight) * 0.025);
+  const radius = Math.max(8, Math.min(slotWidth, footerHeight) * 0.2);
+
+  const x0 = insetSide;
+  const x1 = slotWidth - insetSide;
+  const y0 = 0;
+  const y1 = footerHeight;
+
+  const fillPath =
+    `M ${x0} ${y0} ` +
+    `L ${x1} ${y0} ` +
+    `L ${x1} ${y1 - radius} Q ${x1} ${y1} ${x1 - radius} ${y1} ` +
+    `L ${x0 + radius} ${y1} Q ${x0} ${y1} ${x0} ${y1 - radius} Z`;
+
+  // Stroke tanpa garis atas supaya menyatu dengan slot terakhir (tidak double line).
+  const strokePath =
+    `M ${x0} ${y0} ` +
+    `L ${x0} ${y1 - radius} Q ${x0} ${y1} ${x0 + radius} ${y1} ` +
+    `L ${x1 - radius} ${y1} Q ${x1} ${y1} ${x1} ${y1 - radius} ` +
+    `L ${x1} ${y0}`;
+
+  const svg =
+    `<svg width="${slotWidth}" height="${footerHeight}" viewBox="0 0 ${slotWidth} ${footerHeight}" xmlns="http://www.w3.org/2000/svg">` +
+    `<path d="${fillPath}" fill="#FAF7F0"/>` +
+    `${
+      strokeVisible
+        ? `<path d="${strokePath}" fill="none" stroke="${INK}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`
+        : ""
+    }` +
+    `</svg>`;
+
+  return sharp(Buffer.from(svg)).png().toBuffer();
 }

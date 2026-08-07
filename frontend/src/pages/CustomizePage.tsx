@@ -13,7 +13,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSession } from "../context/SessionContext";
-import { BORDER_STYLES, getDefaultBorderStyleKey, isValidBorderStyleKey } from "../decorations/catalog";
+import {
+  BORDER_STYLES,
+  getDefaultBorderStyleKey,
+  getBorderStyleFooterRatio,
+  isValidBorderStyleKey,
+} from "../decorations/catalog";
 import BorderMask from "../components/BorderMask";
 import SourceSelectModal from "../components/SourceSelectModal";
 import styles from "./CustomizePage.module.css";
@@ -46,6 +51,15 @@ export default function CustomizePage() {
     return null;
   }
 
+  const lastSlot = template.slot_layout[template.slot_layout.length - 1];
+  const footerRatio = getBorderStyleFooterRatio(borderStyleKey);
+  const footerHeightPx = lastSlot ? Math.round(lastSlot.height * footerRatio) : 0;
+  const previewCanvasHeight = template.canvas_height + footerHeightPx;
+  const selectedStyle = borderStyleKey
+    ? BORDER_STYLES.find((s) => s.key === borderStyleKey)
+    : undefined;
+  const footerStrokeVisible = selectedStyle?.strokeVisible ?? true;
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -58,7 +72,7 @@ export default function CustomizePage() {
 
       <div
         className={styles.canvasWrap}
-        style={{ aspectRatio: `${template.canvas_width} / ${template.canvas_height}` }}
+        style={{ aspectRatio: `${template.canvas_width} / ${previewCanvasHeight}` }}
       >
         {template.slot_layout.map((slot, index) => (
           <div
@@ -66,9 +80,9 @@ export default function CustomizePage() {
             className={styles.slotPlaceholder}
             style={{
               left: `${(slot.x / template.canvas_width) * 100}%`,
-              top: `${(slot.y / template.canvas_height) * 100}%`,
+              top: `${(slot.y / previewCanvasHeight) * 100}%`,
               width: `${(slot.width / template.canvas_width) * 100}%`,
-              height: `${(slot.height / template.canvas_height) * 100}%`,
+              height: `${(slot.height / previewCanvasHeight) * 100}%`,
             }}
           >
             <BorderMask borderStyleKey={borderStyleKey}>
@@ -78,6 +92,18 @@ export default function CustomizePage() {
             </BorderMask>
           </div>
         ))}
+
+        {lastSlot && footerHeightPx > 0 && (
+          <div
+            className={`${styles.singleFooter} ${!footerStrokeVisible ? styles.singleFooterNoStroke : ""}`}
+            style={{
+              left: `${(lastSlot.x / template.canvas_width) * 100}%`,
+              top: `${((lastSlot.y + lastSlot.height) / previewCanvasHeight) * 100}%`,
+              width: `${(lastSlot.width / template.canvas_width) * 100}%`,
+              height: `${(footerHeightPx / previewCanvasHeight) * 100}%`,
+            }}
+          />
+        )}
       </div>
 
       <section className={styles.panel}>
@@ -102,11 +128,14 @@ export default function CustomizePage() {
         </div>
       </section>
 
-      <div className={styles.ctaBar}>
-        <button type="button" className={styles.cta} onClick={() => setModalOpen(true)}>
-          Lanjut →
-        </button>
-      </div>
+          <div className={styles.ctaBar}>
+      <button type="button" className={styles.backButton} onClick={() => navigate("/template")}>
+        Kembali
+      </button>
+      <button type="button" className={styles.cta} onClick={() => setModalOpen(true)}>
+        Lanjut
+      </button>
+    </div>
 
       {modalOpen && <SourceSelectModal template={template} onClose={() => setModalOpen(false)} />}
     </div>

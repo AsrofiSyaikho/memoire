@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .previewImage {
@@ -80,6 +80,73 @@
   cursor: pointer;
 }
 
+/* ---------- Top Actions (Sejajar Kesamping) ---------- */
+
+.topActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.retakeButton {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ink-black, #000);
+  background: #ffffff;
+  border: 3px solid var(--color-ink-black, #000);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  /* Menggunakan drop-shadow agar mengikuti lekukan border secara penuh tanpa celah */
+  filter: drop-shadow(4px 4px 0 var(--color-ink-black, #000));
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.retakeButton:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  filter: drop-shadow(5px 5px 0 var(--color-ink-black, #000));
+}
+
+.retakeButton:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  filter: drop-shadow(2px 2px 0 var(--color-ink-black, #000));
+}
+
+.retakeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.decorateButton {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ink-black, #000);
+  background: var(--color-sun-yellow);
+  border: 3px solid var(--color-ink-black, #000);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  filter: drop-shadow(4px 4px 0 var(--color-ink-black, #000));
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.decorateButton:hover {
+  transform: translate(-1px, -1px);
+  filter: drop-shadow(5px 5px 0 var(--color-ink-black, #000));
+}
+
+.decorateButton:active {
+  transform: translate(2px, 2px);
+  filter: drop-shadow(2px 2px 0 var(--color-ink-black, #000));
+}
+
+/* ---------- Save Actions & Bottom Buttons ---------- */
+
 .actions {
   width: 100%;
   max-width: 420px;
@@ -87,22 +154,6 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
-}
-
-.retakeButton {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14px;
-  padding: 10px 22px;
-  background: #fff;
-  border: 3px solid var(--color-ink-black);
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.retakeButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .saveActions {
@@ -151,39 +202,25 @@
 
 .secondaryButton {
   width: 100%;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--color-ink-black);
   background: var(--color-teal-bright);
   border: 3px solid var(--color-ink-black);
   border-radius: 12px;
   padding: 12px 20px;
   cursor: pointer;
-}
-
-/* [F9 v2, baru] Tombol opsional ke DecoratePage — dark yellow/pop, biar
-   kelihatan beda dari tombol aksi utama (simpan/download/selesai) di bawahnya. */
-.decorateButton {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--color-ink-black);
-  background: var(--color-sun-yellow);
-  border: 3px solid var(--color-ink-black);
-  border-radius: 999px;
-  padding: 10px 24px;
-  cursor: pointer;
   box-shadow: 4px 4px 0 var(--color-ink-black);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
-.decorateButton:hover {
+.secondaryButton:hover:not(:disabled) {
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0 var(--color-ink-black);
 }
 
-.decorateButton:active {
+.secondaryButton:active:not(:disabled) {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--color-ink-black);
 }

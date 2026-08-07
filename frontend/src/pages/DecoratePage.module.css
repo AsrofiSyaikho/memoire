@@ -100,8 +100,19 @@
 
 .emojiGrid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
+  /* Gunakan auto-fill/auto-fit agar jumlah kolom menyesuaikan lebar layar */
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Penyesuaian di layar mobile (maksimal 480px) */
+@media (max-width: 480px) {
+  .emojiGrid {
+    grid-template-columns: repeat(4, 1fr); /* Kurangi dari 6 jadi 5 kolom */
+    gap: 6px;
+  }
 }
 
 .emojiButton {
@@ -127,55 +138,58 @@
   margin: 0;
 }
 
+/* ---------- CTA Bar & Buttons ---------- */
+
 .ctaBar {
   width: 100%;
   display: flex;
   justify-content: center;
-  gap: 14px;
+  align-items: center;
+  gap: 16px;
 }
 
+/* Base style untuk kedua tombol agar ukuran & ukurannya persis sama */
+.secondaryButton,
 .cta {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 18px;
   color: var(--color-ink-black);
-  background: var(--color-pink-pop);
   border: 4px solid var(--color-ink-black);
   border-radius: 16px;
-  padding: 14px 36px;
+  padding: 12px 32px;
   cursor: pointer;
   box-shadow: 6px 6px 0 var(--color-ink-black);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
+/* Tombol Batal (Warna Putih) */
+.secondaryButton {
+  background: #ffffff;
+}
+
+/* Tombol Terapkan (Warna Pink Pop) */
+.cta {
+  background: var(--color-pink-pop);
+}
+
+/* Animasi Hover & Active untuk kedua tombol */
+.secondaryButton:hover:not(:disabled),
 .cta:hover:not(:disabled) {
   transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0 var(--color-ink-black);
 }
 
+.secondaryButton:active:not(:disabled),
 .cta:active:not(:disabled) {
   transform: translate(3px, 3px);
   box-shadow: 2px 2px 0 var(--color-ink-black);
 }
 
+/* Disabled State */
+.secondaryButton:disabled,
 .cta:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.secondaryButton {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--color-ink-black);
-  background: #fff;
-  border: 3px solid var(--color-ink-black);
-  border-radius: 14px;
-  padding: 12px 24px;
-  cursor: pointer;
-}
-
-.secondaryButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  box-shadow: 4px 4px 0 var(--color-ink-black);
 }

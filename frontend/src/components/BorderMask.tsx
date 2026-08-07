@@ -27,6 +27,7 @@ export default function BorderMask({ borderStyleKey, children }: BorderMaskProps
   const clipId = useId();
   const style = borderStyleKey ? BORDER_STYLES.find((s) => s.key === borderStyleKey) : undefined;
   const d = style ? style.path(1, 1) : null;
+  const strokeVisible = style?.strokeVisible ?? true;
 
   return (
     <div className={styles.wrap}>
@@ -47,7 +48,7 @@ export default function BorderMask({ borderStyleKey, children }: BorderMaskProps
       {/* Stroke bingkai — path yang SAMA, digambar ulang sebagai outline di
           atas hasil clip. viewBox 0 0 1 1 + non-scaling-stroke supaya lebar
           garis tetap konsisten kelihatan di ukuran box berapa pun. */}
-      {d && (
+      {d && strokeVisible && (
         <svg className={styles.strokeOverlay} viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
           <path d={d} fill="none" stroke="#1a1a1a" strokeWidth={0.018} vectorEffect="non-scaling-stroke" />
         </svg>

@@ -120,8 +120,8 @@ function seedTemplates() {
     $canvas_height: 1760,
     $slot_layout: JSON.stringify([
       { x: 0, y: 0, width: 600, height: 580 },
-      { x: 0, y: 590, width: 600, height: 580 },
-      { x: 0, y: 1180, width: 600, height: 580 },
+      { x: 0, y: 585, width: 600, height: 580 },
+      { x: 0, y: 1170, width: 600, height: 580 },
     ]),
     $frame_asset_path: "assets/frames/vertical-3.png",
   });
@@ -134,9 +134,9 @@ function seedTemplates() {
     $canvas_height: 2320,
     $slot_layout: JSON.stringify([
       { x: 0, y: 0, width: 600, height: 570 },
-      { x: 0, y: 580, width: 600, height: 570 },
-      { x: 0, y: 1160, width: 600, height: 570 },
-      { x: 0, y: 1740, width: 600, height: 570 },
+      { x: 0, y: 575, width: 600, height: 570 },
+      { x: 0, y: 1150, width: 600, height: 570 },
+      { x: 0, y: 1725, width: 600, height: 570 },
     ]),
     $frame_asset_path: "assets/frames/vertical-4.png",
   });
@@ -149,9 +149,9 @@ function seedTemplates() {
     $canvas_height: 1180,
     $slot_layout: JSON.stringify([
       { x: 0, y: 0, width: 580, height: 580 },
-      { x: 620, y: 0, width: 580, height: 580 },
-      { x: 0, y: 600, width: 580, height: 580 },
-      { x: 620, y: 600, width: 580, height: 580 },
+      { x: 585, y: 0, width: 580, height: 580 },
+      { x: 0, y: 585, width: 580, height: 580 },
+      { x: 585, y: 585, width: 580, height: 580 },
     ]),
     $frame_asset_path: "assets/frames/grid-2x2.png",
   });

@@ -123,30 +123,19 @@ function scallopedArchPath(w: number, h: number): string {
   return d + `L ${pf(x0)} ${pf(yBottom)} Z`;
 }
 
-/** Polaroid strip — persegi dengan margin bawah lebih tebal, gaya polaroid klasik. */
-// function polaroidStripPath(w: number, h: number): string {
-//   const minDim = Math.min(w, h);
-//   const insetSide = minDim * 0.05;
-//   const insetTop = insetSide;
-//   const insetBottom = insetSide + h * 0.12;
-//   const r = minDim * 0.03;
-//   const x0 = insetSide;
-//   const y0 = insetTop;
-//   const x1 = w - insetSide;
-//   const y1 = h - insetBottom;
-//   return (
-//     `M ${pf(x0 + r)} ${pf(y0)} ` +
-//     `L ${pf(x1 - r)} ${pf(y0)} Q ${pf(x1)} ${pf(y0)} ${pf(x1)} ${pf(y0 + r)} ` +
-//     `L ${pf(x1)} ${pf(y1 - r)} Q ${pf(x1)} ${pf(y1)} ${pf(x1 - r)} ${pf(y1)} ` +
-//     `L ${pf(x0 + r)} ${pf(y1)} Q ${pf(x0)} ${pf(y1)} ${pf(x0)} ${pf(y1 - r)} ` +
-//     `L ${pf(x0)} ${pf(y0 + r)} Q ${pf(x0)} ${pf(y0)} ${pf(x0 + r)} ${pf(y0)} Z`
-//   );
-// }
+/** Polaroid strip — shape foto per-slot (tanpa gap bawah besar per-slot).
+ *  Gap bawah besar dipindah jadi footer terpisah yang digambar SEKALI di
+ *  bawah slot terakhir (lihat `footerRatio` + pipeline.ts). */
 function polaroidStripPath(w: number, h: number): string {
   const minDim = Math.min(w, h);
-  const inset = minDim * 0.05; // seragam, semua sisi
-  const r = minDim * 0.03;
-  const x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
+  const insetSide = minDim * 0.05;
+  const insetTop = insetSide;
+  const insetBottom = insetSide;
+  const r = minDim * 0; 
+  const x0 = insetSide;
+  const y0 = insetTop;
+  const x1 = w - insetSide;
+  const y1 = h - insetBottom;
   return (
     `M ${pf(x0 + r)} ${pf(y0)} ` +
     `L ${pf(x1 - r)} ${pf(y0)} Q ${pf(x1)} ${pf(y0)} ${pf(x1)} ${pf(y0 + r)} ` +
@@ -164,13 +153,24 @@ export interface BorderStyleDef {
    *  clip-path `objectBoundingBox`), atau dengan ukuran slot asli (piksel)
    *  untuk render mask/stroke backend & preview kanvas frontend. */
   path: (w: number, h: number) => string;
+  /** Kontrol apakah outline stroke border ditampilkan. */
+  strokeVisible?: boolean;
+  /** Tinggi footer ekstra (sekali di bawah slot terakhir), relatif terhadap
+   *  tinggi slot terakhir. 0/undefined = tidak punya footer ekstra. */
+  footerRatio?: number;
 }
 
 export const BORDER_STYLES: BorderStyleDef[] = [
   { key: "rounded-classic", name: "Rounded Classic", path: roundedClassicPath },
   { key: "blob-organic", name: "Blob Organik", path: blobOrganicPath },
   { key: "scalloped-arch", name: "Scalloped Arch", path: scallopedArchPath },
-  { key: "polaroid-strip", name: "Polaroid Strip", path: polaroidStripPath },
+  {
+    key: "polaroid-strip",
+    name: "Polaroid Strip",
+    path: polaroidStripPath,
+    strokeVisible: false,
+    footerRatio: 0.14,
+  },
 ];
 
 export function getDefaultBorderStyleKey(): string {
@@ -186,6 +186,20 @@ export function isValidBorderStyleKey(key: string): boolean {
 export function getBorderStylePath(key: string, w: number, h: number): string {
   const style = BORDER_STYLES.find((s) => s.key === key);
   return style ? style.path(w, h) : "";
+}
+
+/** Ambil footer ratio untuk style tertentu (0 kalau style tidak punya footer). */
+export function getBorderStyleFooterRatio(key: string | null | undefined): number {
+  if (!key) return 0;
+  const style = BORDER_STYLES.find((s) => s.key === key);
+  return style?.footerRatio ?? 0;
+}
+
+/** Cek apakah stroke border perlu ditampilkan untuk style tertentu. */
+export function isBorderStrokeVisible(key: string | null | undefined): boolean {
+  if (!key) return false;
+  const style = BORDER_STYLES.find((s) => s.key === key);
+  return style?.strokeVisible ?? true;
 }
 
 // ---------------------------------------------------------------------------

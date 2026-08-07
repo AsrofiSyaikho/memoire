@@ -17,7 +17,12 @@ import { mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { existsSync } from "node:fs";
 import { db } from "../storage/db";
-import { renderDecorationsLayer, applyBorderToSlot } from "../decorations/render";
+import {
+  renderDecorationsLayer,
+  applyBorderToSlot,
+  renderBorderFooterLayer,
+} from "../decorations/render";
+import { getBorderStyleFooterRatio } from "../decorations/catalog";
 import type { DecorationItem } from "../decorations/catalog";
 
 // Krem lembut (#FAF7F0, "background utama" — lihat UI_DESIGN_AND_TEMPLATES.md)
@@ -165,11 +170,16 @@ export async function compositePhotostrip(sessionId: number): Promise<{ finalPat
     }
   }
 
-  // Canvas dasar sesuai ukuran template.
+  const lastSlot = slotLayout[slotLayout.length - 1];
+  const footerRatio = getBorderStyleFooterRatio(session.border_style_key);
+  const footerHeight = lastSlot ? Math.round(lastSlot.height * footerRatio) : 0;
+  const finalCanvasHeight = template.canvas_height + footerHeight;
+
+  // Canvas dasar sesuai ukuran template + footer ekstra (kalau style butuh).
   const canvas = sharp({
     create: {
       width: template.canvas_width,
-      height: template.canvas_height,
+      height: finalCanvasHeight,
       channels: 4,
       background: CANVAS_BACKGROUND,
     },
@@ -198,6 +208,21 @@ export async function compositePhotostrip(sessionId: number): Promise<{ finalPat
 
   let compositeLayers = [...slotComposites];
 
+  if (lastSlot && footerHeight > 0) {
+    const footerLayer = await renderBorderFooterLayer(
+      session.border_style_key,
+      lastSlot.width,
+      lastSlot.height,
+      footerHeight
+    );
+    if (footerLayer) {
+      compositeLayers = [
+        ...compositeLayers,
+        { input: footerLayer, left: lastSlot.x, top: lastSlot.y + lastSlot.height },
+      ];
+    }
+  }
+
   // [F9 v2] Overlay stiker/emoji SAJA (border sudah ditempel per-slot di atas,
   // TIDAK lagi bagian dari layer ini seperti v1 — lihat catalog.ts
   // buildDecorationsSvg). Selalu jalan (bukan opsional) karena ini generated
@@ -205,7 +230,7 @@ export async function compositePhotostrip(sessionId: number): Promise<{ finalPat
   const decorations: DecorationItem[] = session.decorations ? JSON.parse(session.decorations) : [];
   const decorationsLayer = await renderDecorationsLayer(
     template.canvas_width,
-    template.canvas_height,
+    finalCanvasHeight,
     decorations
   );
   compositeLayers = [...compositeLayers, { input: decorationsLayer, left: 0, top: 0 }];

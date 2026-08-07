@@ -78,12 +78,14 @@ export default function TemplateSelectPage() {
           ))}
         </div>
       )}
-
-      <div className={styles.ctaBar}>
-        <button type="button" className={styles.cta} disabled={selectedId === null} onClick={handleContinue}>
-          Lanjut →
-        </button>
-      </div>
+    <div className={styles.ctaBar}>
+      <button type="button" className={styles.backButton} onClick={() => navigate("/")}>
+        Kembali
+      </button>
+      <button type="button" className={styles.cta} disabled={selectedId === null} onClick={handleContinue}>
+        Lanjut
+      </button>
+    </div>
     </div>
   );
 }

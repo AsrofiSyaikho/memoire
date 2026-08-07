@@ -153,15 +153,18 @@ export default function ReviewPage() {
         )}
       </div>
 
-      <button type="button" className={styles.decorateButton} onClick={() => navigate("/decorate")}>
-        + Tambah stiker/emoji
-      </button>
-
-      <div className={styles.actions}>
+      {/* Kontainer tombol Ambil ulang & Tambah stiker/emoji secara sejajar */}
+      <div className={styles.topActions}>
         <button type="button" className={styles.retakeButton} disabled={retaking} onClick={handleRetake}>
-          {retaking ? "Menyiapkan..." : "↺ Ambil ulang"}
+          {retaking ? "Menyiapkan..." : "↺ Ambil ulang foto"}
         </button>
 
+        <button type="button" className={styles.decorateButton} onClick={() => navigate("/decorate")}>
+          + Tambah stiker/emoji
+        </button>
+      </div>
+
+      <div className={styles.actions}>
         <div className={styles.saveActions}>
           <div className={styles.saveAction}>
             {driveConnected === false ? (
@@ -195,7 +198,7 @@ export default function ReviewPage() {
         </div>
 
         <button type="button" className={styles.doneButton} onClick={() => navigate("/done")}>
-          Selesai →
+          Selesai
         </button>
       </div>
     </div>

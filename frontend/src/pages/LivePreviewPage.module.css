@@ -165,27 +165,49 @@
   display: none;
 }
 
-/* ---------- CTA bersama ---------- */
+/* ---------- CTA Bar & Buttons (Sejajar di bawah) ---------- */
 
+.ctaBar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Shared styling untuk backButton dan cta */
+.backButton,
 .cta {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 18px;
   color: var(--color-ink-black);
-  background: var(--color-pink-pop);
   border: 4px solid var(--color-ink-black);
   border-radius: 16px;
-  padding: 14px 48px;
+  padding: 12px 32px;
   cursor: pointer;
   box-shadow: 6px 6px 0 var(--color-ink-black);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  margin: 0;
 }
 
+/* Tombol Kembali (Warna Putih) */
+.backButton {
+  background: var(--color-sun-yellow);
+}
+
+/* Tombol Aksi Utama / CTA (Warna Pink) */
+.cta {
+  background: var(--color-pink-pop);
+}
+
+.backButton:hover,
 .cta:hover:not(:disabled) {
   transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0 var(--color-ink-black);
 }
 
+.backButton:active,
 .cta:active:not(:disabled) {
   transform: translate(3px, 3px);
   box-shadow: 2px 2px 0 var(--color-ink-black);

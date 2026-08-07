@@ -1,0 +1,224 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  background: var(--color-soft-cream);
+}
+
+/* ---------- background blobs (sama seperti HomePage — titik awal & akhir sesi) ---------- */
+
+.blobTeal,
+.blobPurple,
+.blobYellow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.blobTeal {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  left: -100px;
+  background: var(--color-teal-bright);
+  animation: float-a 9s ease-in-out infinite;
+}
+
+.blobPurple {
+  width: 320px;
+  height: 320px;
+  bottom: -140px;
+  right: -80px;
+  background: var(--color-bold-purple);
+  animation: float-b 11s ease-in-out infinite;
+}
+
+.blobYellow {
+  width: 220px;
+  height: 220px;
+  bottom: 10%;
+  left: 6%;
+  background: var(--color-sun-yellow);
+  opacity: 0.4;
+  animation: float-a 7s ease-in-out infinite reverse;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(12px, -16px); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-14px, 10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blobTeal, .blobPurple, .blobYellow {
+    animation: none;
+  }
+}
+
+/* ---------- content ---------- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-black);
+  background: var(--color-sun-yellow);
+  border: 3px solid var(--color-ink-black);
+  border-radius: 999px;
+  padding: 6px 16px;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--color-ink-black);
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-black);
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ink-black);
+  opacity: 0.75;
+  margin: 0 0 28px;
+}
+
+/* ---------- preview (pola sama seperti ReviewPage) ---------- */
+
+.previewFrame {
+  width: 100%;
+  max-width: 300px;
+  min-height: 200px;
+  background: #fff;
+  border: 4px solid var(--color-ink-black);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 var(--color-pink-pop);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  transform: rotate(-2deg);
+}
+
+.previewImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.previewError {
+  text-align: center;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.retryButton {
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 10px 20px;
+  background: var(--color-sun-yellow);
+  border: 3px solid var(--color-ink-black);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ---------- actions ---------- */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.secondaryButton {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ink-black);
+  background: #fff;
+  border: 3px solid var(--color-ink-black);
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.secondaryButton:hover {
+  transform: translate(-1px, -1px);
+}
+
+.cta {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--color-ink-black);
+  background: var(--color-pink-pop);
+  border: 4px solid var(--color-ink-black);
+  border-radius: 16px;
+  padding: 16px 48px;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--color-ink-black);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--color-ink-black);
+}
+
+.cta:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--color-ink-black);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--color-bold-purple);
+  outline-offset: 3px;
+}

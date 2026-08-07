@@ -1,0 +1,141 @@
+// Client HTTP tipis ke backend Elysia. Satu tempat untuk base URL, error handling,
+// dan bentuk request/response — supaya pages/components tidak fetch() manual sendiri-sendiri.
+import type {
+  CaptureResult,
+  CompositeResponse,
+  CreateSessionPayload,
+  CreateSessionResponse,
+  FilterPreset,
+  OAuthStatusResponse,
+  ProcessPhotoResponse,
+  SessionProgress,
+  SessionRow,
+  Template,
+  UpdateDecorationsResponse,
+  UploadDriveResponse,
+} from "./types";
+import type { DecorationItem } from "../decorations/catalog";
+
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "http://localhost:3000";
+
+export class ApiError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const isFormData = init?.body instanceof FormData;
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers: isFormData
+        ? init?.headers
+        : { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    });
+  } catch {
+    // fetch() sendiri gagal (network error / backend belum jalan / CORS ditolak browser)
+    throw new ApiError(0, "Tidak bisa menghubungi backend. Pastikan backend jalan di " + API_BASE);
+  }
+
+  if (!response.ok) {
+    const message = await response
+      .json()
+      .then((body: { message?: string }) => body?.message)
+      .catch(() => undefined);
+    throw new ApiError(response.status, message ?? `Request gagal (${response.status} ${response.statusText})`);
+  }
+
+  // Beberapa endpoint (mis. oauth callback) bisa saja tidak balikin body JSON,
+  // tapi semua endpoint yang dipakai client ini balikin JSON — aman di-assume.
+  return response.json() as Promise<T>;
+}
+
+export const api = {
+  getTemplates(): Promise<Template[]> {
+    return request<Template[]>("/templates");
+  },
+
+  createSession(payload: CreateSessionPayload): Promise<CreateSessionResponse> {
+    return request<CreateSessionResponse>("/sessions", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  getSessions(): Promise<SessionRow[]> {
+    return request<SessionRow[]>("/sessions");
+  },
+
+  getSessionProgress(sessionId: number): Promise<SessionProgress> {
+    return request<SessionProgress>(`/sessions/${sessionId}/progress`);
+  },
+
+  compositeSession(sessionId: number): Promise<CompositeResponse> {
+    return request<CompositeResponse>(`/sessions/${sessionId}/composite`, { method: "POST" });
+  },
+
+  /** [F9 v2, baru] Tempel/update stiker & emoji SETELAH foto jadi (dipakai
+   *  DecoratePage) — backend re-compose dari foto asli, border per-slot yang
+   *  sama diulang, decorations baru ditempel di layer akhir. */
+  updateSessionDecorations(
+    sessionId: number,
+    decorations: DecorationItem[]
+  ): Promise<UpdateDecorationsResponse> {
+    return request<UpdateDecorationsResponse>(`/sessions/${sessionId}/decorations`, {
+      method: "PATCH",
+      body: JSON.stringify({ decorations }),
+    });
+  },
+
+  uploadSessionToDrive(sessionId: number): Promise<UploadDriveResponse> {
+    return request<UploadDriveResponse>(`/sessions/${sessionId}/upload-drive`, { method: "POST" });
+  },
+
+  /**
+   * Bukan fetch — URL mentah ke file photostrip final. Dipakai langsung sebagai
+   * <img src> (preview) MAUPUN sebagai target fetch()->blob untuk tombol
+   * "Download Hasil" (lihat ReviewPage). Endpoint balikin file, bukan JSON.
+   */
+  getSessionDownloadUrl(sessionId: number): string {
+    return `${API_BASE}/sessions/${sessionId}/download`;
+  },
+
+  /** Jalur Galeri (upload file lokal). */
+  captureUpload(sessionId: number, file: File): Promise<CaptureResult> {
+    const formData = new FormData();
+    formData.append("session_id", String(sessionId));
+    formData.append("file", file);
+    return request<CaptureResult>("/capture/upload", { method: "POST", body: formData });
+  },
+
+  /** Jalur Kamera (webcam fisik / DSLR-via-capture-card / OBS Virtual Camera — semua sama). */
+  captureWebcamFrame(sessionId: number, imageBase64: string): Promise<CaptureResult> {
+    return request<CaptureResult>("/capture/webcam", {
+      method: "POST",
+      body: JSON.stringify({ session_id: sessionId, image_base64: imageBase64 }),
+    });
+  },
+
+  processPhoto(photoId: number, filter: FilterPreset): Promise<ProcessPhotoResponse> {
+    return request<ProcessPhotoResponse>(`/photos/${photoId}/process`, {
+      method: "POST",
+      body: JSON.stringify({ filter }),
+    });
+  },
+
+  getOAuthStatus(): Promise<OAuthStatusResponse> {
+    return request<OAuthStatusResponse>("/oauth2/status");
+  },
+
+  /** Bukan fetch — ini navigasi penuh ke consent screen Google, dipakai sebagai href. */
+  getOAuthAuthorizeUrl(): string {
+    return `${API_BASE}/oauth2/authorize`;
+  },
+};

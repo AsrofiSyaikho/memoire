@@ -1,0 +1,96 @@
+/*
+  Design tokens — tema Memphis / Retro Pop.
+  Nilai hex di bawah HARUS tetap sinkron dengan src/theme/tokens.ts
+  (dipisah karena CSS custom properties tidak bisa import langsung dari .ts).
+  Sumber: docs/UI_DESIGN_AND_TEMPLATES.md
+*/
+:root {
+  --color-pink-pop: #ff6ec7; /* Aksen utama / CTA */
+  --color-teal-bright: #00d2c6; /* Aksen sekunder */
+  --color-sun-yellow: #ffd23f; /* Highlight / badge */
+  --color-bold-purple: #6b4eff; /* Aksen tersier / elemen dekoratif */
+  --color-soft-cream: #faf7f0; /* Background utama */
+  --color-ink-black: #1a1a1a; /* Teks utama */
+
+  --text: var(--color-ink-black);
+  --bg: var(--color-soft-cream);
+  --border: var(--color-ink-black);
+  --accent: var(--color-pink-pop);
+  --shadow: 4px 4px 0 var(--color-ink-black);
+
+  /* Font kandidat sesuai UI_DESIGN_AND_TEMPLATES.md — dimuat via index.html.
+     Fallback system font dipakai selama font belum ke-load / offline. */
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  font: 18px/145% var(--font-body);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink-black);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: 0.3px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: ui-monospace, Consolas, monospace;
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--color-ink-black);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--color-soft-cream);
+}

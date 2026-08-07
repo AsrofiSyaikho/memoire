@@ -1,0 +1,111 @@
+// Tipe request/response — disalin manual dari kontrak backend
+// (src/routes/*.ts, src/camera/webcam.ts, src/processing/pipeline.ts di repo backend).
+// Backend tidak generate OpenAPI/tipe otomatis saat ini, jadi tipe ini WAJIB
+// di-update manual kalau kontrak backend berubah. Lihat ARCHITECTURE.md
+// bagian "Endpoint API" untuk daftar lengkap.
+
+export interface SlotLayoutItem {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface Template {
+  id: number;
+  name: string;
+  slot_count: number;
+  layout_type: string;
+  canvas_width: number;
+  canvas_height: number;
+  slot_layout: SlotLayoutItem[];
+  frame_asset_path: string | null;
+  is_custom: number;
+  created_at: string;
+}
+
+// Nilai yang benar-benar dikirim frontend selalu "webcam" (jalur Kamera manapun —
+// webcam fisik, DSLR-via-capture-card, OBS Virtual Camera) atau "upload" (Galeri).
+// "dslr" masih diterima backend tapi tidak dipakai lagi sejak pivot ke capture card
+// (lihat ARCHITECTURE.md "Riwayat keputusan"). Tetap diketik di sini biar sesuai
+// t.Union backend, tapi jangan dikirim dari frontend.
+export type SessionSource = "dslr" | "webcam" | "upload";
+
+export type SessionStatus = "in_progress" | "completed" | string;
+
+// [Modul F9] Re-export dari decorations/catalog.ts — satu sumber tipe, dipakai
+// juga oleh SessionContext, CustomizePage, DecorationLayer/Editor, dan payload
+// POST /sessions di bawah.
+export type { DecorationItem } from "../decorations/catalog";
+
+export interface SessionRow {
+  id: number;
+  created_at: string;
+  source: SessionSource;
+  template_id: number;
+  status: SessionStatus;
+  final_local_path: string | null;
+  final_drive_file_id: string | null;
+  upload_status: "success" | "failed" | null;
+  border_style_key: string | null;
+  decorations: string | null;
+}
+
+export interface CreateSessionPayload {
+  source: SessionSource;
+  template_id: number;
+  border_style_key?: string;
+}
+
+export interface CreateSessionResponse {
+  id: number | bigint;
+}
+
+export interface SessionProgress {
+  session_id: number;
+  status: SessionStatus;
+  slot_filled: number;
+  slot_total: number;
+  ready_to_composite: boolean;
+}
+
+export interface CompositeResponse {
+  finalPath: string;
+  already_composited?: boolean;
+}
+
+// [F9 v2, baru] Response PATCH /sessions/:id/decorations — sama seperti
+// CompositeResponse (hasil re-composite) ditambah echo `decorations` yang
+// baru saja disimpan.
+export interface UpdateDecorationsResponse extends CompositeResponse {
+  decorations: import("../decorations/catalog").DecorationItem[];
+}
+
+export interface UploadDriveResponse {
+  driveFileId: string;
+  upload_status: "success";
+}
+
+export interface CaptureResult {
+  status: string;
+  photo_id: number | bigint;
+  session_id: number;
+  slot_index: number;
+  local_path?: string;
+  raw_path?: string;
+}
+
+export const FILTER_PRESETS = ["pop", "pastel", "bold", "klasik"] as const;
+export type FilterPreset = (typeof FILTER_PRESETS)[number];
+
+export interface ProcessPhotoResponse {
+  photo_id: number;
+  slot_index: number;
+  filter_used: FilterPreset;
+  processed_path: string;
+  raw_path: string;
+}
+
+export interface OAuthStatusResponse {
+  authorized: boolean;
+}

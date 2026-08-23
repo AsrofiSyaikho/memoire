@@ -6,8 +6,16 @@ import { sessionsRoutes } from "./routes/sessions";
 import { captureRoutes } from "./routes/capture";
 import { photosRoutes } from "./routes/photos";
 import { oauthRoutes } from "./routes/oauth";
+import { framesRoutes } from "./routes/frames";
+import { whatsappRoutes } from "./routes/whatsapp";
+import { startWhatsAppService } from "./service/whatsappService";
 
 initSchema();
+
+// [W1] Mulai koneksi WhatsApp (Baileys) sejak boot. Kalau sudah pernah linked
+// (kredensial ada di storage/wa-auth), langsung reconnect tanpa scan.
+// Kalau belum, QR tersedia di GET /whatsapp/qr untuk halaman setup frontend.
+startWhatsAppService();
 
 // Frontend (Vite dev server) jalan di origin berbeda (default localhost:5173)
 // dari backend ini (localhost:3000) — tanpa CORS, browser akan block semua
@@ -21,6 +29,12 @@ const app = new Elysia()
   .use(captureRoutes)
   .use(photosRoutes)
   .use(oauthRoutes)
+  .use(framesRoutes)
+  .use(whatsappRoutes)
+  .get("/assets/*", ({ params }) => {
+  const filePath = `assets/${params["*"]}`;
+  return Bun.file(filePath);
+  })
   .listen(3000);
 
 console.log(`🦊 Memoire backend jalan di http://${app.server?.hostname}:${app.server?.port}`);

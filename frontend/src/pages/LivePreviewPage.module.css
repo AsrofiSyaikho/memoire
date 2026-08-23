@@ -6,13 +6,30 @@
   align-items: center;
   padding: 40px 24px 60px;
   box-sizing: border-box;
-  background: var(--color-soft-cream);
+  background-color: var(--color-soft-cream);
+  background-image: var(--wash-b), var(--dots-image);
+  background-size: auto, var(--dots-size);
+  background-attachment: fixed;
 }
 
 .header {
   max-width: 640px;
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
+  /* Halaman pengambilan gambar sengaja dijaga ringan: cuma animasi masuk
+     one-shot, tidak ada loop kontinu (lihat prinsip di UI_DESIGN doc). */
+  animation: entrance-down 0.4s ease both;
+}
+
+@keyframes entrance-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .eyebrow {
@@ -27,7 +44,7 @@
   border: 3px solid var(--color-ink-black);
   border-radius: 999px;
   padding: 6px 16px;
-  box-shadow: 3px 3px 0 var(--color-ink-black);
+  box-shadow: var(--shadow-xs);
   margin-bottom: 20px;
 }
 
@@ -40,8 +57,43 @@
   opacity: 0.7;
 }
 
+/* ---------- Progres slot ---------- */
+
+.slotProgress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.slotChip {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-ink-black);
+  background: #fff;
+  border: 3px dashed rgba(26, 26, 26, 0.35);
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+}
+
+.slotChipFilled {
+  background: var(--color-teal-bright);
+  border-style: solid;
+  border-color: var(--color-ink-black);
+  box-shadow: var(--shadow-xs);
+  transform: scale(1.05);
+}
+
 .error {
-  color: #b3261e;
+  color: var(--color-error);
   font-weight: 600;
   text-align: center;
 }
@@ -55,6 +107,18 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
+  animation: entrance-up 0.4s ease 0.06s both;
+}
+
+@keyframes entrance-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .previewFrame {
@@ -63,7 +127,7 @@
   aspect-ratio: 4 / 3;
   background: var(--color-ink-black);
   border: 4px solid var(--color-ink-black);
-  border-radius: 20px;
+  border-radius: var(--radius-xl);
   box-shadow: 8px 8px 0 var(--color-bold-purple);
   overflow: hidden;
   display: flex;
@@ -78,6 +142,29 @@
   transform: scaleX(-1); /* mirror, lebih natural buat preview diri sendiri */
 }
 
+.loadingVeil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: rgba(26, 26, 26, 0.55);
+  animation: veil-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes veil-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
 .previewError {
   color: #fff;
   text-align: center;
@@ -86,6 +173,28 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+.previewErrorIcon {
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* Kartu kontrol (device + durasi) menyatu jadi satu baris rapi */
+
+.controlsCard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 3px solid var(--color-ink-black);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 14px 20px;
+  box-sizing: border-box;
 }
 
 .deviceSelector {
@@ -99,40 +208,47 @@
 
 .deviceSelector select {
   font-family: var(--font-body);
+  font-weight: 600;
   font-size: 14px;
   padding: 8px 12px;
+  max-width: 260px;
   border: 3px solid var(--color-ink-black);
   border-radius: 10px;
-  background: #fff;
+  background: var(--color-soft-cream);
+  cursor: pointer;
 }
 
 .durationPicker {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 14px;
 }
 
 .durationButton {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 14px;
-  padding: 8px 18px;
-  background: #fff;
-  border: 3px solid var(--color-ink-black);
+  min-width: 48px;
+  padding: 8px 16px;
+  background: var(--color-soft-cream);
+  border: 3px solid rgba(26, 26, 26, 0.35);
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .durationButton:hover {
   transform: translateY(-1px);
+  border-color: var(--color-ink-black);
 }
 
 .durationButtonActive {
   background: var(--color-sun-yellow);
+  border-color: var(--color-ink-black);
+  box-shadow: var(--shadow-xs);
 }
 
 /* ---------- Galeri ---------- */
@@ -144,13 +260,70 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
+  animation: entrance-up 0.4s ease 0.06s both;
+}
+
+.dropzone {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  background: #fff;
+  border: 4px dashed var(--color-ink-black);
+  border-radius: var(--radius-xl);
+  box-shadow: 6px 6px 0 var(--color-teal-bright);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.dropzone:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--color-teal-bright);
+  background: var(--color-soft-cream);
+}
+
+.dropzone:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.dropzoneUploading {
+  animation: veil-pulse 1.2s ease-in-out infinite;
+}
+
+.dropzoneIcon {
+  font-size: 42px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.dropzoneTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--color-ink-black);
+}
+
+.dropzoneHint {
+  font-size: 13px;
+  color: var(--color-ink-black);
+  opacity: 0.6;
 }
 
 .previewGrid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 12px;
+}
+
+.thumbWrap {
+  position: relative;
+  margin: 0;
 }
 
 .previewThumb {
@@ -159,13 +332,42 @@
   object-fit: cover;
   border: 3px solid var(--color-ink-black);
   border-radius: 12px;
+  display: block;
+}
+
+.thumbBadgeDone {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--color-teal-bright);
+  border: 3px solid var(--color-ink-black);
+  border-radius: 50%;
+}
+
+.thumbEmpty {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: rgba(26, 26, 26, 0.35);
+  border: 3px dashed rgba(26, 26, 26, 0.25);
+  border-radius: 12px;
 }
 
 .hiddenFileInput {
   display: none;
 }
 
-/* ---------- CTA Bar & Buttons (Sejajar di bawah) ---------- */
+/* ---------- CTA Bar ---------- */
 
 .ctaBar {
   width: 100%;
@@ -175,7 +377,6 @@
   gap: 16px;
 }
 
-/* Shared styling untuk backButton dan cta */
 .backButton,
 .cta {
   font-family: var(--font-display);
@@ -183,20 +384,18 @@
   font-size: 18px;
   color: var(--color-ink-black);
   border: 4px solid var(--color-ink-black);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 12px 32px;
   cursor: pointer;
-  box-shadow: 6px 6px 0 var(--color-ink-black);
+  box-shadow: var(--shadow-md);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   margin: 0;
 }
 
-/* Tombol Kembali (Warna Putih) */
 .backButton {
-  background: var(--color-sun-yellow);
+  background: #fff;
 }
 
-/* Tombol Aksi Utama / CTA (Warna Pink) */
 .cta {
   background: var(--color-pink-pop);
 }
@@ -204,7 +403,7 @@
 .backButton:hover,
 .cta:hover:not(:disabled) {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--color-ink-black);
+  box-shadow: var(--shadow-lg);
 }
 
 .backButton:active,
@@ -216,15 +415,24 @@
 .cta:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  box-shadow: 4px 4px 0 var(--color-ink-black);
+  box-shadow: var(--shadow-xs);
 }
 
 .retryButton {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 600;
-  padding: 10px 20px;
+  font-size: 15px;
+  padding: 10px 24px;
   background: var(--color-sun-yellow);
-  border: 3px solid #fff;
-  border-radius: 10px;
+  color: var(--color-ink-black);
+  border: 3px solid var(--color-ink-black);
+  border-radius: 12px;
   cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.retryButton:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
 }

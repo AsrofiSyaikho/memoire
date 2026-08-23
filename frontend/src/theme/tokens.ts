@@ -12,11 +12,13 @@ export const colors = {
 } as const;
 
 export const typography = {
-  // Kandidat font display: Baloo 2, Fredoka, Poppins ExtraBold — dipakai terbatas
-  // untuk judul layar & tombol besar. Jangan dipakai untuk teks panjang.
-  display: "'Fredoka', sans-serif",
-  // Kandidat font body: Inter, Work Sans — dipakai untuk instruksi, label, teks kecil.
-  body: "'Inter', sans-serif",
+  // Display: Baloo 2 — kandidat dari UI_DESIGN_AND_TEMPLATES.md, paling chunky &
+  // playful buat judul layar & tombol besar. Jangan dipakai untuk teks panjang.
+  // Di-bundle lokal via @fontsource-variable/baloo-2 (diimpor di main.tsx).
+  display: "'Baloo 2 Variable', 'Baloo 2', sans-serif",
+  // Body: Inter — netral & mudah dibaca untuk instruksi/label/teks kecil.
+  // Di-bundle lokal via @fontsource-variable/inter (diimpor di main.tsx).
+  body: "'Inter Variable', 'Inter', sans-serif",
 } as const;
 
 export type ColorToken = keyof typeof colors;

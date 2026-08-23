@@ -1,5 +1,10 @@
 node_modules/
 *.sqlite
 *.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 .env
-storage/local/
+# Seluruh folder storage: foto lokal (raw/processed/final) + kredensial
+# sesi WhatsApp (storage/wa-auth) — kredensial ini SENSITIF, jangan pernah
+# di-commit.
+storage/

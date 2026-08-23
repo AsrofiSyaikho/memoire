@@ -33,7 +33,7 @@ interface SourceSelectModalProps {
 
 export default function SourceSelectModal({ template, onClose }: SourceSelectModalProps) {
   const navigate = useNavigate();
-  const { setSource, setSessionId, borderStyleKey } = useSession();
+  const { setSource, setSessionId } = useSession();
 
   const [submitting, setSubmitting] = useState<SessionSource | null>(null);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -57,7 +57,6 @@ export default function SourceSelectModal({ template, onClose }: SourceSelectMod
       const result = await api.createSession({
         template_id: template.id,
         source,
-        border_style_key: borderStyleKey ?? undefined,
       });
       setSource(source);
       setSessionId(Number(result.id));
@@ -88,7 +87,7 @@ export default function SourceSelectModal({ template, onClose }: SourceSelectMod
         </button>
 
         <header className={styles.header}>
-          <span className={styles.eyebrow}>Langkah 3 dari 4</span>
+          <span className={styles.eyebrow}>Langkah 2 dari 4</span>
           <h2 id="source-modal-title" className={styles.title}>
             Mau ambil foto dari mana?
           </h2>
@@ -104,6 +103,7 @@ export default function SourceSelectModal({ template, onClose }: SourceSelectMod
             icon="📷"
             title="Kamera"
             description="Menggunakan kamera yang kamu inginkan melalui browser kamu."
+            accent="var(--color-pink-pop)"
             onSelect={() => handleSelect("webcam")}
             loading={submitting === "webcam"}
             disabled={submitting !== null && submitting !== "webcam"}
@@ -114,6 +114,7 @@ export default function SourceSelectModal({ template, onClose }: SourceSelectMod
             icon="🖼️"
             title="Galeri"
             description="Unggah foto dari file yang sudah ada di perangkatmu."
+            accent="var(--color-teal-bright)"
             onSelect={() => handleSelect("upload")}
             loading={submitting === "upload"}
             disabled={submitting !== null && submitting !== "upload"}

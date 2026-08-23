@@ -8,7 +8,7 @@
 // preview <img> di sini masih bisa pakai sessionId yang sama persis seperti di
 // ReviewPage. reset() baru dipanggil di dalam handler tombol, BUKAN di useEffect
 // mount, supaya gambar sempat kelihatan dulu sebelum context-nya kosong.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import { useSession } from "../context/SessionContext";
@@ -18,10 +18,18 @@ export default function DonePage() {
   const navigate = useNavigate();
   const { template, source, sessionId, reset } = useSession();
 
-  // Guard sama seperti halaman lain di alur ini — tapi TIDAK memanggil reset()
-  // di sini, karena redirect ini cuma buat akses langsung/nyasar ke /done tanpa
-  // lewat alur (context kosong dari awal), bukan bagian dari flow selesai normal.
+  // [BUGFIX] Dulu: klik "Selesai" → reset() mengosongkan context → guard di
+  // bawah ikut jalan lagi, lihat context kosong, lalu navigate("/template",
+  // { replace: true }) MENIMPA navigasi ke "/" yang baru dipanggil — makanya
+  // user selalu mendarat di /template. Sekarang guard ditandai `leavingRef`:
+  // begitu salah satu tombol keluar sengaja di-klik (yang memang me-reset
+  // context), guard tidak boleh ikut campur navigasinya lagi.
+  const leavingRef = useRef(false);
+
+  // Guard ini cuma buat akses langsung/nyasar ke /done tanpa lewat alur
+  // (context kosong dari awal) — bukan bagian dari flow selesai normal.
   useEffect(() => {
+    if (leavingRef.current) return;
     if (!template || !source || !sessionId) {
       navigate("/template", { replace: true });
     }
@@ -37,6 +45,7 @@ export default function DonePage() {
     // "Ambil foto lagi" — balik ke pemilihan template untuk sesi yang benar-benar
     // baru (bukan cuma retake capture seperti di ReviewPage), jadi reset penuh
     // context dulu baru navigate, konsisten dengan makna tombol ini di FLOW.md step 7.
+    leavingRef.current = true;
     reset();
     navigate("/template");
   }
@@ -44,6 +53,7 @@ export default function DonePage() {
   function handleDone() {
     // "Selesai" — reset semua state sesi lalu kembali ke landing page,
     // titik reset resmi sesuai catatan di HomePage.tsx & SessionContext.tsx.
+    leavingRef.current = true;
     reset();
     navigate("/");
   }
@@ -54,7 +64,7 @@ export default function DonePage() {
       <div className={styles.blobPurple} aria-hidden="true" />
       <div className={styles.blobYellow} aria-hidden="true" />
 
-      <ConfettiShapes />
+      <FallingConfetti />
 
       <main className={styles.content}>
         <span className={styles.eyebrow}>sesi selesai</span>
@@ -67,11 +77,7 @@ export default function DonePage() {
           {imageFailed ? (
             <div className={styles.previewError}>
               <p>Nggak bisa muat preview hasil.</p>
-              <button
-                type="button"
-                className={styles.retryButton}
-                onClick={() => setImageFailed(false)}
-              >
+              <button type="button" className={styles.retryButton} onClick={() => setImageFailed(false)}>
                 Coba lagi
               </button>
             </div>
@@ -90,7 +96,7 @@ export default function DonePage() {
             ↺ Ambil foto lagi
           </button>
           <button type="button" className={styles.cta} onClick={handleDone}>
-            Selesai
+            Selesai →
           </button>
         </div>
       </main>
@@ -98,15 +104,42 @@ export default function DonePage() {
   );
 }
 
-function ConfettiShapes() {
+const CONFETTI_COLORS = [
+  "var(--color-pink-pop)",
+  "var(--color-teal-bright)",
+  "var(--color-sun-yellow)",
+  "var(--color-bold-purple)",
+];
+
+/** Confetti jatuh berulang (CSS murni, hormati prefers-reduced-motion lewat
+ *  override global di index.css). Posisi/durasi/warna dibuat bervariasi agar
+ *  terasa meriah tapi tetap ringan — hanya transform & opacity yang dianimasikan. */
+function FallingConfetti() {
+  const pieces = Array.from({ length: 16 }, (_, i) => ({
+    left: `${(i * 37) % 100}%`,
+    delay: `${-(i * 0.9)}s`,
+    duration: `${7 + ((i * 13) % 5)}s`,
+    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+    round: i % 3 === 0,
+    size: i % 2 === 0 ? 10 : 8,
+  }));
+
   return (
-    <svg className={styles.confetti} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <circle cx="8" cy="18" r="2.4" fill="var(--color-pink-pop)" />
-      <circle cx="92" cy="70" r="2" fill="var(--color-teal-bright)" />
-      <circle cx="14" cy="82" r="1.6" fill="var(--color-sun-yellow)" />
-      <rect x="88" y="10" width="4" height="4" fill="var(--color-bold-purple)" transform="rotate(20 90 12)" />
-      <polygon points="6,50 10,58 2,58" fill="var(--color-sun-yellow)" />
-      <polygon points="94,38 98,46 90,46" fill="var(--color-pink-pop)" />
-    </svg>
+    <div className={styles.confetti} aria-hidden="true">
+      {pieces.map((piece, i) => (
+        <span
+          key={i}
+          className={`${styles.confettiPiece} ${piece.round ? styles.confettiRound : ""}`}
+          style={{
+            left: piece.left,
+            width: piece.size,
+            height: piece.round ? piece.size : piece.size * 1.4,
+            background: piece.color,
+            animationDelay: piece.delay,
+            animationDuration: piece.duration,
+          }}
+        />
+      ))}
+    </div>
   );
 }

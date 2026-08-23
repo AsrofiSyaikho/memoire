@@ -16,24 +16,25 @@ import { Route, Routes } from "react-router-dom";
 import "./index.css";
 import HomePage from "./pages/HomePage";
 import TemplateSelectPage from "./pages/TemplateSelectPage";
-import CustomizePage from "./pages/CustomizePage";
 import LivePreviewPage from "./pages/LivePreviewPage";
 import CountdownPage from "./pages/CountdownPage";
 import ReviewPage from "./pages/ReviewPage";
 import DecoratePage from "./pages/DecoratePage";
 import DonePage from "./pages/DonePage";
+import WhatsappSetupPage from "./pages/WhatsappSetupPage";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/template" element={<TemplateSelectPage />} />
-      <Route path="/customize" element={<CustomizePage />} />
       <Route path="/preview" element={<LivePreviewPage />} />
       <Route path="/countdown" element={<CountdownPage />} />
       <Route path="/review" element={<ReviewPage />} />
       <Route path="/decorate" element={<DecoratePage />} />
       <Route path="/done" element={<DonePage />} />
+      {/* [W1] Setup WhatsApp — halaman server, scan QR sekali saja */}
+      <Route path="/whatsapp" element={<WhatsappSetupPage />} />
     </Routes>
   );
 }

@@ -1,0 +1,122 @@
+/* Lapisan bentuk Memphis ambient — dipakai lintas halaman.
+   Animasi cuma transform/opacity (murah di compositor), dan keyframes
+   di sini ikut dimatikan oleh override prefers-reduced-motion global. */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shape {
+  position: absolute;
+  display: block;
+  opacity: 0.9;
+}
+
+.shape svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- posisi & ukuran — varian A ---------- */
+
+.ringA {
+  width: 44px;
+  top: 16%;
+  right: 12%;
+}
+
+.plusA {
+  width: 32px;
+  top: 58%;
+  left: 7%;
+}
+
+.triangleA {
+  width: 38px;
+  bottom: 14%;
+  right: 20%;
+}
+
+.zigzagA {
+  width: 92px;
+  top: 12%;
+  left: 8%;
+}
+
+.dotA {
+  width: 16px;
+  bottom: 34%;
+  left: 16%;
+}
+
+/* ---------- posisi & ukuran — varian B ---------- */
+
+.ringB {
+  width: 40px;
+  top: 14%;
+  left: 10%;
+}
+
+.plusB {
+  width: 30px;
+  top: 60%;
+  right: 8%;
+}
+
+.triangleB {
+  width: 36px;
+  bottom: 18%;
+  left: 14%;
+}
+
+.zigzagB {
+  width: 88px;
+  top: 11%;
+  right: 9%;
+}
+
+.dotB {
+  width: 15px;
+  bottom: 36%;
+  right: 22%;
+}
+
+/* ---------- gerakan lembut ---------- */
+
+.bobA {
+  animation: bob-a 6s ease-in-out infinite;
+}
+
+.bobB {
+  animation: bob-b 7.5s ease-in-out infinite;
+}
+
+.bobC {
+  animation: bob-c 5.5s ease-in-out infinite;
+}
+
+@keyframes bob-a {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-13px) rotate(5deg); }
+}
+
+@keyframes bob-b {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(11px) rotate(-7deg); }
+}
+
+@keyframes bob-c {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-9px) rotate(9deg) scale(1.05); }
+}
+
+@media (max-width: 760px) {
+  .hideSm {
+    display: none;
+  }
+}

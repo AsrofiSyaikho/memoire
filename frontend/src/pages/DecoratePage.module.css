@@ -1,5 +1,6 @@
 .page {
   width: 100%;
+  min-height: 100svh;
   max-width: 720px;
   margin: 0 auto;
   padding: 32px 24px 48px;
@@ -8,9 +9,15 @@
   flex-direction: column;
   align-items: center;
   gap: 28px;
+  background-color: var(--color-soft-cream);
+  background-image: var(--wash-a), var(--dots-image);
+  background-size: auto, var(--dots-size);
+  background-attachment: fixed;
 }
 
 .header {
+  position: relative;
+  z-index: 1;
   text-align: center;
 }
 
@@ -26,6 +33,7 @@
   border: 3px solid var(--color-ink-black);
   border-radius: 999px;
   padding: 6px 16px;
+  box-shadow: var(--shadow-xs);
   margin-bottom: 12px;
 }
 
@@ -43,12 +51,38 @@
   margin: 0;
 }
 
-.canvasWrap {
-  width: 100%;
-  max-width: 340px;
+.hint {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--color-bold-purple);
 }
 
+.canvasWrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  animation: rise-in 0.45s ease 0.06s both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Panel stiker & emoji ---------- */
+
 .panel {
+  position: relative;
+  z-index: 1;
   width: 100%;
   background: #fff;
   border: 3px solid var(--color-ink-black);
@@ -56,9 +90,13 @@
   padding: 18px;
   box-sizing: border-box;
   box-shadow: 5px 5px 0 var(--color-ink-black);
+  animation: rise-in 0.45s ease 0.14s both;
 }
 
 .panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 16px;
@@ -66,7 +104,7 @@
 }
 
 .panelTitle:not(:first-child) {
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .stickerRow {
@@ -76,20 +114,28 @@
 }
 
 .stickerButton {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
   border: 3px solid var(--color-ink-black);
   background: var(--color-soft-cream);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 8px;
+  box-sizing: border-box;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+}
+
+.stickerButton:hover {
+  transform: translateY(-3px) rotate(-3deg);
+  box-shadow: var(--shadow-xs);
 }
 
 .stickerButton:active {
   transform: translate(1px, 1px);
+  box-shadow: none;
 }
 
 .stickerIcon {
@@ -100,39 +146,44 @@
 
 .emojiGrid {
   display: grid;
-  /* Gunakan auto-fill/auto-fit agar jumlah kolom menyesuaikan lebar layar */
-  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: 8px;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Penyesuaian di layar mobile (maksimal 480px) */
 @media (max-width: 480px) {
   .emojiGrid {
-    grid-template-columns: repeat(4, 1fr); /* Kurangi dari 6 jadi 5 kolom */
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
   }
 }
 
 .emojiButton {
   aspect-ratio: 1 / 1;
-  font-size: 20px;
-  border-radius: 10px;
+  font-size: 22px;
+  border-radius: 12px;
   border: 2px solid transparent;
   background: var(--color-soft-cream);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .emojiButton:hover {
+  transform: translateY(-2px) scale(1.08);
   border-color: var(--color-ink-black);
+  box-shadow: var(--shadow-xs);
+}
+
+.emojiButton:active {
+  transform: scale(0.95);
 }
 
 .error {
-  color: #b3261e;
+  color: var(--color-error);
   font-weight: 600;
   text-align: center;
   margin: 0;
@@ -141,6 +192,8 @@
 /* ---------- CTA Bar & Buttons ---------- */
 
 .ctaBar {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -148,7 +201,6 @@
   gap: 16px;
 }
 
-/* Base style untuk kedua tombol agar ukuran & ukurannya persis sama */
 .secondaryButton,
 .cta {
   font-family: var(--font-display);
@@ -156,28 +208,25 @@
   font-size: 18px;
   color: var(--color-ink-black);
   border: 4px solid var(--color-ink-black);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 12px 32px;
   cursor: pointer;
-  box-shadow: 6px 6px 0 var(--color-ink-black);
+  box-shadow: var(--shadow-md);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
-/* Tombol Batal (Warna Putih) */
 .secondaryButton {
   background: #ffffff;
 }
 
-/* Tombol Terapkan (Warna Pink Pop) */
 .cta {
   background: var(--color-pink-pop);
 }
 
-/* Animasi Hover & Active untuk kedua tombol */
 .secondaryButton:hover:not(:disabled),
 .cta:hover:not(:disabled) {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--color-ink-black);
+  box-shadow: var(--shadow-lg);
 }
 
 .secondaryButton:active:not(:disabled),
@@ -186,10 +235,9 @@
   box-shadow: 2px 2px 0 var(--color-ink-black);
 }
 
-/* Disabled State */
 .secondaryButton:disabled,
 .cta:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  box-shadow: 4px 4px 0 var(--color-ink-black);
+  box-shadow: var(--shadow-xs);
 }

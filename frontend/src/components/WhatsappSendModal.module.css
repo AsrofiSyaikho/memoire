@@ -1,0 +1,199 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+  animation: fadeIn 0.18s ease;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-soft-cream);
+  background-image: var(--wash-a), var(--dots-image);
+  background-size: auto, var(--dots-size);
+  border: 4px solid var(--color-ink-black);
+  border-radius: var(--radius-xl);
+  box-shadow: 10px 10px 0 var(--color-ink-black);
+  padding: 36px 28px 28px;
+  box-sizing: border-box;
+  animation: popIn 0.2s ease;
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--color-soft-cream);
+  border: 3px solid var(--color-ink-black);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s ease;
+}
+
+.closeButton:hover:not(:disabled) {
+  transform: translate(-1px, -1px) rotate(90deg);
+}
+
+.closeButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 15px;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phoneInput {
+  width: 100%;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-black);
+  background: #fff;
+  border: 3px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+
+.phoneInput::placeholder {
+  color: rgba(26, 26, 26, 0.3);
+  font-weight: 500;
+}
+
+.phoneInput:disabled {
+  opacity: 0.5;
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--color-ink-black);
+  opacity: 0.6;
+  text-align: center;
+  margin: 0;
+}
+
+.senderNote {
+  font-size: 13px;
+  color: var(--color-ink-black);
+  opacity: 0.75;
+  text-align: center;
+  background: #fff;
+  border: 2px dashed rgba(26, 26, 26, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.error {
+  color: var(--color-error);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: center;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cancelButton,
+.sendButton {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-ink-black);
+  border: 3px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.cancelButton {
+  background: #fff;
+}
+
+.sendButton {
+  background: var(--color-pink-pop);
+}
+
+.cancelButton:hover:not(:disabled),
+.sendButton:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.cancelButton:active:not(:disabled),
+.sendButton:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.cancelButton:disabled,
+.sendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: var(--shadow-xs);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

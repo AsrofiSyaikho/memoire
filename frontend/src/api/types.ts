@@ -14,6 +14,7 @@ export interface SlotLayoutItem {
 export interface Template {
   id: number;
   name: string;
+  slug: string; 
   slot_count: number;
   layout_type: string;
   canvas_width: number;
@@ -47,7 +48,7 @@ export interface SessionRow {
   final_local_path: string | null;
   final_drive_file_id: string | null;
   upload_status: "success" | "failed" | null;
-  border_style_key: string | null;
+  wa_message_id?: string | null;
   decorations: string | null;
 }
 
@@ -108,4 +109,28 @@ export interface ProcessPhotoResponse {
 
 export interface OAuthStatusResponse {
   authorized: boolean;
+}
+
+// [W1] WhatsApp via Baileys
+export interface WhatsappStatusResponse {
+  connected: boolean;
+  phone: string | null;
+  qrDataUrl: string | null;
+}
+
+export interface WhatsappQrResponse {
+  qrDataUrl: string | null;
+  error?: string;
+}
+
+export interface SendWhatsappResponse {
+  waMessageId: string;
+  upload_status: "success";
+}
+
+export interface Frame {
+  id: number;
+  name: string;
+  slot_count: number;
+  image_path: string; // Pastikan sinkron dengan kolom DB image_path
 }

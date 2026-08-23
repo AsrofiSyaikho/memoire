@@ -5,9 +5,10 @@
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 13px;
-  padding: 6px 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   border: 2px solid var(--color-ink-black);
+  box-shadow: 2px 2px 0 var(--color-ink-black);
 }
 
 .pending {

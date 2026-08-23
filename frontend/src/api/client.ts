@@ -8,11 +8,15 @@ import type {
   FilterPreset,
   OAuthStatusResponse,
   ProcessPhotoResponse,
+  SendWhatsappResponse,
   SessionProgress,
   SessionRow,
   Template,
   UpdateDecorationsResponse,
   UploadDriveResponse,
+  WhatsappQrResponse,
+  WhatsappStatusResponse,
+  Frame,
 } from "./types";
 import type { DecorationItem } from "../decorations/catalog";
 
@@ -130,6 +134,11 @@ export const api = {
     });
   },
 
+  getFrames(slotCount?: number): Promise<Frame[]> {
+    const param = slotCount ? `?slot_count=${slotCount}` : "";
+    return request<Frame[]>(`/frames${param}`);
+  },
+
   getOAuthStatus(): Promise<OAuthStatusResponse> {
     return request<OAuthStatusResponse>("/oauth2/status");
   },
@@ -137,5 +146,29 @@ export const api = {
   /** Bukan fetch — ini navigasi penuh ke consent screen Google, dipakai sebagai href. */
   getOAuthAuthorizeUrl(): string {
     return `${API_BASE}/oauth2/authorize`;
+  },
+
+  // ---------------------------------------------------------------------
+  // [W1] WhatsApp via Baileys — kirim photostrip + setup QR sekali di server.
+  // ---------------------------------------------------------------------
+
+  getWhatsappStatus(): Promise<WhatsappStatusResponse> {
+    return request<WhatsappStatusResponse>("/whatsapp/status");
+  },
+
+  /** QR data-url untuk halaman setup. 409 kalau sudah terhubung. */
+  getWhatsappQr(): Promise<WhatsappQrResponse> {
+    return request<WhatsappQrResponse>("/whatsapp/qr");
+  },
+
+  logoutWhatsapp(): Promise<{ connected: boolean }> {
+    return request<{ connected: boolean }>("/whatsapp/logout", { method: "POST" });
+  },
+
+  sendSessionToWhatsapp(sessionId: number, phone: string): Promise<SendWhatsappResponse> {
+    return request<SendWhatsappResponse>(`/sessions/${sessionId}/send-whatsapp`, {
+      method: "POST",
+      body: JSON.stringify({ phone }),
+    });
   },
 };

@@ -1,32 +1,10 @@
 // Modul F4 — LivePreviewPage
-// Render beda per source: live video (getUserMedia) untuk Kamera, file-picker
-// untuk Galeri. Lihat FLOW.md step 4-5 & UI_DESIGN_AND_TEMPLATES.md layar 4.
-//
-// [F9 v2] Border style dari CustomizePage sekarang benar-benar MASKING video
-// live preview (khusus Kamera) lewat BorderMask (CSS clip-path, path yang
-// SAMA dengan hasil final backend) — bukan lagi overlay "vibe-check" generik
-// 400x300 seperti v1. Kotak preview sekarang ikut aspect-ratio SLOT ASLI dari
-// template (bukan 4:3 generik), diambil dari slot pertama template.slot_layout
-// (asumsi semua slot 1 template punya aspect-ratio sama — valid untuk 3
-// template MVP saat ini). Overlay ini murni visual, tidak memengaruhi frame
-// yang dikirim ke backend saat capture (lihat CountdownPage: capture dari
-// <canvas> terpisah dari layer overlay ini; masking beneran terjadi di
-// backend saat compositePhotostrip, per-slot, sama seperti di sini).
-//
-// Pembagian tanggung jawab dengan CountdownPage (F5):
-// - Kamera: halaman ini cuma urus live preview + pilih device + pilih durasi
-//   countdown, lalu handoff ke /countdown (device & durasi disimpan di context).
-//   Capture frame sungguhan (POST /capture/webcam, loop per slot) itu tanggung
-//   jawab CountdownPage.
-// - Galeri: TIDAK ada halaman Countdown (lihat FLOW.md step 5) — jadi upload loop
-//   penuh (POST /capture/upload per slot -> composite -> navigate ke /review)
-//   diimplementasikan lengkap di halaman ini.
+// Render beda per source: live video untuk Kamera, file-picker untuk Galeri.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import type { SessionProgress } from "../api/types";
 import { useSession } from "../context/SessionContext";
-import BorderMask from "../components/BorderMask";
 import styles from "./LivePreviewPage.module.css";
 
 interface UploadedPreview {
@@ -36,15 +14,7 @@ interface UploadedPreview {
 
 export default function LivePreviewPage() {
   const navigate = useNavigate();
-  const {
-    template,
-    source,
-    sessionId,
-    cameraDeviceId,
-    setCameraDeviceId,
-    setCountdownDuration,
-    borderStyleKey,
-  } = useSession();
+  const { template, source, sessionId, cameraDeviceId, setCameraDeviceId, setCountdownDuration } = useSession();
 
   // Guard
   useEffect(() => {
@@ -68,34 +38,35 @@ export default function LivePreviewPage() {
 
   useEffect(() => {
     refreshProgress();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId]);
 
   if (!template || !source || !sessionId) {
     return null;
   }
 
-  const slotLabel = progress ? `${progress.slot_filled}/${progress.slot_total} foto terisi` : `${template.slot_count} foto dibutuhkan`;
+  const slotTotal = progress?.slot_total ?? template.slot_count;
+  const slotFilled = progress?.slot_filled ?? 0;
 
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <span className={styles.eyebrow}>Langkah 4 dari 4</span>
+        <span className={styles.eyebrow}>Langkah 3 dari 4</span>
         <h1 className={styles.title}>{source === "webcam" ? "Siap-siap!" : "Pilih fotomu"}</h1>
         <p className={styles.subtitle}>
-          Template: <strong>{template.name}</strong> · {slotLabel}
+          Template: <strong>{template.name}</strong>
         </p>
+
+        <SlotProgress filled={slotFilled} total={slotTotal} />
       </header>
 
       {source === "webcam" ? (
         <CameraCapture
           sessionId={sessionId}
           savedDeviceId={cameraDeviceId}
-          borderStyleKey={borderStyleKey}
           slotAspect={
             template.slot_layout[0] ? `${template.slot_layout[0].width} / ${template.slot_layout[0].height}` : "4 / 3"
           }
-          onBack={() => navigate("/customize")}
+          onBack={() => navigate("/template")}
           onProceed={(deviceId, duration) => {
             setCameraDeviceId(deviceId);
             setCountdownDuration(duration);
@@ -105,15 +76,28 @@ export default function LivePreviewPage() {
       ) : (
         <GalleryUpload
           sessionId={sessionId}
-          slotTotal={progress?.slot_total ?? template.slot_count}
+          slotTotal={slotTotal}
           onProgressChange={setProgress}
-          onBack={() => navigate("/customize")}
+          onBack={() => navigate("/template")}
           onAllSlotsFilled={async () => {
             await api.compositeSession(sessionId);
             navigate("/review");
           }}
         />
       )}
+    </div>
+  );
+}
+
+/** Chip progres slot: angka = belum terisi, ✓ = sudah terisi. */
+function SlotProgress({ filled, total }: { filled: number; total: number }) {
+  return (
+    <div className={styles.slotProgress} aria-label={`${filled} dari ${total} foto terisi`}>
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} className={`${styles.slotChip} ${i < filled ? styles.slotChipFilled : ""}`}>
+          {i < filled ? "✓" : i + 1}
+        </span>
+      ))}
     </div>
   );
 }
@@ -125,14 +109,12 @@ export default function LivePreviewPage() {
 interface CameraCaptureProps {
   sessionId: number;
   savedDeviceId: string | null;
-  borderStyleKey: string | null;
   slotAspect: string;
   onBack: () => void;
   onProceed: (deviceId: string, duration: 3 | 5) => void;
 }
 
-function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onBack, onProceed }: CameraCaptureProps) {
-  // ... (kode ref & state tetap sama) ...
+function CameraCapture({ savedDeviceId, slotAspect, onBack, onProceed }: CameraCaptureProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
@@ -196,7 +178,6 @@ function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onBack, onPr
       navigator.mediaDevices.removeEventListener("devicechange", handleDeviceChange);
       stopStream();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function handleDeviceSelect(deviceId: string) {
@@ -209,46 +190,50 @@ function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onBack, onPr
       <div className={styles.previewFrame} style={{ aspectRatio: slotAspect }}>
         {cameraError ? (
           <div className={styles.previewError}>
+            <span className={styles.previewErrorIcon} aria-hidden="true">
+              📷
+            </span>
             <p>{cameraError}</p>
             <button type="button" className={styles.retryButton} onClick={() => startStream(selectedDeviceId)}>
               Coba lagi
             </button>
           </div>
         ) : (
-          <BorderMask borderStyleKey={borderStyleKey}>
-            <video ref={videoRef} className={styles.video} autoPlay playsInline muted />
-          </BorderMask>
+          <video ref={videoRef} className={styles.video} autoPlay playsInline muted />
         )}
+        {!cameraError && !isReady && <div className={styles.loadingVeil}>Menyiapkan kamera…</div>}
       </div>
 
-      {devices.length > 0 && (
-        <label className={styles.deviceSelector}>
-          Kamera:
-          <select value={selectedDeviceId ?? ""} onChange={(e) => handleDeviceSelect(e.target.value)}>
-            {devices.map((d, i) => (
-              <option key={d.deviceId} value={d.deviceId}>
-                {d.label || `Kamera ${i + 1}`}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      <div className={styles.controlsCard}>
+        {devices.length > 0 && (
+          <label className={styles.deviceSelector}>
+            <span>Kamera</span>
+            <select value={selectedDeviceId ?? ""} onChange={(e) => handleDeviceSelect(e.target.value)}>
+              {devices.map((d, i) => (
+                <option key={d.deviceId} value={d.deviceId}>
+                  {d.label || `Kamera ${i + 1}`}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
 
-      <div className={styles.durationPicker}>
-        <span>Hitung mundur:</span>
-        {([3, 5] as const).map((d) => (
-          <button
-            key={d}
-            type="button"
-            className={`${styles.durationButton} ${duration === d ? styles.durationButtonActive : ""}`}
-            onClick={() => setDuration(d)}
-          >
-            {d} Detik
-          </button>
-        ))}
+        <div className={styles.durationPicker} role="group" aria-label="Durasi hitung mundur">
+          <span>Hitung mundur</span>
+          {([3, 5] as const).map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={duration === d}
+              className={`${styles.durationButton} ${duration === d ? styles.durationButtonActive : ""}`}
+              onClick={() => setDuration(d)}
+            >
+              {d}s
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* CTA Bar dengan tombol Kembali & Ambil Gambar */}
       <div className={styles.ctaBar}>
         <button type="button" className={styles.backButton} onClick={onBack}>
           Kembali
@@ -259,7 +244,7 @@ function CameraCapture({ savedDeviceId, borderStyleKey, slotAspect, onBack, onPr
           disabled={!isReady || !selectedDeviceId}
           onClick={() => selectedDeviceId && onProceed(selectedDeviceId, duration)}
         >
-          Ambil gambar
+          Ambil gambar 📸
         </button>
       </div>
     </div>
@@ -312,10 +297,34 @@ function GalleryUpload({ sessionId, slotTotal, onProgressChange, onBack, onAllSl
 
   return (
     <div className={styles.galleryLayout}>
-      {previews.length > 0 && (
+      {/* Dropzone utama — klik di mana saja pada kartu ini untuk buka file picker */}
+      <button
+        type="button"
+        className={`${styles.dropzone} ${uploading ? styles.dropzoneUploading : ""}`}
+        onClick={() => fileInputRef.current?.click()}
+        disabled={uploading || remainingSlots === 0}
+      >
+        <span className={styles.dropzoneIcon} aria-hidden="true">
+          {uploading ? "⏳" : "🖼️"}
+        </span>
+        <span className={styles.dropzoneTitle}>
+          {uploading ? "Mengunggah…" : `Pilih foto (${remainingSlots} lagi)`}
+        </span>
+        <span className={styles.dropzoneHint}>JPG · PNG · WebP · maks 15MB</span>
+      </button>
+
+      {(previews.length > 0 || remainingSlots > 0) && (
         <div className={styles.previewGrid}>
           {previews.map((p) => (
-            <img key={p.slotIndex} src={p.previewUrl} alt={`Slot ${p.slotIndex + 1}`} className={styles.previewThumb} />
+            <figure key={p.slotIndex} className={styles.thumbWrap}>
+              <img src={p.previewUrl} alt={`Slot ${p.slotIndex + 1}`} className={styles.previewThumb} />
+              <figcaption className={styles.thumbBadgeDone}>✓</figcaption>
+            </figure>
+          ))}
+          {Array.from({ length: remainingSlots }, (_, i) => (
+            <span key={`empty-${i}`} className={styles.thumbEmpty}>
+              {previews.length + i + 1}
+            </span>
           ))}
         </div>
       )}
@@ -331,7 +340,6 @@ function GalleryUpload({ sessionId, slotTotal, onProgressChange, onBack, onAllSl
         disabled={uploading || remainingSlots === 0}
       />
 
-      {/* CTA Bar dengan tombol Kembali & Pilih Foto */}
       <div className={styles.ctaBar}>
         <button type="button" className={styles.backButton} onClick={onBack}>
           Kembali

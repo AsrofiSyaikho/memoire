@@ -1,25 +1,26 @@
 // Modul F6 — ReviewPage
-// Preview photostrip final + retake + dua aksi independen (Simpan ke Google
-// Drive / Download Hasil) + badge status. Lihat FLOW.md step 6 &
-// UI_DESIGN_AND_TEMPLATES.md layar 6.
+// Preview photostrip final. Frame PNG sudah termasuk di gambar backend.
 //
-// Menggantikan SaveUploadPage.tsx (stub lama, layar terpisah) — fungsinya
-// digabung ke sini sesuai rencana di checkpoint.md "Frontend Plan (F0-F8)".
+// [W1] Aksi simpan utama kini "Kirim ke WhatsApp" (Baileys). Blok Google Drive
+// TIDAK dihapus — kodenya dipertahankan & disembunyikan lewat flag
+// SHOW_DRIVE_SECTION (keputusan user: "Gdrive pertahankan tapi buttonnya
+// dibuat comment saja"). Set flag ke true untuk mengaktifkan kembali.
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import { useSession } from "../context/SessionContext";
 import UploadStatusBadge, { type UploadStatus } from "../components/UploadStatusBadge";
+import WhatsappSendModal from "../components/WhatsappSendModal";
+import AmbientShapes from "../components/AmbientShapes";
 import styles from "./ReviewPage.module.css";
+
+const SHOW_DRIVE_SECTION = false;
 
 export default function ReviewPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { template, source, sessionId, setSessionId, borderStyleKey } = useSession();
+  const { template, source, sessionId, setSessionId } = useSession();
 
-  // [F9 v2] DecoratePage navigate ke sini dengan state.refreshedAt setelah
-  // PATCH /sessions/:id/decorations sukses — dipakai buat cache-bust <img src>
-  // (URL /sessions/:id/download tetap sama, tapi file di disk sudah berubah).
   const refreshedAt = (location.state as { refreshedAt?: number } | null)?.refreshedAt;
 
   useEffect(() => {
@@ -28,12 +29,49 @@ export default function ReviewPage() {
     }
   }, [template, source, sessionId, navigate]);
 
-  // Ganti key <img> tiap kali kita perlu paksa reload gambar (mis. setelah retake
-  // bikin sesi baru dengan id beda — src berubah otomatis, ini cuma jaga-jaga).
   const [imageFailed, setImageFailed] = useState(false);
 
-  // ---- Google Drive ----
-  const [driveConnected, setDriveConnected] = useState<boolean | null>(null); // null = belum tau
+  // ---- WhatsApp (Baileys) [W1] ----
+  const [waConnected, setWaConnected] = useState<boolean | null>(null);
+  const [waPhone, setWaPhone] = useState<string | null>(null);
+  const [waModalOpen, setWaModalOpen] = useState(false);
+  const [waStatus, setWaStatus] = useState<UploadStatus | null>(null);
+  const [waError, setWaError] = useState("");
+
+  async function refreshWhatsappStatus() {
+    try {
+      const state = await api.getWhatsappStatus();
+      setWaConnected(state.connected);
+      setWaPhone(state.phone);
+    } catch {
+      setWaConnected(false);
+    }
+  }
+
+  useEffect(() => {
+    refreshWhatsappStatus();
+    window.addEventListener("focus", refreshWhatsappStatus);
+    return () => window.removeEventListener("focus", refreshWhatsappStatus);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function handleSendWhatsapp(phone: string) {
+    if (!sessionId || !waConnected) return;
+    setWaStatus("pending");
+    setWaError("");
+    try {
+      await api.sendSessionToWhatsapp(sessionId, phone);
+      setWaStatus("success");
+      setWaModalOpen(false);
+    } catch (err) {
+      setWaStatus("failed");
+      // Error ditampilkan di dalam modal supaya user bisa langsung koreksi nomor.
+      setWaError(err instanceof ApiError ? err.message : "Gagal mengirim ke WhatsApp.");
+    }
+  }
+
+  // ---- Google Drive (disembunyikan, lihat SHOW_DRIVE_SECTION di atas) ----
+  const [driveConnected, setDriveConnected] = useState<boolean | null>(null);
   const [uploadStatus, setUploadStatus] = useState<UploadStatus | null>(null);
   const [uploadError, setUploadError] = useState("");
 
@@ -42,17 +80,15 @@ export default function ReviewPage() {
       const { authorized } = await api.getOAuthStatus();
       setDriveConnected(authorized);
     } catch {
-      // Non-fatal — kalau gagal cek status, anggap belum konek, user bisa coba lagi.
       setDriveConnected(false);
     }
   }
 
   useEffect(() => {
     refreshDriveStatus();
-    // User mungkin connect Google Drive di tab baru (oauth2/authorize) lalu
-    // balik ke tab ini — re-check status begitu tab ini kembali fokus.
     window.addEventListener("focus", refreshDriveStatus);
     return () => window.removeEventListener("focus", refreshDriveStatus);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function handleUploadDrive() {
@@ -96,15 +132,6 @@ export default function ReviewPage() {
   }
 
   // ---- Retake ----
-  // Backend menolak capture baru begitu sesi berstatus "completed" (lihat
-  // checkpoint.md Modul 2), jadi "Ambil ulang" di MVP ini berarti bikin sesi
-  // BARU dengan template+source yang sama, bukan lanjut sesi lama. Ini
-  // simplifikasi yang disengaja — dicatat di checkpoint.md Modul F6.
-  // [F9 v2] border_style_key yang sudah dipilih di CustomizePage otomatis
-  // kebawa ke sesi baru — user TIDAK diarahkan balik ke /customize buat edit
-  // ulang (keputusan eksplisit user, sama seperti v1). `decorations` TIDAK
-  // ikut kebawa — sesi baru mulai tanpa stiker/emoji, user bisa tambah lagi
-  // dari /decorate kalau mau, sama seperti sesi manapun.
   const [retaking, setRetaking] = useState(false);
 
   async function handleRetake() {
@@ -114,7 +141,6 @@ export default function ReviewPage() {
       const result = await api.createSession({
         template_id: template.id,
         source,
-        border_style_key: borderStyleKey ?? undefined,
       });
       setSessionId(Number(result.id));
       navigate("/preview");
@@ -129,8 +155,9 @@ export default function ReviewPage() {
 
   return (
     <div className={styles.page}>
+      <AmbientShapes variant="b" />
       <header className={styles.header}>
-        <span className={styles.eyebrow}>Hasil kamu</span>
+        <span className={styles.eyebrow}>Langkah 4 dari 4</span>
         <h1 className={styles.title}>Photostrip-nya jadi! 🎉</h1>
         <p className={styles.subtitle}>{template.name}</p>
       </header>
@@ -138,6 +165,9 @@ export default function ReviewPage() {
       <div className={styles.previewFrame}>
         {imageFailed ? (
           <div className={styles.previewError}>
+            <span className={styles.previewErrorIcon} aria-hidden="true">
+              🖼️
+            </span>
             <p>Nggak bisa muat hasil photostrip.</p>
             <button type="button" className={styles.retryButton} onClick={() => setImageFailed(false)}>
               Coba lagi
@@ -153,54 +183,109 @@ export default function ReviewPage() {
         )}
       </div>
 
-      {/* Kontainer tombol Ambil ulang & Tambah stiker/emoji secara sejajar */}
-      <div className={styles.topActions}>
-        <button type="button" className={styles.retakeButton} disabled={retaking} onClick={handleRetake}>
-          {retaking ? "Menyiapkan..." : "↺ Ambil ulang foto"}
+      {/* Grup 1 — edit hasil */}
+      <div className={styles.editActions}>
+        <button type="button" className={styles.pillButton} disabled={retaking} onClick={handleRetake}>
+          ↺ {retaking ? "Menyiapkan..." : "Ambil ulang"}
         </button>
 
-        <button type="button" className={styles.decorateButton} onClick={() => navigate("/decorate")}>
-          + Tambah stiker/emoji
+        <button type="button" className={`${styles.pillButton} ${styles.pillButtonYellow}`} onClick={() => navigate("/decorate")}>
+          ✨ Tambah stiker/emoji
         </button>
       </div>
 
-      <div className={styles.actions}>
-        <div className={styles.saveActions}>
+      {/* Grup 2 — simpan & bagikan */}
+      <section className={styles.saveCard}>
+        <h2 className={styles.saveCardTitle}>Simpan &amp; bagikan</h2>
+
+        <div className={styles.saveGrid}>
+          {/* [W1] Kirim ke WhatsApp — tombol rapi di kartu, nomor diisi lewat modal */}
           <div className={styles.saveAction}>
-            {driveConnected === false ? (
-              <button
-                type="button"
-                className={styles.secondaryButton}
-                onClick={() => window.open(api.getOAuthAuthorizeUrl(), "_blank", "noopener")}
+            {waConnected === false ? (
+              <Link
+                to="/whatsapp"
+                state={{ from: "/review" }}
+                className={`${styles.saveButton} ${styles.saveButtonTeal} ${styles.saveButtonLink}`}
               >
-                Hubungkan Google Drive
-              </button>
+                Hubungkan WhatsApp
+              </Link>
             ) : (
-              <button
-                type="button"
-                className={styles.primaryButton}
-                disabled={driveConnected === null || uploadStatus === "pending"}
-                onClick={handleUploadDrive}
-              >
-                Simpan ke Google Drive
-              </button>
+              <>
+                <button
+                  type="button"
+                  className={styles.saveButton}
+                  disabled={waConnected === null || waStatus === "pending"}
+                  onClick={() => {
+                    setWaError("");
+                    setWaModalOpen(true);
+                  }}
+                >
+                  {waStatus === "success" ? "Kirim lagi ke WA" : "Kirim ke WhatsApp"}
+                </button>
+                {waStatus && <UploadStatusBadge status={waStatus} context="whatsapp" />}
+                {waPhone && <p className={styles.saveHint}>Dikirim via akun {waPhone}</p>}
+              </>
             )}
-            {uploadStatus && <UploadStatusBadge status={uploadStatus} />}
-            {uploadError && <p className={styles.error}>{uploadError}</p>}
           </div>
 
           <div className={styles.saveAction}>
-            <button type="button" className={styles.primaryButton} disabled={downloading} onClick={handleDownload}>
+            <button
+              type="button"
+              className={`${styles.saveButton} ${styles.saveButtonTeal}`}
+              disabled={downloading}
+              onClick={handleDownload}
+            >
               {downloading ? "Menyiapkan..." : "Download Hasil"}
             </button>
             {downloadError && <p className={styles.error}>{downloadError}</p>}
           </div>
-        </div>
 
-        <button type="button" className={styles.doneButton} onClick={() => navigate("/done")}>
-          Selesai
-        </button>
-      </div>
+          {SHOW_DRIVE_SECTION && (
+            <div className={styles.saveAction}>
+              {driveConnected === false ? (
+                <>
+                  <button
+                    type="button"
+                    className={`${styles.saveButton} ${styles.saveButtonTeal}`}
+                    onClick={() => window.open(api.getOAuthAuthorizeUrl(), "_blank", "noopener")}
+                  >
+                    Hubungkan Google Drive
+                  </button>
+                  <p className={styles.saveHint}>Sambungkan akun untuk simpan ke Drive</p>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className={styles.saveButton}
+                    disabled={driveConnected === null || uploadStatus === "pending"}
+                    onClick={handleUploadDrive}
+                  >
+                    {uploadStatus === "success" ? "Tersimpan di Drive ✓" : "Simpan ke Google Drive"}
+                  </button>
+                  {uploadStatus && uploadStatus !== "success" && <UploadStatusBadge status={uploadStatus} />}
+                  {uploadError && <p className={styles.error}>{uploadError}</p>}
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <button type="button" className={styles.doneButton} onClick={() => navigate("/done")}>
+        Selesai →
+      </button>
+
+      {/* [W1] Modal isi nomor tujuan */}
+      {waModalOpen && waConnected && (
+        <WhatsappSendModal
+          accountPhone={waPhone}
+          sending={waStatus === "pending"}
+          error={waError}
+          onClose={() => setWaModalOpen(false)}
+          onSend={handleSendWhatsapp}
+        />
+      )}
     </div>
   );
 }

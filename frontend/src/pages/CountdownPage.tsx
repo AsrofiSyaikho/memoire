@@ -1,23 +1,12 @@
 // Modul F5 — CountdownPage
-// Jalur Kamera SAJA (Galeri skip halaman ini sepenuhnya — lihat FLOW.md step 5
-// & catatan pembagian tanggung jawab di checkpoint.md Modul F4).
-// Alur: getUserMedia pakai device dari context (dipilih di LivePreviewPage) ->
-// loop per slot: countdown -> capture frame ke canvas -> POST /capture/webcam ->
-// jeda singkat -> ulang -> setelah semua slot terisi, composite -> navigate /review.
-//
-// [F9 v2] Video di-mask BENERAN ke bentuk border (BorderMask, clip-path) —
-// sama seperti LivePreviewPage, gantiin overlay DecorationLayer generik v1.
-// Kotak preview ikut aspect-ratio slot asli template. Overlay ini cuma
-// visual, TIDAK ikut ke-capture — frame yang dikirim ke POST /capture/webcam
-// diambil dari videoRef lewat captureFrameAsBase64() di bawah, terpisah total
-// dari layer overlay ini (masking beneran terjadi di backend saat
-// compositePhotostrip, per-slot).
+// Jalur Kamera SAJA. Loop per slot: countdown -> capture frame ke canvas -> POST /capture/webcam
+// Signature moment sesuai UI_DESIGN_AND_TEMPLATES.md ("animasi confetti saat capture
+// berhasil"): flash putih singkat + ledakan confetti tiap kali satu slot terisi.
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import { useSession } from "../context/SessionContext";
 import CountdownOverlay from "../components/CountdownOverlay";
-import BorderMask from "../components/BorderMask";
 import styles from "./CountdownPage.module.css";
 
 type Phase = "connecting" | "counting" | "capturing" | "between-slots" | "compositing" | "error";
@@ -42,8 +31,7 @@ function captureFrameAsBase64(video: HTMLVideoElement): string {
 
 export default function CountdownPage() {
   const navigate = useNavigate();
-  const { template, source, sessionId, cameraDeviceId, countdownDuration, borderStyleKey } =
-    useSession();
+  const { template, source, sessionId, cameraDeviceId, countdownDuration } = useSession();
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -56,9 +44,10 @@ export default function CountdownPage() {
   const [slotTotal, setSlotTotal] = useState(template?.slot_count ?? 0);
   const [errorMessage, setErrorMessage] = useState("");
 
+  // Confetti burst — id tiap capture supaya animasi bisa di-remount ulang.
+  const [burstId, setBurstId] = useState<number | null>(null);
+
   // Guard: halaman ini cuma valid untuk jalur Kamera dengan device & durasi
-  // yang sudah dipilih di LivePreviewPage. Kalau ada yang kosong, balik ke
-  // titik yang sesuai supaya user melengkapi dulu.
   useEffect(() => {
     if (!template || !source || !sessionId) {
       navigate("/template", { replace: true });
@@ -73,8 +62,6 @@ export default function CountdownPage() {
     if (!sessionId || !cameraDeviceId || !countdownDuration || !videoRef.current) return;
 
     try {
-      // Progress terbaru dari backend — bukan diasumsikan dari state lokal,
-      // supaya aman kalau halaman ini di-retry setelah error di tengah jalan.
       const progress = await api.getSessionProgress(sessionId);
       let filled = progress.slot_filled;
       const total = progress.slot_total;
@@ -84,7 +71,6 @@ export default function CountdownPage() {
       while (filled < total) {
         if (cancelledRef.current) return;
 
-        // Hitung mundur untuk 1 slot.
         setPhase("counting");
         for (let s = countdownDuration; s >= 1; s--) {
           if (cancelledRef.current) return;
@@ -93,13 +79,21 @@ export default function CountdownPage() {
         }
         if (cancelledRef.current) return;
 
-        // Capture + kirim ke backend.
         setPhase("capturing");
         setDisplay("📸");
         const base64 = captureFrameAsBase64(videoRef.current);
         await api.captureWebcamFrame(sessionId, base64);
         filled += 1;
         setSlotFilled(filled);
+
+        // Signature moment: confetti meledak tiap capture sukses.
+        if (!cancelledRef.current) {
+          const id = Date.now();
+          setBurstId(id);
+          window.setTimeout(() => {
+            setBurstId((current) => (current === id ? null : current));
+          }, 1100);
+        }
 
         if (cancelledRef.current) return;
 
@@ -140,7 +134,6 @@ export default function CountdownPage() {
           await videoRef.current.play();
         }
 
-        // Cegah loop capture jalan dobel (mis. React StrictMode double-invoke effect di dev).
         if (!startedRef.current) {
           startedRef.current = true;
           runCaptureLoop();
@@ -181,6 +174,14 @@ export default function CountdownPage() {
           Slot {Math.min(slotFilled + (phase === "counting" || phase === "capturing" ? 1 : 0), slotTotal)} dari {slotTotal}
         </span>
         <h1 className={styles.title}>{template.name}</h1>
+
+        <div className={styles.slotProgress} aria-label={`${slotFilled} dari ${slotTotal} foto terisi`}>
+          {Array.from({ length: slotTotal }, (_, i) => (
+            <span key={i} className={`${styles.slotChip} ${i < slotFilled ? styles.slotChipFilled : ""}`}>
+              {i < slotFilled ? "✓" : i + 1}
+            </span>
+          ))}
+        </div>
       </header>
 
       <div
@@ -191,19 +192,28 @@ export default function CountdownPage() {
             : "4 / 3",
         }}
       >
-        <BorderMask borderStyleKey={borderStyleKey}>
-          <video ref={videoRef} className={styles.video} autoPlay playsInline muted />
-        </BorderMask>
+        <video ref={videoRef} className={styles.video} autoPlay playsInline muted />
 
         {phase === "connecting" && <CountdownOverlay display="Menyiapkan kamera..." variant="message" />}
         {phase === "counting" && <CountdownOverlay display={display} variant="number" />}
-        {phase === "capturing" && <CountdownOverlay display={display} variant="flash" />}
+        {phase === "capturing" && (
+          <>
+            {/* Flash putih singkat saat shutter */}
+            <div key={`flash-${display}`} className={styles.flash} aria-hidden="true" />
+            <CountdownOverlay display={display} variant="flash" />
+          </>
+        )}
         {phase === "between-slots" && <CountdownOverlay display={display} variant="message" />}
         {phase === "compositing" && <CountdownOverlay display="Menyusun photostrip..." variant="message" />}
+
+        {burstId !== null && <ConfettiBurst key={burstId} />}
       </div>
 
       {phase === "error" && (
         <div className={styles.errorBox}>
+          <span className={styles.errorIcon} aria-hidden="true">
+            😥
+          </span>
           <p>{errorMessage}</p>
           <div className={styles.errorActions}>
             <button type="button" className={styles.retryButton} onClick={handleRetry}>
@@ -215,6 +225,46 @@ export default function CountdownPage() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Ledakan confetti CSS murni — 12 potongan kertas warna tema melesat dari
+ *  tengah frame lalu memudar. Key={burstId} menjamin animasi jalan ulang
+ *  tiap capture. Tidak menghalangi interaksi (pointer-events: none). */
+const CONFETTI_PIECES = [
+  { dx: "-90px", dy: "-130px", rot: "160deg", color: "var(--color-pink-pop)" },
+  { dx: "70px", dy: "-150px", rot: "-200deg", color: "var(--color-sun-yellow)" },
+  { dx: "140px", dy: "-60px", rot: "240deg", color: "var(--color-teal-bright)" },
+  { dx: "160px", dy: "70px", rot: "-160deg", color: "var(--color-bold-purple)" },
+  { dx: "80px", dy: "150px", rot: "210deg", color: "var(--color-pink-pop)" },
+  { dx: "-70px", dy: "155px", rot: "-220deg", color: "var(--color-sun-yellow)" },
+  { dx: "-150px", dy: "65px", rot: "190deg", color: "var(--color-teal-bright)" },
+  { dx: "-160px", dy: "-70px", rot: "-180deg", color: "var(--color-bold-purple)" },
+  { dx: "-30px", dy: "-170px", rot: "150deg", color: "var(--color-teal-bright)" },
+  { dx: "35px", dy: "165px", rot: "-150deg", color: "var(--color-pink-pop)" },
+  { dx: "-125px", dy: "-20px", rot: "230deg", color: "var(--color-sun-yellow)" },
+  { dx: "120px", dy: "25px", rot: "-240deg", color: "var(--color-bold-purple)" },
+];
+
+function ConfettiBurst() {
+  return (
+    <div className={styles.confettiBurst} aria-hidden="true">
+      {CONFETTI_PIECES.map((piece, i) => (
+        <span
+          key={i}
+          className={styles.confettiPiece}
+          style={
+            {
+              "--dx": piece.dx,
+              "--dy": piece.dy,
+              "--rot": piece.rot,
+              background: piece.color,
+              animationDelay: `${(i % 4) * 40}ms`,
+            } as React.CSSProperties
+          }
+        />
+      ))}
     </div>
   );
 }

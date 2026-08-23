@@ -11,27 +11,32 @@
   font-family: var(--font-display);
   font-weight: 700;
   color: #fff;
-  text-shadow: 0 0 0 var(--color-ink-black);
   -webkit-text-stroke: 3px var(--color-ink-black);
-  animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 rgba(26, 26, 26, 0.35);
+  animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .number {
-  font-size: 140px;
+  font-size: clamp(96px, 22vw, 160px);
   line-height: 1;
 }
 
 .flash {
-  font-size: 90px;
+  font-size: clamp(64px, 14vw, 100px);
+  animation-name: snap-shake;
 }
 
 .message {
-  font-size: 40px;
-  -webkit-text-stroke: 2px var(--color-ink-black);
+  font-size: clamp(24px, 5vw, 36px);
+  -webkit-text-stroke: 0;
+  color: var(--color-ink-black);
   background: var(--color-pink-pop);
-  padding: 12px 28px;
+  padding: 12px 30px;
   border-radius: 999px;
   border: 4px solid var(--color-ink-black);
+  box-shadow: var(--shadow-md);
+  text-shadow: none;
 }
 
 @keyframes popBounce {
@@ -49,8 +54,21 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .content {
-    animation: none;
+/* Variasi khusus ikon shutter: sedikit goyang ala jepretan */
+@keyframes snap-shake {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.15) rotate(6deg);
+  }
+  70% {
+    transform: scale(1) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
   }
 }

@@ -13,6 +13,7 @@ interface SlotLayoutItem {
   y: number;
   width: number;
   height: number;
+  rotation?: number;
 }
 
 interface TemplateRow {
@@ -73,7 +74,7 @@ export async function compositePhotostrip(sessionId: number): Promise<{ finalPat
   const photos = db.query("SELECT * FROM photos WHERE session_id = ? ORDER BY slot_index ASC").all(sessionId) as PhotoRow[];
   if (photos.length !== template.slot_count) throw new Error(`Slot belum lengkap`);
 
-  // --- LOGIKA SEDERHANA & STABIL ---
+  // --- PROSES SLOT (ROTASI SETELAH CROP - PASTI BENAR) ---
   const slotComposites = await Promise.all(
     slotLayout.map(async (slot, index) => {
       const photo = photos[index];
@@ -81,14 +82,34 @@ export async function compositePhotostrip(sessionId: number): Promise<{ finalPat
         throw new Error(`File foto slot ${index + 1} hilang`);
       }
 
-      // Fix Korupsi: Konversi ke PNG lossless dulu, baru resize pakai fit cover bawaan sharp
+      // Fix Korupsi
       const safeBuffer = await sharp(photo.local_path).rotate().withMetadata().png().toBuffer();
-      
-      const resizedBuffer = await sharp(safeBuffer)
-        .resize(slot.width, slot.height, { fit: "cover", position: "centre" })
-        .toBuffer();
 
-      return { input: resizedBuffer, left: slot.x, top: slot.y };
+      const rotation = slot.rotation ?? 0;
+
+      if (rotation !== 0) {
+        // --- LOGIKA ROTASI (Crop Dulu, Baru Rotate) ---
+        
+        // 1. Resize ke ukuran slot (fit cover) dan LANGSUNG CROP di tengah
+        const croppedBuffer = await sharp(safeBuffer)
+          .resize(slot.width, slot.height, { fit: "cover", position: "centre" })
+          .toBuffer();
+
+        // 2. Rotate hasil crop sesuai derajat
+        const rotatedBuffer = await sharp(croppedBuffer)
+          .rotate(rotation, { background: { r: 0, g: 0, b: 0, alpha: 0 } }) // Transparan di sudut
+          .png()
+          .toBuffer();
+
+        return { input: rotatedBuffer, left: slot.x, top: slot.y };
+      } else {
+        // --- LOGIKA TANPA ROTASI (Standar) ---
+        const resizedBuffer = await sharp(safeBuffer)
+          .resize(slot.width, slot.height, { fit: "cover", position: "centre" })
+          .toBuffer();
+
+        return { input: resizedBuffer, left: slot.x, top: slot.y };
+      }
     })
   );
 

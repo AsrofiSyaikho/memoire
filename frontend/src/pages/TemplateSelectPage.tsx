@@ -24,8 +24,8 @@ export default function TemplateSelectPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Default ke '1x4'
-  const layoutParam = searchParams.get("layout") || "1x4";
+  // Default ke '1x3'
+  const layoutParam = searchParams.get("layout") || "1x3";
 
   const { template: selectedTemplate, setTemplate } = useSession();
 

@@ -117,22 +117,6 @@ function seedTemplates() {
     $frame_asset_path: "assets/frames/pixel-cinema-1x4.png",
   });
 
-  // Template 2: 1x3 (Polaroid)
-  insert.run({
-    $name: "Polaroid (1x3)",
-    $slug: "polaroid-1x3",
-    $slot_count: 3,
-    $layout_type: "vertical",
-    $canvas_width: 600,
-    $canvas_height: 1760,
-    $slot_layout: JSON.stringify([
-      { x: 0, y: 0, width: 600, height: 580 },
-      { x: 0, y: 585, width: 600, height: 580 },
-      { x: 0, y: 1170, width: 600, height: 580 },
-    ]),
-    $frame_asset_path: "assets/frames/polaroid-1x3.png",
-  });
-
   // Template 3: 2x2 (Perunggu)
   insert.run({
     $name: "Perunggu (2x2)",
@@ -142,11 +126,208 @@ function seedTemplates() {
     $canvas_width: 1200,
     $canvas_height: 1800,
     $slot_layout: JSON.stringify([
-      { x: 0, y: 180, width: 570, height: 570 },
-      { x: 585, y: 180, width: 570, height: 570 },
-      { x: 0, y: 780, width: 570, height: 570 },
-      { x: 585, y: 780, width: 570, height: 570 },
+      { x: 0, y: 165, width: 570, height: 570 },
+      { x: 605, y: 165, width: 570, height: 570 },
+      { x: 0, y: 790, width: 570, height: 570 },
+      { x: 605, y: 790, width: 570, height: 570 },
     ]),
     $frame_asset_path: "assets/frames/perunggu-2x2.png",
+  });
+
+  // --- TEMPLATE 4 (BARU): so-7 (Aesthetic Music 3 Slot) - PNG 1200 x 1800 ---
+  insert.run({
+    $name: "Aesthetic Music (3 Slot)",
+    $slug: "so-7",
+    $slot_count: 3,
+    $layout_type: "mixed",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      // Slot 1: Kotak besar di tengah atas (Tegak lurus / 0 derajat)
+      // PERKECIL width menjadi 600, dan TURUNKAN y menjadi 1000
+      { x: 150, y: 670, width: 870, height: 600, rotation: 0 },
+      
+      // Slot 2: Polaroid kiri bawah (Miring 15 derajat searah jarum jam)
+      { x: -50, y: 1100, width: 380, height: 460, rotation: 24 },
+      
+      // Slot 3: Polaroid kanan bawah (Miring -15 derajat berlawanan arah jarum jam)
+      { x: 735, y: 1000, width: 420, height: 480, rotation: -33 },
+    ]),
+    $frame_asset_path: "assets/frames/so7-1x3.png",
+  });
+
+  // capturing-moment-1x4 (Tegak lurus, margin 100px)
+  insert.run({
+    $name: "Capturing Moment (1x4)",
+    $slug: "capturing-moment-1x4",
+    $slot_count: 4,
+    $layout_type: "vertical",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 200, y: 170, width: 500, height: 365, rotation: 0 },
+      { x: 200, y: 540, width: 500, height: 365, rotation: 0 },
+      { x: 200, y: 910, width: 500, height: 365, rotation: 0 },
+      { x: 200, y: 1290, width: 500, height: 365, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/capturing-moment-1x4.png",
+  });
+
+  // family-strip-1x4 (Tegak lurus, margin 220px kiri/kanan)
+  insert.run({
+    $name: "Family Strip (1x4)",
+    $slug: "family-strip-1x4",
+    $slot_count: 4,
+    $layout_type: "vertical",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 350, y: 75, width: 500, height: 375, rotation: 0 },
+      { x: 350, y: 470, width: 500, height: 375, rotation: 0 },
+      { x: 350, y: 860, width: 500, height: 375, rotation: 0 },
+      { x: 350, y: 1250, width: 500, height: 375, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/family-strip-1x4.png",
+  });
+
+  // classic-strip-1x3 (Satu slot atas, dua slot bawah, banyak margin atas)
+  insert.run({
+    $name: "Classic Strip (1x3)",
+    $slug: "classic-strip-1x3",
+    $slot_count: 3,
+    $layout_type: "mixed",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 450, y: 160, width: 750, height: 620, rotation: 0 },
+      { x: -125, y: 570, width: 690, height: 620, rotation: -22 },
+      { x: 400, y: 1157, width: 750, height: 610, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/classic-strip-1x3.png",
+  });
+
+  // first-moment-1x3 (Scalloped edges, posisi center)
+  insert.run({
+    $name: "First Moment (1x3)",
+    $slug: "first-moment-1x3",
+    $slot_count: 3,
+    $layout_type: "vertical",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 315, y: 280, width: 550, height: 450, rotation: 0 },
+      { x: 315, y: 740, width: 550, height: 450, rotation: 0 },
+      { x: 315, y: 1190, width: 550, height: 450, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/first-moment-1x3.png",
+  });
+
+  // moment-together-2x3 (2 kolom x 3 baris)
+  insert.run({
+    $name: "Moment Together (2x3)",
+    $slug: "moment-together-2x3",
+    $slot_count: 6,
+    $layout_type: "grid",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 70, y: 250, width: 500, height: 350, rotation: 0 },
+      { x: 630, y: 250, width: 500, height: 350, rotation: 0 },
+      { x: 70, y: 620, width: 500, height: 350, rotation: 0 },
+      { x: 630, y: 620, width: 500, height: 350, rotation: 0 },
+      { x: 70, y: 990, width: 500, height: 350, rotation: 0 },
+      { x: 630, y: 990, width: 500, height: 350, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/moment-together-2x3.png",
+  });
+
+  // about-you-2x2 (2x2, dengan teks atas)
+  insert.run({
+    $name: "About You (2x2)",
+    $slug: "about-you-2x2",
+    $slot_count: 4,
+    $layout_type: "grid",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 70, y: 500, width: 480, height: 450, rotation: 0 },
+      { x: 650, y: 500, width: 480, height: 450, rotation: 0 },
+      { x: 70, y: 1060, width: 480, height: 450, rotation: 0 },
+      { x: 650, y: 1060, width: 480, height: 450, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/about-you-2x2.png",
+  });
+
+  // own-muse-2x3 (2 kolom x 3 baris, rotasi -10 di kanan)
+  insert.run({
+    $name: "Own Muse (2x3)",
+    $slug: "own-muse-2x3",
+    $slot_count: 6,
+    $layout_type: "grid",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 70, y: 250, width: 480, height: 350, rotation: 0 },
+      { x: 620, y: 250, width: 480, height: 350, rotation: -5 },
+      { x: 70, y: 620, width: 480, height: 350, rotation: 0 },
+      { x: 620, y: 620, width: 480, height: 350, rotation: -5 },
+      { x: 70, y: 990, width: 480, height: 350, rotation: 0 },
+      { x: 620, y: 990, width: 480, height: 350, rotation: -5 },
+    ]),
+    $frame_asset_path: "assets/frames/own-muse-2x3.png",
+  });
+
+  // reality-club-2x3 (2 kolom x 3 baris, garis tengah)
+  insert.run({
+    $name: "Reality Club (2x3)",
+    $slug: "reality-club-2x3",
+    $slot_count: 6,
+    $layout_type: "grid",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 70, y: 250, width: 480, height: 350, rotation: 0 },
+      { x: 650, y: 250, width: 480, height: 350, rotation: 0 },
+      { x: 70, y: 620, width: 480, height: 350, rotation: 0 },
+      { x: 650, y: 620, width: 480, height: 350, rotation: 0 },
+      { x: 70, y: 990, width: 480, height: 350, rotation: 0 },
+      { x: 650, y: 990, width: 480, height: 350, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/reality-club-2x3.png",
+  });
+
+  // special-memoire-1x3 (Lurus, margin 180px)
+  insert.run({
+    $name: "Special Memoire (1x3)",
+    $slug: "special-memoire-1x3",
+    $slot_count: 3,
+    $layout_type: "vertical",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 315, y: 120, width: 550, height: 490, rotation: 0 },
+      { x: 315, y: 620, width: 550, height: 490, rotation: 0 },
+      { x: 315, y: 1115, width: 550, height: 490, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/special-memoire-1x3.png",
+  });
+
+  // swag-2x3 (2 kolom x 3 baris)
+  insert.run({
+    $name: "Swag (2x3)",
+    $slug: "swag-2x3",
+    $slot_count: 6,
+    $layout_type: "grid",
+    $canvas_width: 1200,
+    $canvas_height: 1800,
+    $slot_layout: JSON.stringify([
+      { x: 70, y: 250, width: 480, height: 350, rotation: 0 },
+      { x: 650, y: 250, width: 480, height: 350, rotation: 0 },
+      { x: 70, y: 620, width: 480, height: 350, rotation: 0 },
+      { x: 650, y: 620, width: 480, height: 350, rotation: 0 },
+      { x: 70, y: 990, width: 480, height: 350, rotation: 0 },
+      { x: 650, y: 990, width: 480, height: 350, rotation: 0 },
+    ]),
+    $frame_asset_path: "assets/frames/swag-2x3.png",
   });
 }

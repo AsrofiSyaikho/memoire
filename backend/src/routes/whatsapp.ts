@@ -46,7 +46,7 @@ export const whatsappRoutes = new Elysia()
       }
 
       try {
-        const waMessageId = await sendImage(body.phone, session.final_local_path);
+        const waMessageId = await sendImage(body.phone, session.final_local_path, sessionId);
         db.prepare(
           "UPDATE sessions SET wa_message_id = ?, upload_status = 'success' WHERE id = ?"
         ).run(waMessageId, sessionId);

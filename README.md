@@ -9,6 +9,7 @@ Software photobooth lokal (Windows, single-user). Ambil foto → susun jadi phot
 | Backend | Bun + Elysia + SQLite (`bun:sqlite`) + `sharp` |
 | Frontend | React 19 + Vite + CSS Modules |
 | Kirim hasil | WhatsApp via Baileys (akun pribadi, linking QR sekali) |
+| Panel Admin | Login admin (`/admin`) — kelola template, riwayat sesi (read-only), caption WA & masa simpan; cron harian hapus file foto kedaluwarsa |
 | Simpan lain | Google Drive (backend utuh, tombol UI disembunyikan — flag `SHOW_DRIVE_SECTION` di `ReviewPage`) |
 
 ## Menjalankan
@@ -37,18 +38,26 @@ npm run dev        # port 5173
 
 > Baileys adalah API tidak resmi — gunakan nomor pribadi dengan risiko pembatasan akun disadari.
 
+## Panel Admin
+
+1. Buka `http://localhost:5173/admin/login`
+2. Login dengan akun default **admin / admin123** (di-seed otomatis saat boot pertama; ganti lewat DB)
+3. Fitur: kelola template (tambah/ubah/nonaktifkan via form PNG + koordinat slot), riwayat sesi (read-only + unduh ulang), pengaturan caption WA & masa simpan
+4. Cron harian otomatis menghapus file foto sesi yang lebih tua dari masa simpan (default 14 hari); data sesi tetap tersimpan sebagai riwayat
+
 ## Struktur project
 
 ```
 memoire/
 ├─ backend/    # Bun + Elysia — lihat backend/src
 ├─ frontend/   # React + Vite — lihat frontend/src
-└─ docs/       # PRD, arsitektur, flow, desain UI
+├─ docs/       # PRD, arsitektur, flow, desain UI
+└─ usecase/    # diagram UML (pengguna + brief diagram admin)
 ```
 
 ## Status
 
-**Selesai.** Sisa pekerjaan: menambah aset template frame PNG baru + menyelaraskan koordinat slot foto — panduan lengkap di `docs/ARCHITECTURE.md` → "Menambah template".
+**Selesai** — alur pengguna & Panel Admin keduanya terimplementasi. Sisa pekerjaan: menambah aset template frame PNG baru + menyelaraskan koordinat slot foto (sekarang bisa lewat `/admin/templates` tanpa sentuh kode, atau manual — panduan di `docs/ARCHITECTURE.md` → "Menambah template").
 
 ## Dokumentasi
 

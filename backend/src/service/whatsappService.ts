@@ -21,16 +21,13 @@ import makeWASocket, {
 } from "baileys";
 import QRCode from "qrcode";
 import { rmSync } from "node:fs";
+import { getWaCaption } from "../utils/settings";
 
 const AUTH_DIR = "storage/wa-auth";
 const RECONNECT_DELAY_MS = 4000;
 
-/** Caption fixed untuk semua kirim fotostrip (keputusan user, Modul W1). */
-export const WA_CAPTION = `Hai, ini hasil photonya. Terima kasih sudah mencoba!
-
-> Dibuat oleh Mahasiswa Prodi Sistem dan Teknologi Informasi`;
-
-
+/** Caption kirim WA kini bisa diubah Admin dari panel admin
+ *  (settings.wa_caption, nilai awal seedSettings di storage/db.ts). */
 interface WhatsappState {
   connected: boolean;
   phone: string | null;
@@ -192,7 +189,11 @@ export async function logoutWhatsapp(): Promise<void> {
 
 /** Kirim gambar (photostrip final) ke nomor tujuan + caption fixed.
  *  Melempar Error dengan pesan ramah-user kalau belum terhubung / nomor salah. */
-export async function sendImage(phone: string, filePath: string): Promise<string> {
+export async function sendImage(
+  phone: string,
+  filePath: string,
+  sessionId?: number
+): Promise<string> {
   if (!sock || !connectedPhone) {
     throw new Error("WhatsApp belum terhubung. Scan QR dulu di halaman Hubungkan WhatsApp.");
   }
@@ -200,7 +201,19 @@ export async function sendImage(phone: string, filePath: string): Promise<string
   const buffer = Buffer.from(await Bun.file(filePath).arrayBuffer());
   const result = await sock.sendMessage(jidFor(digits), {
     image: buffer,
-    caption: WA_CAPTION,
+    caption: getWaCaption(),
   });
-  return result?.key?.id ?? "";
+  const waMessageId = result?.key?.id ?? "";
+
+  // [ADMIN] Catat waktu kirim terakhir untuk riwayat sesi di panel admin.
+  if (sessionId != null) {
+    try {
+      const { db } = await import("../storage/db");
+      db.prepare("UPDATE sessions SET wa_sent_at = datetime('now') WHERE id = ?").run(sessionId);
+    } catch {
+      // Riwayat admin tidak boleh menggagalkan pengiriman.
+    }
+  }
+
+  return waMessageId;
 }

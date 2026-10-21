@@ -1,0 +1,748 @@
+/* Micro-interaction bersama panel admin: hover = angkat + shadow tumbuh,
+   tekan = turun + shadow hilang (neo-pop offset solid). Semua hormat
+   prefers-reduced-motion. */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.addButton {
+  padding: 12px 18px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: var(--color-pink-pop);
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  transition: translate 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.addButton:hover {
+  translate: -2px -2px;
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+}
+
+.addButton:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filterChip {
+  padding: 6px 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: translate 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.filterChip:hover {
+  translate: -1px -1px;
+  box-shadow: var(--shadow-xs);
+}
+
+.filterChip:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+.filterChipActive {
+  background: var(--color-sun-yellow);
+  box-shadow: var(--shadow-xs);
+}
+
+.notice {
+  padding: 10px 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: #dcf7f0;
+  font-weight: 600;
+  animation: popIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.error {
+  padding: 10px 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: #ffe3e6;
+  color: var(--color-error);
+  font-weight: 700;
+  animation: popIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stateText {
+  font-weight: 600;
+  color: #555;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 3px solid var(--color-ink-black);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: popIn 260ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.card:hover {
+  translate: -2px -2px;
+  box-shadow: var(--shadow-md);
+}
+
+.cardInactive {
+  opacity: 0.65;
+}
+
+/* Frame PNG strip rasionya ekstrem (mis. 591×1772) — kunci tinggi area
+   preview dan gambar SELALU contain di dalamnya (img max-% tidak reliable
+   di dalam grid row auto). Flex centering + overflow hidden mencegah gambar
+   meluber menimpa teks kartu. */
+.thumbWrap {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+  background:
+    var(--dots-image) 0 0 / var(--dots-size) repeat,
+    var(--color-soft-cream);
+  border-bottom: 2px solid var(--color-ink-black);
+  overflow: hidden;
+}
+
+.thumb {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(26, 26, 26, 0.15);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.thumbFallback {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #999;
+}
+
+.cardBody {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1; /* isi kartu meregang sehingga tinggi kartu satu baris seragam */
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.cardMeta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #555;
+  /* Meta bisa panjang (slug + layout + slot + canvas) — pecah rapi, jangan
+     meluber keluar kartu seperti sebelumnya. */
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 3px 12px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-xs);
+}
+
+.badgeActive {
+  background: var(--color-teal-bright);
+}
+
+.badgeInactive {
+  background: #eee;
+}
+
+.cardActions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto; /* tombol selalu di dasar kartu, sejajar antar kolom */
+  padding-top: 6px;
+}
+
+.smallButton {
+  padding: 7px 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: translate 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.smallButton:hover {
+  translate: -1px -1px;
+  box-shadow: var(--shadow-xs);
+  filter: brightness(1.03);
+}
+
+.smallButton:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+.smallButtonWarn {
+  background: #ffd9dd;
+}
+
+/* ---------------------------------------------------------------------
+   Modal tambah/ubah template — popup di atas halaman; backdrop klik =
+   tutup, Esc = tutup, body scroll terkunci selama terbuka, konten modal
+   scroll sendiri kalau melebihi tinggi layar.
+   --------------------------------------------------------------------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(26, 26, 26, 0.45);
+  backdrop-filter: blur(2px);
+  animation: fadeIn 160ms ease;
+}
+
+/* Target: seluruh isi modal terlihat tanpa scroll di semua layar. Ukuran
+   dikompak-kan (padding/input rapat); max-height hampir seluruh layar dan
+   body modal scroll HANYA sebagai jaring pengaman layar sangat pendek. */
+.modal {
+  width: min(920px, 100%);
+  max-height: calc(100svh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 3px solid var(--color-ink-black);
+  border-radius: var(--radius-xl);
+  box-shadow: 10px 10px 0 var(--color-ink-black);
+  animation: popIn 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+  border-bottom: 2px solid var(--color-ink-black);
+  background: var(--color-soft-cream);
+  flex-shrink: 0;
+}
+
+.modalBody {
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px 14px;
+  border-top: 2px solid var(--color-ink-black);
+  background: var(--color-soft-cream);
+  flex-shrink: 0;
+}
+
+.closeButton {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 50%;
+  background: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: translate 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.closeButton:hover {
+  background: #ffd9dd;
+  translate: -1px -1px;
+  box-shadow: var(--shadow-xs);
+}
+
+.closeButton:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+.formTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Judul field di dalam div.label (dipakai field file upload supaya klik
+   judul tidak mengaktifkan input apapun). */
+.labelTitle {
+  font-weight: 700;
+}
+
+.input {
+  padding: 7px 10px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.9rem;
+  background: var(--color-soft-cream);
+  transition: box-shadow 120ms ease, translate 120ms ease;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--color-pink-pop);
+  outline-offset: 1px;
+}
+
+/* Live preview frame + overlay slot koordinat. */
+.previewSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-soft-cream);
+  border: 2px dashed var(--color-ink-black);
+  border-radius: var(--radius-md);
+}
+
+.previewTitle {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.previewCanvasWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  background:
+    var(--dots-image) 0 0 / var(--dots-size) repeat,
+    #ffffff;
+  border: 2px solid rgba(26, 26, 26, 0.25);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Box berukuran DI-SET via inline style (hasil contain-fit JS dari ukuran
+   wrap & rasio gambar) — bukan flex/auto yang bisa melebar tidak sesuai
+   rasio pada gambar ekstrem. Overlay slot dihitung terhadap box ini. */
+.previewFrameBox {
+  position: relative;
+  flex-shrink: 0;
+  line-height: 0;
+  border: 1px solid rgba(26, 26, 26, 0.15);
+  background: #ffffff;
+}
+
+.previewSlot {
+  position: absolute;
+  border: 2px solid var(--color-pink-pop);
+  background: rgba(255, 110, 199, 0.18);
+  border-radius: 4px;
+  cursor: move; /* tarik = geser posisi */
+}
+
+.previewSlot:active {
+  cursor: grabbing;
+}
+
+/* Handle pojok kanan-bawah — tarik = resize slot. Untuk slot ter-rotate,
+   handle di-counter-rotate via inline style (TSX) agar selalu tegak. */
+.previewSlotHandle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 50%;
+  background: var(--color-sun-yellow);
+  cursor: nwse-resize;
+  box-shadow: 0 0 0 2px #ffffff;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previewSlot,
+  .previewSlotHandle {
+    transition: none;
+  }
+}
+
+.previewSlotBad {
+  border-color: var(--color-error);
+  background: rgba(217, 56, 67, 0.22);
+  border-style: dashed;
+}
+
+.previewSlotIndex {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-ink-black);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.previewHint {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* Upload Frame PNG — hitbox hanya di tombol "Pilih File". Baris teks/nama
+   file tidak membuka file explorer. */
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fileButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: translate 120ms ease, box-shadow 120ms ease, background 120ms ease;
+  flex-shrink: 0;
+}
+
+.fileButton:hover {
+  translate: -1px -1px;
+  box-shadow: var(--shadow-xs);
+  background: var(--color-sun-yellow);
+}
+
+.fileButton:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+/* Input file sendiri tidak terlihat & tidak pernah jadi hitbox lebar —
+   dia nested di dalam label-tombol, jadi klik tombol = klik input. */
+.fileInputHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #555;
+  padding: 7px 12px;
+  background: var(--color-soft-cream);
+  border: 2px dashed rgba(26, 26, 26, 0.25);
+  border-radius: var(--radius-md);
+}
+
+.fileClear {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 50%;
+  background: #ffd9dd;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: translate 120ms ease, box-shadow 120ms ease;
+}
+
+.fileClear:hover {
+  translate: -1px -1px;
+  box-shadow: var(--shadow-xs);
+}
+
+.fileClear:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fileButton,
+  .fileClear {
+    transition: none;
+  }
+}
+
+/* DESKTOP: koordinat slot (kiri) + live preview (kanan) berdampingan.
+   Layar sempit: kembali menumpuk vertikal. */
+.editorGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 1100px) {
+  .editorGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    align-items: start;
+  }
+
+  /* Di desktop preview butuh ruang tinggi — batasi wrap agar tak melebar
+     melebihi kolom kanan. */
+  .previewCanvasWrap {
+    height: 420px;
+  }
+}
+
+.slotFieldset {
+  border: 2px dashed var(--color-ink-black);
+  border-radius: var(--radius-md);
+  padding: 8px 12px 10px;
+  min-width: 0;
+}
+
+.slotLegend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+/* Grid anti-overflow: indeks + 5 input (X, Y, Width, Height, R) rata sama
+   lebar — tidak ada kolom yang terdorong keluar fieldset di lebar mana pun. */
+.slotRow {
+  display: grid;
+  grid-template-columns: 26px repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Input koordinat pakai type="text" + inputMode numeric — tanpa spinner
+   up/down. Hapus isi = kosong sementara; nilai terakhir dikembalikan saat
+   blur/commit (tidak dipaksa 0). */
+.slotInput {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.slotInput::-webkit-outer-spin-button,
+.slotInput::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.slotRow:last-child {
+  border-bottom: none;
+}
+
+.slotIndex {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.slotField {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  min-width: 0;
+}
+
+.formActions {
+  display: flex;
+  gap: 10px;
+}
+
+.primaryButton {
+  padding: 10px 22px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: var(--color-teal-bright);
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: translate 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.primaryButton:hover {
+  translate: -2px -2px;
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+}
+
+.primaryButton:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Keyframes — dimatikan untuk pengguna prefers-reduced-motion (aturan tema). */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .notice,
+  .error,
+  .overlay,
+  .modal {
+    animation: none;
+  }
+
+  .addButton,
+  .filterChip,
+  .smallButton,
+  .primaryButton,
+  .closeButton,
+  .input,
+  .card {
+    transition: none;
+  }
+}

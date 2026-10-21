@@ -1,0 +1,141 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    var(--wash-a),
+    var(--dots-image) 0 0 / var(--dots-size) repeat,
+    var(--color-soft-cream);
+}
+
+.card {
+  width: min(400px, 100%);
+  background: #ffffff;
+  border: 3px solid var(--color-ink-black);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 32px 28px;
+  animation: cardPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-bold-purple);
+  margin-bottom: 4px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  font: inherit;
+  background: var(--color-soft-cream);
+}
+
+.input {
+  transition: box-shadow 120ms ease;
+}
+
+.input:hover {
+  box-shadow: var(--shadow-xs);
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--color-pink-pop);
+  outline-offset: 1px;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: #ffe3e6;
+  color: var(--color-error);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.submitButton {
+  margin-top: 4px;
+  padding: 12px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: var(--color-pink-pop);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.submitButton:not(:disabled):hover {
+  translate: -2px -2px;
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+}
+
+.submitButton:not(:disabled):active {
+  translate: 2px 2px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+
+  .input,
+  .submitButton {
+    transition: none;
+  }
+
+  .submitButton:not(:disabled):hover {
+    translate: none;
+    box-shadow: var(--shadow-sm);
+  }
+}

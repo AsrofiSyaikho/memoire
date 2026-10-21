@@ -9,6 +9,8 @@
 | Database | SQLite (`memoire.sqlite`) | Single-file, zero-config |
 | Image processing | sharp | Resize slot (`fit: cover`), composite frame PNG & decorations |
 | WhatsApp | `baileys` 7 | Terbukti kompatibel dengan runtime Bun; kredensial persist di `storage/wa-auth/` |
+| Panel Admin | React (halaman `/admin/*`) + auth cookie httpOnly | Login username+password (bcrypt via `Bun.password`); token sesi di memory backend; akun dibuat lewat DB (tabel `admins`) |
+| Job harian | `service/cleanupService.ts` | Hapus file foto sesi kedaluwarsa; baris DB tetap ada; cek tiap 1 jam, eksekusi maks 1×/hari kalender |
 | Cloud storage | `googleapis` | OAuth2 Drive — backend aktif, UI disembunyikan |
 | Frontend | React 19 + Vite | CSS Modules co-located, react-router v7 |
 | Font | Baloo 2 + Inter | Self-hosted via `@fontsource-variable/*` (diimpor di `main.tsx`) |
@@ -64,10 +66,11 @@ memoire/
 
 ## Database (SQLite)
 
-- **`templates`** — id, name, slug (unique), slot_count, layout_type (`vertical`|`grid`), canvas_width, canvas_height, slot_layout (JSON `[{x,y,width,height},…]`), frame_asset_path, is_custom, created_at. Di-seed di `seedTemplates()` (`storage/db.ts`).
-- **`sessions`** — id, created_at, source, template_id (FK), status (`in_progress`|`completed`), final_local_path, final_drive_file_id (tidak dipakai UI), upload_status (`pending`/`success`/`failed` — direuse untuk status kirim WA), wa_message_id, decorations (JSON, nullable).
+- **`admins`** — id, username (unique), password_hash, created_at. Dibuat lewat DB (insert manual / seed), tanpa UI pembuatan akun.
+- **`templates`** — id, name, slug (unique), slot_count, layout_type (`vertical`|`grid`), canvas_width, canvas_height, slot_layout (JSON `[{x,y,width,height},…]`), frame_asset_path, `is_active` (soft delete; default 1), is_custom, created_at. Di-seed di `seedTemplates()` (`storage/db.ts`).
+- **`sessions`** — id, created_at, source, template_id (FK), status (`in_progress`|`completed`), final_local_path, final_drive_file_id (tidak dipakai UI), upload_status (`pending`/`success`/`failed` — direuse untuk status kirim WA), wa_message_id, decorations (JSON, nullable), **`files_deleted_at`** (penanda cron; NULL = file masih ada).
 - **`photos`** — id, session_id (FK), slot_index, raw_path (asli, tak pernah ditimpa), local_path (versi aktif hasil filter), drive_file_id, filter_used, created_at.
-- **`settings`** — key-value (refresh token Drive).
+- **`settings`** — key-value: refresh token Drive, **`wa_caption`** (caption kirim WA, awal: "Hai, ini hasil photonya. Terima kasih sudah mencoba!"), **`session_retention_days`** (masa simpan file foto, default 14).
 
 Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
@@ -94,6 +97,34 @@ Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
 `slot_index` selalu dihitung backend (`COUNT(*) photos`), sesi penuh/`completed` menolak capture baru.
 
+### Endpoint Admin (`/admin/*`, semua butuh autentikasi kecuali login)
+
+| Method | Path | Fungsi |
+|---|---|---|
+| POST | `/admin/login` | Verifikasi username+password (bcrypt), mulai sesi via cookie httpOnly |
+| POST | `/admin/logout` | Akhiri sesi login + hapus cookie |
+| GET | `/admin/templates` | Daftar semua template (termasuk nonaktif) |
+| POST | `/admin/templates` | Tambah template (nama, slug, layout, slot, PNG, koordinat slot) |
+| PUT | `/admin/templates/:id` | Ubah template |
+| PATCH | `/admin/templates/:id/status` | Toggle `is_active` (soft delete) |
+| GET | `/admin/sessions` | Riwayat sesi (read-only, urut terbaru) |
+| GET | `/admin/sessions/:id/download` | Unduh ulang file final sesi |
+| GET | `/admin/settings` | Baca caption WA & masa simpan |
+| PUT | `/admin/settings` | Simpan caption WA &/atau masa simpan |
+
+Validasi tambah/ubah template: PNG valid & tidak rusak (dicek via `sharp` metadata), slug unik, kombinasi layout+slot didukung (1×3 = 3 slot, 1×4 vertikal = 4 slot, 2×2 grid = 4 slot), jumlah koordinat = jumlah slot, tiap slot di dalam canvas & berukuran > 0. Tambah/ubah template memakai `multipart/form-data` (field PNG `file` + field form); `slot_layout` dikirim sebagai string JSON — Elysia otomatis meng-parse nilai multipart berawalan `[`, jadi backend menerima keduanya. Canvas w×h selalu mengikuti dimensi PNG yang diunggah.
+
+> **Catatan admin routes**: semua route di bawah `/admin/login` dibungkus `.guard()` bawaan Elysia yang memverifikasi cookie `memoire_admin_session` per-request (401 kalau tidak valid). Tabel `admins` di-seed akun `admin`/`admin123` saat boot pertama.
+
+### Cron pembersihan file (job harian, `service/cleanupService.ts`)
+
+1. Loop cek tiap 1 jam; eksekusi maks 1× per tanggal kalender (variable `lastRunDate`).
+2. Baca `session_retention_days` dari `settings` (default 14).
+3. Cari sesi lebih tua dari N hari dengan `files_deleted_at IS NULL`.
+4. Per sesi: hapus file foto (raw, lokal, final) → set `files_deleted_at` + kosongkan `final_local_path`; baris `photos` di-update (`raw_path`/`local_path` = NULL, `deleted_at` terisi).
+5. Gagal hapus satu sesi → catat error, lanjut ke sesi berikutnya (job tidak berhenti; dicoba lagi eksekusi berikutnya).
+6. Baris database **tidak pernah dihapus** — riwayat tetap; UI admin menampilkan "Foto sudah dihapus" untuk `files_deleted_at` terisi.
+
 ## Pipeline composite (`compositePhotostrip`)
 
 1. Validasi sesi & jumlah foto sesuai `slot_layout`.
@@ -107,10 +138,12 @@ Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
 - `startWhatsAppService()` dipanggil saat boot; kredensial persist di `storage/wa-auth/` → linked sekali, boot berikutnya auto-reconnect.
 - Event `connection.update`: QR → PNG data-url (quiet zone 4 modul, background putih); `open` → simpan nomor; `close` → auto-reconnect 4s, kecuali `loggedOut` → hapus kredensial lama → konek ulang (QR baru otomatis terbit).
-- `sendImage(phone, filePath)`: normalisasi `08xx/+62xx/8xx → 62xx` → `sendMessage(jid, { image: Buffer, caption })`. Caption fixed: `"Hai, ini hasil photonya. Terima kasih sudah mencoba!"`.
+- `sendImage(phone, filePath)`: normalisasi `08xx/+62xx/8xx → 62xx` → `sendMessage(jid, { image: Buffer, caption })`. Caption dibaca dari `settings.wa_caption` (awal: "Hai, ini hasil photonya. Terima kasih sudah mencoba!" — diubah dari panel admin).
 - `logoutWhatsapp()`: logout + hapus folder kredensial.
 
 ## Menambah template (sisa pekerjaan)
+
+> Setelah Panel Admin jadi, langkah di bawah ini bisa dilakukan lewat form admin (unggah PNG + isi koordinat slot) tanpa menyentuh kode. Panduan manual tetap dipertahankan.
 
 Template = 1 baris di tabel `templates` + 1 PNG frame. Composite menempel **foto dulu, frame PNG di atasnya** — jadi area foto pada PNG harus **transparan**, dan `slot_layout` harus pas dengan area transparan itu.
 
@@ -129,4 +162,5 @@ Template = 1 baris di tabel `templates` + 1 PNG frame. Composite menempel **foto
 
 - Backend `bun run dev` (port 3000) + frontend `npm run dev` (port 5173); sesuaikan `FRONTEND_ORIGIN` & `VITE_API_BASE_URL` kalau port beda.
 - WhatsApp: buka `/whatsapp`, scan QR sekali.
+- Admin: buat akun lewat DB (insert ke tabel `admins`), lalu login di `/admin/login`.
 - (Opsional, jika Drive diaktifkan lagi) kredensial OAuth2 Google Cloud Console.

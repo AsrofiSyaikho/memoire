@@ -134,3 +134,48 @@ export interface Frame {
   slot_count: number;
   image_path: string; // Pastikan sinkron dengan kolom DB image_path
 }
+
+// ---------------------------------------------------------------------
+// [ADMIN] Panel admin — kontrak endpoint /admin/* (lihat ARCHITECTURE.md)
+// ---------------------------------------------------------------------
+
+export interface AdminTemplate extends Omit<Template, "is_custom"> {
+  is_active: boolean;
+  is_custom: number;
+}
+
+export interface AdminSessionRow {
+  id: number;
+  created_at: string;
+  source: string;
+  status: string;
+  template_id: number;
+  template_name: string | null;
+  template_slug: string | null;
+  photo_count: number;
+  files_deleted_at: string | null;
+  wa_sent_at: string | null;
+  has_final_file: boolean;
+}
+
+export interface AdminSettings {
+  wa_caption: string;
+  session_retention_days: number;
+}
+
+export interface AdminTemplatePayload {
+  name: string;
+  slug: string;
+  slot_count: number;
+  layout_type: string;
+  slot_layout: SlotLayoutInput[];
+}
+
+export interface SlotLayoutInput {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Rotasi slot dalam derajat (boleh negatif) — dipakai pipeline composite. */
+  rotation?: number;
+}

@@ -1,0 +1,121 @@
+.page {
+  min-height: 100svh;
+  display: flex;
+  background:
+    var(--wash-b),
+    var(--dots-image) 0 0 / var(--dots-size) repeat,
+    var(--color-soft-cream);
+}
+
+.checking {
+  margin: auto;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 18px;
+  background: #ffffff;
+  border-right: 3px solid var(--color-ink-black);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brandTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.brandSubtitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--color-bold-purple);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navLink {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  font-weight: 700;
+  color: var(--color-ink-black);
+  text-decoration: none;
+  transition: translate 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+.navLink:hover {
+  background: var(--color-sun-yellow);
+  border-color: var(--color-ink-black);
+  translate: 3px 0; /* geser kecil ke kanan — feedback navigasi */
+}
+
+.navLink:active {
+  translate: 1px 0;
+}
+
+.navLinkActive {
+  background: var(--color-pink-pop);
+  border: 2px solid var(--color-ink-black);
+  box-shadow: var(--shadow-xs);
+}
+
+.logoutButton {
+  margin-top: auto;
+  padding: 10px 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: var(--color-teal-bright);
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: translate 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.logoutButton:hover {
+  translate: -1px -1px;
+  box-shadow: var(--shadow-sm);
+  filter: brightness(1.05);
+}
+
+.logoutButton:active {
+  translate: 2px 2px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .logoutButton {
+    transition: none;
+  }
+
+  .navLink:hover {
+    translate: none;
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 40px;
+  position: relative;
+  z-index: 1;
+}

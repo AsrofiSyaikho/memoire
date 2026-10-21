@@ -1,6 +1,10 @@
 // Client HTTP tipis ke backend Elysia. Satu tempat untuk base URL, error handling,
 // dan bentuk request/response — supaya pages/components tidak fetch() manual sendiri-sendiri.
 import type {
+  AdminSessionRow,
+  AdminSettings,
+  AdminTemplate,
+  SlotLayoutInput,
   CaptureResult,
   CompositeResponse,
   CreateSessionPayload,
@@ -111,6 +115,11 @@ export const api = {
     return `${API_BASE}/sessions/${sessionId}/download`;
   },
 
+  /** [ADMIN] URL aset statis backend (mis. frame PNG template). */
+  getAssetUrl(assetPath: string): string {
+    return `${API_BASE}/${assetPath}`;
+  },
+
   /** Jalur Galeri (upload file lokal). */
   captureUpload(sessionId: number, file: File): Promise<CaptureResult> {
     const formData = new FormData();
@@ -169,6 +178,102 @@ export const api = {
     return request<SendWhatsappResponse>(`/sessions/${sessionId}/send-whatsapp`, {
       method: "POST",
       body: JSON.stringify({ phone }),
+    });
+  },
+
+  // ---------------------------------------------------------------------
+  // [ADMIN] Panel admin — semua endpoint /admin/* memakai cookie sesi
+  // (credentials: "include" supaya browser mengirim cookie httpOnly).
+  // ---------------------------------------------------------------------
+
+  loginAdmin(username: string, password: string): Promise<{ ok: boolean }> {
+    return request<{ ok: boolean }>("/admin/login", {
+      method: "POST",
+      credentials: "include",
+      body: JSON.stringify({ username, password }),
+    });
+  },
+
+  logoutAdmin(): Promise<{ ok: boolean }> {
+    return request<{ ok: boolean }>("/admin/logout", {
+      method: "POST",
+      credentials: "include",
+    });
+  },
+
+  getAdminTemplates(): Promise<AdminTemplate[]> {
+    return request<AdminTemplate[]>("/admin/templates", { credentials: "include" });
+  },
+
+  createAdminTemplate(payload: {
+    name: string;
+    slug: string;
+    slot_count: number;
+    layout_type: string;
+    slot_layout: SlotLayoutInput[];
+    file: File;
+  }): Promise<{ ok: boolean; id?: number }> {
+    const formData = new FormData();
+    formData.append("name", payload.name);
+    formData.append("slug", payload.slug);
+    formData.append("slot_count", String(payload.slot_count));
+    formData.append("layout_type", payload.layout_type);
+    formData.append("slot_layout", JSON.stringify(payload.slot_layout));
+    formData.append("file", payload.file);
+    return request("/admin/templates", { method: "POST", credentials: "include", body: formData });
+  },
+
+  updateAdminTemplate(
+    id: number,
+    payload: {
+      name: string;
+      slug: string;
+      slot_count: number;
+      layout_type: string;
+      slot_layout: SlotLayoutInput[];
+      file?: File;
+    }
+  ): Promise<{ ok: boolean }> {
+    const formData = new FormData();
+    formData.append("name", payload.name);
+    formData.append("slug", payload.slug);
+    formData.append("slot_count", String(payload.slot_count));
+    formData.append("layout_type", payload.layout_type);
+    formData.append("slot_layout", JSON.stringify(payload.slot_layout));
+    if (payload.file) formData.append("file", payload.file);
+    return request(`/admin/templates/${id}`, {
+      method: "PUT",
+      credentials: "include",
+      body: formData,
+    });
+  },
+
+  setAdminTemplateStatus(id: number, isActive: boolean): Promise<{ ok: boolean }> {
+    return request(`/admin/templates/${id}/status`, {
+      method: "PATCH",
+      credentials: "include",
+      body: JSON.stringify({ is_active: isActive }),
+    });
+  },
+
+  getAdminSessions(): Promise<AdminSessionRow[]> {
+    return request<AdminSessionRow[]>("/admin/sessions", { credentials: "include" });
+  },
+
+  /** URL unduh file final sesi (Content-Disposition: attachment). */
+  getAdminSessionDownloadUrl(sessionId: number): string {
+    return `${API_BASE}/admin/sessions/${sessionId}/download`;
+  },
+
+  getAdminSettings(): Promise<AdminSettings> {
+    return request<AdminSettings>("/admin/settings", { credentials: "include" });
+  },
+
+  updateAdminSettings(payload: Partial<AdminSettings>): Promise<{ ok: boolean }> {
+    return request("/admin/settings", {
+      method: "PUT",
+      credentials: "include",
+      body: JSON.stringify(payload),
     });
   },
 };

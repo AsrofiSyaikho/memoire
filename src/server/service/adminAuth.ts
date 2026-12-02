@@ -41,8 +41,9 @@ export function loginAdmin(
 ): Promise<LoginResult> {
   return (async () => {
     pruneExpired();
-    // [SECURITY] TC-N-14: kredensial bawaan (admin/admin123) DITOLAK di
-    // produksi, walau baris `admins` lama masih memakai hash itu.
+    // [SECURITY] TC-N-14: password bawaan lama (admin/admin123) DITOLAK di
+    // produksi, walau baris `admins` lama masih memakai hash itu. Akun awal
+    // sekarang admin/12345678 (bisa diganti lewat ADMIN_USERNAME/ADMIN_PASSWORD).
     if (
       process.env.NODE_ENV === "production" &&
       username.trim() === "admin" &&

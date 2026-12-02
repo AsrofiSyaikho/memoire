@@ -8,7 +8,7 @@
 | Framework | Elysia | Semua API di bawah `/api`; server juga menyajikan build client (`dist/`) di origin & port yang sama — tanpa CORS |
 | Database | SQLite (`memoire.sqlite`) | Single-file, zero-config |
 | Image processing | sharp | Resize slot (`fit: cover`), composite frame PNG & decorations |
-| WhatsApp | `baileys` 7 | Terbukti kompatibel dengan runtime Bun; kredensial persist di `storage/wa-auth/` |
+| WhatsApp | `baileys` 7 | Terbukti kompatibel dengan runtime Bun; kredensial persist di `storage/wa-auth/` (ikut `LOCAL_STORAGE_PATH` → `/data/storage/wa-auth` di Docker) |
 | Panel Admin | React (halaman `/admin/*`) + auth cookie httpOnly | Login username+password (bcrypt via `Bun.password`); token sesi di memory backend; akun dibuat lewat DB (tabel `admins`) |
 | Riwayat sesi admin | `routes/admin.ts` | `GET /admin/sessions?limit=&offset=` (default 25, maks 100) + index `sessions(created_at)` — dijaga di bawah NFR-05 |
 | Job harian | `service/cleanupService.ts` | Hapus file foto sesi kedaluwarsa; baris DB tetap ada; cek tiap 1 jam, eksekusi maks 1×/hari kalender |
@@ -39,7 +39,7 @@ Server Bun (port 3000) — API /api + menyajikan build client (dist/)
 
 - **Deployment:** satu proses Bun yang menyajikan build client (`dist/`) + API `/api` di belakang HTTPS + domain (reverse proxy cukup meneruskan ke port 3000). Image produksi sudah disediakan: `Dockerfile` (build multi-stage, `bun install --frozen-lockfile`, port dari env `PORT`) + `.dockerignore`; semua state runtime (`memoire.sqlite`, foto, `storage/wa-auth`) diarahkan ke volume `/data` lewat `DATABASE_PATH` dan `LOCAL_STORAGE_PATH`. Tidak ada CORS karena UI & API satu origin; `VITE_API_BASE_URL` hanya perlu diisi kalau client sengaja dipisah. `bun:sqlite` masih memadai untuk skala mono-instance (WAL mode disarankan).
 - **Isolasi sesi pelanggan (perubahan terbesar):** saat ini alur mengandalkan satu sesi aktif per mesin; targetnya API session (POST /sessions, capture, composite, download, send-whatsapp) wajib dipindah ke **sesi per token/tautan** — membuat sesi menghasilkan URL tamu yang di-share ke pelanggan, dan semua endpoint sesi memvalidasi kepemilikan token agar sesi antar pelanggan tidak saling terlihat.
-- **Baileys per tenant:** `startWhatsAppService()` adalah singleton satu akun; targetnya satu koneksi per tenant/event dengan kredensial di `storage/wa-auth/<tenant>/`, ditautkan via QR per tenant, dan pemilihan akun pengirim per sesi/receipt.
+- **Nomor WA tujuan per sesi:** `startWhatsAppService()` tetap satu akun pengirim per instalasi (kredensial `storage/wa-auth/`). Nomor tujuan dikirim pelanggan pada `POST /sessions/:id/send-whatsapp` untuk sesi itu — tidak ada akun WA per tenant dan tidak ada nomor yang disimpan sebagai data tenant.
 - **Storage & cron:** foto tetap di disk server dengan masa simpan (default 14 hari) + cron harian pertah hi handbook; pertimbangkan volume/backup terpisah untuk foto pelanggan.
 - **Panel Admin** menjadi operasi remote — tidak ada perubahan auth (cookie httpOnly token-sesi di memory backend cukup, sudah per-host).
 
@@ -131,7 +131,7 @@ Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
 Validasi tambah/ubah template: PNG valid & tidak rusak (dicek via `sharp` metadata), slug unik, kombinasi layout+slot didukung (1×3 = 3 slot, 1×4 vertikal = 4 slot, 2×2 grid = 4 slot), jumlah koordinat = jumlah slot, tiap slot di dalam canvas & berukuran > 0. Tambah/ubah template memakai `multipart/form-data` (field PNG `file` + field form); `slot_layout` dikirim sebagai string JSON — Elysia otomatis meng-parse nilai multipart berawalan `[`, jadi backend menerima keduanya. Canvas w×h selalu mengikuti dimensi PNG yang diunggah.
 
-> **Catatan admin routes**: semua route di bawah `/admin/login` dibungkus `.guard()` bawaan Elysia yang memverifikasi cookie `memoire_admin_session` per-request (401 kalau tidak valid). Tabel `admins` di-seed sekali saat boot pertama kalau masih kosong: di dev `admin`/`admin123`, di produksi wajib `ADMIN_USERNAME`/`ADMIN_PASSWORD` (tanpa akun default; `admin/admin123` ditolak login).
+> **Catatan admin routes**: semua route di bawah `/admin/login` dibungkus `.guard()` bawaan Elysia yang memverifikasi cookie `memoire_admin_session` per-request (401 kalau tidak valid). Tabel `admins` di-seed sekali saat boot pertama kalau masih kosong: di dev `admin`/`admin123`, akun awal `admin`/`12345678` di dev maupun produksi (bisa diganti lewat `ADMIN_USERNAME`/`ADMIN_PASSWORD`, min. 8 karakter; `admin/admin123` ditolak login).
 
 ### Cron pembersihan file (job harian, `service/cleanupService.ts`)
 
@@ -153,10 +153,10 @@ Validasi tambah/ubah template: PNG valid & tidak rusak (dicek via `sharp` metada
 
 ## WhatsApp service (`service/whatsappService.ts`)
 
-- `startWhatsAppService()` dipanggil saat boot; kredensial persist di `storage/wa-auth/` → linked sekali, boot berikutnya auto-reconnect.
+- `startWhatsAppService()` dipanggil saat boot; kredensial persist di `storage/wa-auth/` (di Docker: `/data/storage/wa-auth`, ikut volume) → linked sekali, boot berikutnya auto-reconnect.
 - Event `connection.update`: QR → PNG data-url (quiet zone 4 modul, background putih); `open` → simpan nomor; `close` → auto-reconnect 4s, kecuali `loggedOut` → hapus kredensial lama → konek ulang (QR baru otomatis terbit).
 - `sendImage(phone, filePath)`: normalisasi `08xx/+62xx/8xx → 62xx` → `sendMessage(jid, { image: Buffer, caption })`. Caption dibaca dari `settings.wa_caption` (awal: "Hai, ini hasil photonya. Terima kasih sudah mencoba!" — diubah dari panel admin).
-- `logoutWhatsapp()`: logout + hapus folder kredensial.
+- `logoutWhatsapp()`: logout + hapus folder kredensial, lalu langsung membuat socket baru supaya QR baru terbit untuk scan berikutnya. Dipanggil otomatis saat pengguna menekan **"Selesai"** di `/review` (tautan WA bersifat per sesi) maupun manual dari `POST /whatsapp/logout`.
 
 ## Menambah template (sisa pekerjaan)
 

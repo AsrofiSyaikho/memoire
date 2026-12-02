@@ -21,9 +21,12 @@ import makeWASocket, {
 } from "baileys";
 import QRCode from "qrcode";
 import { rmSync } from "node:fs";
+import { join } from "node:path";
 import { getWaCaption } from "../utils/settings";
 
-const AUTH_DIR = "storage/wa-auth";
+// Ikut LOCAL_STORAGE_PATH supaya di Docker/Railway kredensial WA berada di
+// volume /data (default lokal tetap storage/wa-auth).
+const AUTH_DIR = join(process.env.LOCAL_STORAGE_PATH || "./storage", "wa-auth");
 const RECONNECT_DELAY_MS = 4000;
 
 /** Caption kirim WA kini bisa diubah Admin dari panel admin
@@ -184,7 +187,10 @@ export async function logoutWhatsapp(): Promise<void> {
   } catch {
     // Folder mungkin sudah tidak ada — aman diabaikan.
   }
-  console.log("[whatsapp] logout — kredensial storage/wa-auth dihapus");
+  console.log(`[whatsapp] logout — kredensial ${AUTH_DIR} dihapus`);
+  // Sesi berikutnya wajib scan ulang: socket baru langsung dibuat supaya QR
+  // baru benar-benar terbit (tanpa ini qrDataUrl tetap null sampai restart).
+  startWhatsAppService();
 }
 
 /** Kirim gambar (photostrip final) ke nomor tujuan + caption fixed.

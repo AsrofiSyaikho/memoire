@@ -248,34 +248,33 @@ function ensurePerfIndexes() {
 }
 
 // [ADMIN] Akun admin default hanya dibuat kalau tabel `admins` kosong.
-// Di produksi TIDAK PERNAH memakai password bawaan: ADMIN_PASSWORD wajib
-// di-set (min. 12 karakter, bukan "admin123"). Di dev tetap admin/admin123
-// supaya cepat dicoba. Hash bcrypt+salt via Bun.password.
+// Kredensial awal (dev maupun produksi): admin / 12345678 — bisa diganti
+// lewat ADMIN_USERNAME & ADMIN_PASSWORD (min. 8 karakter) sebelum boot
+// pertama. Hash bcrypt+salt via Bun.password.
 function seedAdmin() {
   const count = db.query("SELECT COUNT(*) as c FROM admins").get() as { c: number };
   if (count.c > 0) return;
 
-  const isProduction = process.env.NODE_ENV === "production";
   const envPassword = process.env.ADMIN_PASSWORD?.trim();
   const username = process.env.ADMIN_USERNAME?.trim() || "admin";
 
-  if (isProduction && (!envPassword || envPassword.length < 12 || envPassword === "admin123")) {
+  if (envPassword && envPassword.length < 8) {
     console.error(
-      "[admin] akun default DIBATALKAN: set ADMIN_PASSWORD (min. 12 karakter, bukan 'admin123') lalu jalankan ulang server."
+      "[admin] ADMIN_PASSWORD minimal 8 karakter — akun admin tidak dibuat."
     );
     return;
   }
 
-  const password = envPassword || "admin123";
+  const password = envPassword || "12345678";
   const passwordHash = Bun.password.hashSync(password);
   db.prepare("INSERT INTO admins (username, password_hash) VALUES ($username, $password_hash)").run({
     $username: username,
     $password_hash: passwordHash,
   });
   console.log(
-    isProduction
+    envPassword
       ? `[admin] akun admin "${username}" dibuat dari ADMIN_PASSWORD`
-      : `[admin] akun default dibuat: ${username} / admin123 (segera ganti password)`
+      : `[admin] akun default dibuat: ${username} / 12345678 (ganti sebelum dipakai publik)`
   );
 }
 

@@ -1,7 +1,8 @@
 // Modul W1 — WhatsappSetupPage (route /whatsapp)
-// Halaman setup SERVER (dilakukan sekali saja): tampilkan QR Baileys agar
-// owner bisa scan & link akun WhatsApp. Setelah linked, kredensial tersimpan
-// di backend (storage/wa-auth) dan auto-reconnect saat backend jalan lagi.
+// Halaman setup WhatsApp PER SESI: tampilkan QR Baileys agar akun pengirim
+// tertaut selama sesi berjalan. Tautan diputus saat pengguna menekan
+// "Selesai" di /review (POST /whatsapp/logout menghapus kredensial), jadi
+// setiap sesi baru wajib scan QR lagi.
 //
 // [Revisi user] QR TIDAK di-refresh otomatis per interval — generate sekali
 // saat halaman dibuka; kalau kedaluwarsa/gagal, ada tombol "Refresh QR"
@@ -121,7 +122,7 @@ export default function WhatsappSetupPage() {
       <AmbientShapes variant="b" />
 
       <header className={styles.header}>
-        <span className={styles.eyebrow}>Setup server · sekali saja</span>
+        <span className={styles.eyebrow}>Setup WhatsApp · per sesi</span>
         <h1 className={styles.title}>Hubungkan WhatsApp</h1>
         <p className={styles.subtitle}>
           Silahkan scan QR ini agar bisa mengirim ke WhatsApp.
@@ -179,8 +180,8 @@ export default function WhatsappSetupPage() {
 
             <p className={styles.note}>
               Kalau QR kedaluwarsa atau gagal di-scan, klik <strong>Refresh QR</strong> untuk
-              generate ulang. Cukup dilakukan <strong>sekali di server ini</strong>; sesi
-              tersimpan lokal dan auto-reconnect saat backend jalan lagi.
+              generate ulang. Tautan ini hanya berlaku untuk <strong>sesi ini</strong> — begitu
+              kamu menekan "Selesai", WhatsApp otomatis terputus dan sesi berikutnya scan lagi.
             </p>
           </div>
         )}

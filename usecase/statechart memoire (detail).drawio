@@ -109,7 +109,7 @@
         <mxCell id="sc1-note-legend" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Legenda simbol statechart:&#10;● initial state (pseudo-state awal)&#10;◉ final state (pseudo-state akhir)&#10;Kotak membulat = state; kotak besar = composite state&#10;Transisi: event [guard] / action&#10;Garis putus-putus hanya penanda region / catatan.">
           <mxGeometry height="110" width="420" x="60" y="180" as="geometry" />
         </mxCell>
-        <mxCell id="sc1-note-hosted" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#5b8fd0;fontSize=11;align=left;verticalAlign=top;" value="Versi hosted (target, BELUM diimplementasi):&#10;tambahkan state MenungguPelanggan (tautan/token dibagikan)&#10;sebelum PilihTemplate, guard [token_valid] pada tiap transisi,&#10;state SesiKedaluwarsa, dan akun WA per tenant.">
+        <mxCell id="sc1-note-hosted" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#5b8fd0;fontSize=11;align=left;verticalAlign=top;" value="Versi hosted (target, BELUM diimplementasi):&#10;tambahkan state MenungguPelanggan (tautan/token dibagikan)&#10;sebelum PilihTemplate, guard [token_valid] pada tiap transisi,&#10;state SesiKedaluwarsa, dan input nomor WA tujuan per sesi.">
           <mxGeometry height="100" width="420" x="60" y="600" as="geometry" />
         </mxCell>
         <mxCell id="sc1-e1" parent="1" edge="1" source="sc1-init" target="sc1-beranda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
@@ -402,7 +402,7 @@
             <Array as="points"><mxPoint x="1090" y="90" /><mxPoint x="1090" y="180" /><mxPoint x="195" y="180" /></Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sc3-note" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Satu instance Baileys per akun pengirim. Pada target hosted, diagram ini digambar per tenant: kredensial di storage/wa-auth/&lt;tenant&gt;/ dan penautan QR dilakukan Admin tenant, sehingga kegagalan satu akun tidak memengaruhi tenant lain.">
+        <mxCell id="sc3-note" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Satu instance Baileys per akun pengirim (satu akun WA per instalasi, kredensial di storage/wa-auth/). Nomor WA tujuan diisi pelanggan sendiri pada sesinya saat mengirim hasil — bukan akun atau nomor per tenant.">
           <mxGeometry height="90" width="520" x="600" y="330" as="geometry" />
         </mxCell>
       </root>

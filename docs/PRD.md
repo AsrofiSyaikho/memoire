@@ -11,8 +11,8 @@ Memoire adalah software photobooth yang saat ini **dijalankan lokal di Windows**
 - **Model deployment (target):** backend + frontend di-host di server (internet); pelanggan mengakses Memoire **melalui browser** lewat tautan web, tanpa memasang aplikasi.
 - **Pelanggan publik tanpa akun:** tidak ada pendaftaran/login untuk pelanggan — sesi berbasis **tautan/token** yang diisolasi, jadi sesi antar pelanggan tidak saling terlihat. Riwayat pelanggan tetap tersimpan di sisi server dan WA yang dikirim ke nomornya.
 - **Kamera di sisi pelanggan:** capture memakai `getUserMedia` di browser device pelanggan (kamera depan/belakang HP atau webcam laptop); jalur upload galeri tetap ada. Di event fisik, operator tetap dapat memakai webcam/DSLR via HDMI capture card.
-- **Akun WhatsApp pengirim per tenant/event:** setiap tenant/event memakai akun WA pengirim masing-masing, ditautkan lewat QR pada server (halaman `/whatsapp` per tenant); kredensial Baileys disimpan terisolasi per tenant sehingga kegagalan/pembatasan satu akun tidak memengaruhi tenant lain.
-- **Panel Admin = operasi remote:** kelola katalog paket (template), riwayat sesi, caption WA, masa simpan, dan penautan akun WA tenant dari satu panel; cron pembersihan file tetap berjalan di server.
+- **Nomor WhatsApp per sesi pelanggan:** satu akun WA pengirim ditautkan sekali di server (halaman `/whatsapp`, scan QR) untuk satu instalasi. Nomor tujuan tidak disimpan sebagai data tenant — pelanggan mengisi nomornya sendiri di modal kirim pada sesinya, lalu backend mengirim hasil ke nomor itu.
+- **Panel Admin = operasi remote:** kelola katalog paket (template), riwayat sesi, caption WA, dan masa simpan dari satu panel; cron pembersihan file tetap berjalan di server.
 - **Pembayaran:** tarif layanan dipraktikkan via QRIS milik operator **di luar sistem** (sistem tidak menyimpan data pembayaran — verifikasi oleh operator).
 
 ## Target pengguna
@@ -32,14 +32,14 @@ Memoire adalah software photobooth yang saat ini **dijalankan lokal di Windows**
 4. **Review & retake** — preview photostrip final (frame dibakar oleh backend), ambil ulang = sesi capture baru dengan template sama.
 5. **Dekorasi stiker/emoji (opsional)** — tempel stiker SVG tema Memphis atau emoji, atur posisi/ukuran/rotasi via handle, "Terapkan" memicu composite ulang dari foto asli.
 6. **Simpan & bagikan**:
-   - **Kirim ke WhatsApp** (utama) — isi nomor tujuan di modal → backend mengirim gambar + caption via akun WA pribadi (Baileys). Akun pengirim di-link sekali lewat halaman `/whatsapp` (scan QR di server). Caption kini bisa diubah Admin di panel admin (awal: "Hai, ini hasil photonya. Terima kasih sudah mencoba!").
+   - **Kirim ke WhatsApp** (utama) — isi nomor tujuan di modal → backend mengirim gambar + caption via akun WA pribadi (Baileys). Akun pengirim di-link lewat halaman `/whatsapp` (scan QR di server) dan tautannya **hanya berlaku untuk sesi itu**: menekan "Selesai" memutus tautan & menghapus kredensial, jadi sesi berikutnya wajib scan QR lagi. Caption kini bisa diubah Admin di panel admin (awal: "Hai, ini hasil photonya. Terima kasih sudah mencoba!").
    - **Download Hasil** — unduh file langsung lewat browser.
    - Hasil juga selalu tersimpan otomatis di folder lokal server (dihapus otomatis oleh cron setelah masa simpan berakhir).
 7. **Google Drive (disembunyikan)** — backend OAuth2 + upload tetap utuh, tombol UI dimatikan via flag `SHOW_DRIVE_SECTION = false` di `ReviewPage`. Bisa diaktifkan kembali kapan saja.
 
 ## Fitur Panel Admin
 
-1. **Login/Logout Admin** — username + password. Akun admin dibuat langsung lewat database (tabel `admins`), **tidak ada use case pembuatan akun**. Semua endpoint admin memerlukan autentikasi. Auth memakai cookie httpOnly `memoire_admin_session`; token sesi disimpan di memory backend — restart backend mengakhiri semua sesi login. Boot pertama men-seed satu akun admin bila tabel kosong: dev `admin`/`admin123`, produksi wajib `ADMIN_USERNAME`/`ADMIN_PASSWORD` (min. 12 karakter) dan kredensial default ditolak login.
+1. **Login/Logout Admin** — username + password. Akun admin dibuat langsung lewat database (tabel `admins`), **tidak ada use case pembuatan akun**. Semua endpoint admin memerlukan autentikasi. Auth memakai cookie httpOnly `memoire_admin_session`; token sesi disimpan di memory backend — restart backend mengakhiri semua sesi login. Boot pertama men-seed satu akun admin bila tabel kosong: `admin`/`12345678` (dev maupun produksi); bisa diganti lewat `ADMIN_USERNAME`/`ADMIN_PASSWORD` (min. 8 karakter), dan password lama `admin123` ditolak login di produksi.
 2. **Kelola Template** —
    - **Melihat daftar template** — pratinjau frame, nama, layout, jumlah slot, status aktif/nonaktif; filter per layout (1×3/1×4/2×2).
    - **Menambah template** — form editor minimal (bukan visual editor): isi nama, slug, tipe layout, jumlah slot → **unggah frame PNG** (include) → sistem membaca dimensi PNG & mengisi ukuran canvas otomatis → **isi koordinat slot** (x, y, lebar, tinggi per slot, include) → simpan (status aktif).
@@ -53,7 +53,7 @@ Memoire adalah software photobooth yang saat ini **dijalankan lokal di Windows**
 
 - Mode kiosk fisik di lokasi (booth multi-device) — kini pelanggan memakai device masing-masing via web
 - Printer terintegrasi
-- Akun/login pelanggan & multi-tenant penuh (per-tenant WA masuk roadmap; konsep organisasi tenant belum dirancang)
+- Akun/login pelanggan & multi-tenant (organisasi/tenant belum dirancang; satu instalasi = satu akun WA pengirim, nomor tujuan diisi per sesi)
 - Kontrol kamera jarak jauh (ISO/aperture/shutter) — pengaturan dilakukan manual di kamera
 - Penguncian akun admin setelah N kali gagal login
 - Visual editor template (drag-and-drop slot) — editor template berbasis form angka koordinat

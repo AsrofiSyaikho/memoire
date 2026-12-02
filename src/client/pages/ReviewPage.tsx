@@ -131,6 +131,23 @@ export default function ReviewPage() {
     }
   }
 
+  // ---- Selesai: akhiri sesi + putus tautan WhatsApp ----
+  // [WA per sesi] Kredensial WA hanya dipakai selama sesi ini. Klik "Selesai"
+  // memanggil POST /whatsapp/logout (backend menghapus storage/wa-auth lalu
+  // membuat QR baru), jadi sesi berikutnya wajib scan ulang.
+  const [finishing, setFinishing] = useState(false);
+
+  async function handleDone() {
+    setFinishing(true);
+    try {
+      await api.logoutWhatsapp();
+    } catch {
+      // Gagal memutus (mis. backend sesaat tidak terjangkau) tidak boleh
+      // menahan pengguna di layar ini.
+    }
+    navigate("/done");
+  }
+
   // ---- Retake ----
   const [retaking, setRetaking] = useState(false);
 
@@ -273,8 +290,13 @@ export default function ReviewPage() {
         </div>
       </section>
 
-      <button type="button" className={styles.doneButton} onClick={() => navigate("/done")}>
-        Selesai →
+      <button
+        type="button"
+        className={styles.doneButton}
+        disabled={finishing}
+        onClick={handleDone}
+      >
+        {finishing ? "Memutus WhatsApp..." : "Selesai →"}
       </button>
 
       {/* [W1] Modal isi nomor tujuan */}

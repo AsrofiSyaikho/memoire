@@ -9,7 +9,9 @@
 #
 #   docker build -t memoire .
 #   docker run -p 3000:3000 -v memoire-data:/data \
-#     -e ADMIN_USERNAME=admin -e ADMIN_PASSWORD='password-kuat-12+' memoire
+#     -e ADMIN_USERNAME=admin -e ADMIN_PASSWORD=12345678 memoire
+#
+# Tanpa env admin, akun awal tetap admin / 12345678 — ganti untuk pemakaian publik.
 #
 # Catatan Railway: instruksi Dockerfile `VOLUME` tidak didukung di sana.
 # Mount volume lewat Railway (Volume → Mount path `/data`), bukan dari image.

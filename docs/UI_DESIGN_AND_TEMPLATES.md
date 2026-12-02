@@ -48,10 +48,10 @@ Satu keluarga layout terpisah dari alur pengguna (`AdminLayout` = sidebar kiri +
 3. **Sumber** (modal di atas `/template`) — "Langkah 2 dari 4". Kartu Kamera (ikon lingkaran pink) & Galeri (teal); submit → spinner.
 4. **Live preview** (`/preview`) — "Langkah 3 dari 4". Frame kamera sesuai aspect-ratio slot, kartu kontrol (device + durasi), chip progres slot. Jalur Galeri: dropzone dashed + grid preview (✓/angka slot kosong).
 5. **Countdown** (`/countdown`) — angka besar stroke ink, flash putih + confetti burst saat capture, chip progres slot, error box kartu.
-6. **Review** (`/review`) — "Langkah 4 dari 4". Preview polaroid miring, grup aksi: Ambil ulang + Tambah stiker/emoji → kartu "Simpan & bagikan" (Kirim ke WhatsApp + Download Hasil) → Selesai. Modal nomor WA terpisah (`WhatsappSendModal`).
+6. **Review** (`/review`) — "Langkah 4 dari 4". Preview polaroid miring, grup aksi: Ambil ulang + Tambah stiker/emoji → kartu "Simpan & bagikan" (Kirim ke WhatsApp + Download Hasil) → Selesai (memutus tautan WhatsApp, tombol menampilkan "Memutus WhatsApp..."). Modal nomor WA terpisah (`WhatsappSendModal`).
 6.5. **Decorate** (`/decorate`) — kanvas hasil foto + panel stiker (5 SVG Memphis) & emoji (24 kurasi); handle drag/rotate/resize/hapus.
 7. **Done** (`/done`) — confetti jatuh, preview strip bounce-in, "Ambil foto lagi" + "Selesai".
-8. **Hubungkan WhatsApp** (`/whatsapp`) — setup server sekali saja: QR di frame putih (quiet zone 4 modul), tombol "Refresh QR" cooldown 10 detik, instruksi 3 langkah, konfirmasi sukses → auto-balik ke `/review`.
+8. **Hubungkan WhatsApp** (`/whatsapp`) — setup per sesi (tautan diputus saat "Selesai"): QR di frame putih (quiet zone 4 modul), tombol "Refresh QR" cooldown 10 detik, instruksi 3 langkah, konfirmasi sukses → auto-balik ke `/review`.
 
 ## Template photostrip
 

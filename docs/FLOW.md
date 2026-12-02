@@ -18,7 +18,7 @@
    ├─ "Kirim ke WhatsApp" → modal isi nomor → backend kirim gambar+caption → badge status
    │    └─ Belum terhubung? → tombol "Hubungkan WhatsApp" → /whatsapp (scan QR) → balik ke /review
    ├─ "Download Hasil" → unduh file lewat browser
-   └─ "Selesai" → /done
+   └─ "Selesai" → logout WA (kredensial dihapus, QR baru terbit) → /done
 6.5. /decorate — kanvas hasil foto + panel stiker/emoji → "Terapkan" (composite ulang) → balik ke /review
 7. /done — preview final + confetti
    ├─ "↺ Ambil foto lagi" → reset context → /template
@@ -30,7 +30,7 @@ Halaman setup: **/whatsapp** — scan QR sekali di server untuk link akun WhatsA
 ## Alur Panel Admin
 
 ```
-1. /admin/login — isi username & password (dev: `admin` / `admin123`; produksi: dari `ADMIN_USERNAME`/`ADMIN_PASSWORD`)
+1. /admin/login — isi username & password (akun awal: `admin` / `12345678`; bisa diganti lewat `ADMIN_USERNAME`/`ADMIN_PASSWORD`)
    ├─ [salah] → pesan "Username atau password salah" → ulangi
    └─ [benar] → cookie sesi httpOnly diset → /admin/templates
 2. Menu Template (/admin/templates) — daftar semua template (aktif + nonaktif, filter per layout)
@@ -94,6 +94,7 @@ Baris database sesi **tidak pernah dihapus** — hanya file fotonya. Sesi yang g
 
 ### 7. Done (`/done`)
 - "Ambil foto lagi" → reset penuh context → `/template`; "Selesai" → reset → `/`.
+- Tautan WhatsApp sudah diputus saat "Selesai" di `/review`: setiap sesi baru harus scan QR lagi di `/whatsapp`.
 
 ## Edge cases
 

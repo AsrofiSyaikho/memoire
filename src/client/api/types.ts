@@ -164,6 +164,14 @@ export interface AdminSessionRow {
   has_final_file: boolean;
 }
 
+// [ADMIN] Response GET /admin/sessions — dipaginasi (NFR-05).
+export interface AdminSessionsPage {
+  total: number;
+  limit: number;
+  offset: number;
+  sessions: AdminSessionRow[];
+}
+
 export interface AdminSettings {
   wa_caption: string;
   session_retention_days: number;

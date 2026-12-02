@@ -1,8 +1,8 @@
 // Client HTTP tipis ke backend Elysia. Satu tempat untuk base URL, error handling,
 // dan bentuk request/response — supaya pages/components tidak fetch() manual sendiri-sendiri.
 import type {
-  AdminSessionRow,
   AdminSettings,
+  AdminSessionsPage,
   AdminTemplate,
   SlotLayoutInput,
   CaptureResult,
@@ -280,8 +280,16 @@ export const api = {
     });
   },
 
-  getAdminSessions(): Promise<AdminSessionRow[]> {
-    return request<AdminSessionRow[]>("/admin/sessions", { credentials: "include" });
+  /** Riwayat sesi admin — selalu dipaginasi (default 25/halaman, lihat
+   *  routes/admin.ts). `offset` = jumlah baris yang sudah dimuat. */
+  getAdminSessions(params?: { limit?: number; offset?: number }): Promise<AdminSessionsPage> {
+    const search = new URLSearchParams();
+    if (params?.limit) search.set("limit", String(params.limit));
+    if (params?.offset) search.set("offset", String(params.offset));
+    const query = search.toString();
+    return request<AdminSessionsPage>(`/admin/sessions${query ? `?${query}` : ""}`, {
+      credentials: "include",
+    });
   },
 
   /** URL unduh file final sesi (Content-Disposition: attachment). */

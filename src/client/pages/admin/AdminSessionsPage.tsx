@@ -9,6 +9,10 @@ import { api, ApiError } from "../../api/client";
 import type { AdminSessionRow } from "../../api/types";
 import styles from "./AdminSessionsPage.module.css";
 
+// Ukuran halaman riwayat sesi — harus sama dengan default di routes/admin.ts
+// supaya tombol "Muat berikutnya" memakai offset yang benar (NFR-05).
+const PAGE_SIZE = 25;
+
 const SOURCE_LABEL: Record<string, string> = {
   webcam: "Kamera",
   dslr: "Kamera (DSLR)",
@@ -24,7 +28,9 @@ function formatDate(sqlite: string): string {
 
 export default function AdminSessionsPage() {
   const [sessions, setSessions] = useState<AdminSessionRow[]>([]);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
@@ -33,13 +39,36 @@ export default function AdminSessionsPage() {
     setLoading(true);
     setError("");
     try {
-      setSessions(await api.getAdminSessions());
+      const page = await api.getAdminSessions({ limit: PAGE_SIZE, offset: 0 });
+      setSessions(page.sessions);
+      setTotal(page.total);
+      setExpandedId(null);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Gagal memuat riwayat sesi.");
     } finally {
       setLoading(false);
     }
   }, []);
+
+  // Halaman berikutnya: offset = jumlah baris yang sudah dimuat (offset-
+  // based pagination, bukan nomor halaman — aman walau ada sesi baru masuk).
+  const loadMore = useCallback(async () => {
+    if (loadingMore || sessions.length >= total) return;
+    setLoadingMore(true);
+    setError("");
+    try {
+      const page = await api.getAdminSessions({
+        limit: PAGE_SIZE,
+        offset: sessions.length,
+      });
+      setSessions((prev) => [...prev, ...page.sessions]);
+      setTotal(page.total);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Gagal memuat sesi berikutnya.");
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [loadingMore, sessions.length, total]);
 
   useEffect(() => {
     void load();
@@ -221,6 +250,24 @@ export default function AdminSessionsPage() {
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {!loading && sessions.length > 0 && (
+        <div className={styles.pager}>
+          <span className={styles.pageInfo}>
+            Menampilkan {sessions.length} dari {total} sesi
+          </span>
+          {sessions.length < total && (
+            <button
+              type="button"
+              className={styles.loadMoreButton}
+              disabled={loadingMore}
+              onClick={() => void loadMore()}
+            >
+              {loadingMore ? "Memuat…" : `Muat ${PAGE_SIZE} sesi berikutnya`}
+            </button>
+          )}
         </div>
       )}
     </section>

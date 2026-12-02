@@ -15,6 +15,7 @@ import { db } from "../storage/db";
 export interface SessionRow {
   id: number;
   public_id: string | null;
+  access_expires_at: string | null;
   created_at: string;
   source: string;
   template_id: number;
@@ -37,6 +38,25 @@ export class SessionAccessError extends Error {
     this.name = "SessionAccessError";
     this.status = status;
   }
+}
+
+/** Token sesi pengunjung hidup selama ia mengambil foto: 2 jam sejak sesi dibuat. */
+export const SESSION_ACCESS_TTL_MINUTES = 120;
+
+/** Setelah photostrip final jadi (sesi selesai), token masih boleh dipakai
+ *  sebentar untuk melihat & mengunduh hasilnya, lalu mati. */
+export const SESSION_ACCESS_GRACE_MINUTES = 60;
+
+/** Modifier SQLite untuk kolom `sessions.access_expires_at`. */
+export function accessExpiryModifier(minutes: number): string {
+  return `+${minutes} minutes`;
+}
+
+/** `access_expires_at` disimpan SQLite sebagai "YYYY-MM-DD HH:MM:SS" (UTC). */
+function isAccessExpired(value: string | null): boolean {
+  if (!value) return false;
+  const expiresAt = Date.parse(`${value.replace(" ", "T")}Z`);
+  return Number.isFinite(expiresAt) && expiresAt <= Date.now();
 }
 
 interface TokenContext {
@@ -73,6 +93,9 @@ export function requireSession(sessionId: number, token: string | undefined): Se
   }
   if (!token || session.public_id !== token) {
     throw new SessionAccessError(404, `Sesi ${sessionId} tidak ditemukan`);
+  }
+  if (isAccessExpired(session.access_expires_at)) {
+    throw new SessionAccessError(404, "Sesi sudah berakhir — silakan mulai sesi foto baru");
   }
 
   return session;

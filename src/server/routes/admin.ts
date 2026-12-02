@@ -345,7 +345,20 @@ export const adminRoutes = new Elysia({ prefix: "/admin" })
     }
   )
   // --- Sessions (read-only) ----------------------------------------------
-  .get("/sessions", () => {
+  .get(
+    "/sessions",
+    ({ query }) => {
+    // Paginasi wajib (NFR-05): tanpa LIMIT, tabel sesi yang terus tumbuh
+    // mengirim seluruh riwayat dalam satu response. Default 25/halaman.
+    const rawLimit = Number(query.limit);
+    const rawOffset = Number(query.offset);
+    const limit = Number.isInteger(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 100) : 25;
+    const offset = Number.isInteger(rawOffset) && rawOffset > 0 ? rawOffset : 0;
+
+    const { total } = db.query("SELECT COUNT(*) AS total FROM sessions").get() as {
+      total: number;
+    };
+
     const rows = db
       .query(
         `SELECT s.id, s.public_id, s.created_at, s.source, s.status, s.template_id,
@@ -354,9 +367,10 @@ export const adminRoutes = new Elysia({ prefix: "/admin" })
                 (SELECT COUNT(*) FROM photos p WHERE p.session_id = s.id) AS photo_count
          FROM sessions s
          LEFT JOIN templates t ON t.id = s.template_id
-         ORDER BY s.id DESC`
+         ORDER BY s.created_at DESC, s.id DESC
+         LIMIT $limit OFFSET $offset`
       )
-      .all() as Array<{
+      .all({ $limit: limit, $offset: offset }) as Array<{
       id: number;
       public_id: string | null;
       created_at: string;
@@ -372,11 +386,23 @@ export const adminRoutes = new Elysia({ prefix: "/admin" })
       template_slot_count: number | null;
       photo_count: number;
     }>;
-    return rows.map((r) => ({
-      ...r,
-      has_final_file: Boolean(r.final_local_path && existsSync(r.final_local_path)),
-    }));
-  })
+    return {
+      total,
+      limit,
+      offset,
+      sessions: rows.map((r) => ({
+        ...r,
+        has_final_file: Boolean(r.final_local_path && existsSync(r.final_local_path)),
+      })),
+    };
+    },
+    {
+      query: t.Object({
+        limit: t.Optional(t.Numeric()),
+        offset: t.Optional(t.Numeric()),
+      }),
+    }
+  )
   .get("/sessions/:id/download", ({ params, set }) => {
     const sessionId = Number(params.id);
     const session = db

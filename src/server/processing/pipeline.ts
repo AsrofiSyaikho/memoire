@@ -5,6 +5,10 @@ import { existsSync } from "node:fs";
 import { db } from "../storage/db";
 import { renderDecorationsLayer } from "../decorations/render";
 import type { DecorationItem } from "../../shared/decorations/catalog";
+import {
+  accessExpiryModifier,
+  SESSION_ACCESS_GRACE_MINUTES,
+} from "../utils/sessionAccess";
 
 const LOCAL_STORAGE_PATH = process.env.LOCAL_STORAGE_PATH || "./storage/local";
 
@@ -137,6 +141,10 @@ export async function compositePhotostrip(sessionId: number): Promise<{ finalPat
   await ensureDir(finalPath);
   await Bun.write(finalPath, finalBuffer);
 
-  db.prepare("UPDATE sessions SET final_local_path = ?, status = 'completed' WHERE id = ?").run(finalPath, sessionId);
+  // Sesi selesai: token pengunjung tidak lagi hidup tanpa batas — tinggal masa
+  // tenggang singkat untuk melihat/mengunduh photostrip final.
+  db.prepare(
+    "UPDATE sessions SET final_local_path = ?, status = 'completed', access_expires_at = datetime('now', ?) WHERE id = ?"
+  ).run(finalPath, accessExpiryModifier(SESSION_ACCESS_GRACE_MINUTES), sessionId);
   return { finalPath };
 }

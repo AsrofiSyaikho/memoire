@@ -41,6 +41,18 @@ export function loginAdmin(
 ): Promise<LoginResult> {
   return (async () => {
     pruneExpired();
+    // [SECURITY] TC-N-14: kredensial bawaan (admin/admin123) DITOLAK di
+    // produksi, walau baris `admins` lama masih memakai hash itu.
+    if (
+      process.env.NODE_ENV === "production" &&
+      username.trim() === "admin" &&
+      password === "admin123"
+    ) {
+      return {
+        ok: false,
+        error: "Kredensial default tidak diizinkan di produksi. Ganti password admin dulu.",
+      };
+    }
     const admin = db
       .query("SELECT * FROM admins WHERE username = ?")
       .get(username) as { id: number; password_hash: string } | undefined;

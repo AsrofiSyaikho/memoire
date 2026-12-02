@@ -39,7 +39,7 @@ Memoire adalah software photobooth yang saat ini **dijalankan lokal di Windows**
 
 ## Fitur Panel Admin
 
-1. **Login/Logout Admin** — username + password. Akun admin dibuat langsung lewat database (tabel `admins`), **tidak ada use case pembuatan akun**. Semua endpoint admin memerlukan autentikasi. Auth memakai cookie httpOnly `memoire_admin_session`; token sesi disimpan di memory backend — restart backend mengakhiri semua sesi login. Boot pertama otomatis men-seed akun default `admin`/`admin123` (segera ganti).
+1. **Login/Logout Admin** — username + password. Akun admin dibuat langsung lewat database (tabel `admins`), **tidak ada use case pembuatan akun**. Semua endpoint admin memerlukan autentikasi. Auth memakai cookie httpOnly `memoire_admin_session`; token sesi disimpan di memory backend — restart backend mengakhiri semua sesi login. Boot pertama men-seed satu akun admin bila tabel kosong: dev `admin`/`admin123`, produksi wajib `ADMIN_USERNAME`/`ADMIN_PASSWORD` (min. 12 karakter) dan kredensial default ditolak login.
 2. **Kelola Template** —
    - **Melihat daftar template** — pratinjau frame, nama, layout, jumlah slot, status aktif/nonaktif; filter per layout (1×3/1×4/2×2).
    - **Menambah template** — form editor minimal (bukan visual editor): isi nama, slug, tipe layout, jumlah slot → **unggah frame PNG** (include) → sistem membaca dimensi PNG & mengisi ukuran canvas otomatis → **isi koordinat slot** (x, y, lebar, tinggi per slot, include) → simpan (status aktif).

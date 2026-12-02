@@ -30,7 +30,7 @@ Halaman setup: **/whatsapp** — scan QR sekali di server untuk link akun WhatsA
 ## Alur Panel Admin
 
 ```
-1. /admin/login — isi username & password (default seeded: admin / admin123)
+1. /admin/login — isi username & password (dev: `admin` / `admin123`; produksi: dari `ADMIN_USERNAME`/`ADMIN_PASSWORD`)
    ├─ [salah] → pesan "Username atau password salah" → ulangi
    └─ [benar] → cookie sesi httpOnly diset → /admin/templates
 2. Menu Template (/admin/templates) — daftar semua template (aktif + nonaktif, filter per layout)

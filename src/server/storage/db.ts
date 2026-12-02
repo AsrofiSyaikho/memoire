@@ -1,7 +1,11 @@
 // Setup SQLite (bun:sqlite) + skema tabel
 import { Database } from "bun:sqlite";
 
-export const db = new Database("memoire.sqlite", { create: true });
+// Path bisa di-override lewat env supaya container (Docker/Railway) menaruh
+// database di volume persisten, bukan di filesystem container yang hilang.
+export const db = new Database(process.env.DATABASE_PATH?.trim() || "memoire.sqlite", {
+  create: true,
+});
 
 export function initSchema() {
   // [REWRITE] Hapus tabel frames, dan ubah templates untuk menyimpan PNG Full Frame
@@ -27,6 +31,8 @@ export function initSchema() {
       -- Token publik sesi: id saja tidak cukup untuk mengakses sesi
       -- (lihat utils/sessionAccess.ts).
       public_id           TEXT UNIQUE,
+      -- Batas waktu token di atas (UTC). Lihat utils/sessionAccess.ts.
+      access_expires_at   TEXT,
       created_at          TEXT NOT NULL DEFAULT (datetime('now')),
       source              TEXT NOT NULL, -- 'dslr' | 'webcam' | 'upload'
       template_id         INTEGER NOT NULL REFERENCES templates(id),
@@ -80,7 +86,9 @@ export function initSchema() {
   migrateAddSessionWaSentAtColumn();
   migrateAddPhotoDeletedAtColumn();
   migrateAddSessionPublicIdColumn();
+  migrateAddSessionAccessExpiresAtColumn();
   migratePhotosSlotUnique();
+  ensurePerfIndexes();
   seedAdmin();
   seedSettings();
   seedTemplates();
@@ -175,6 +183,23 @@ function migrateAddSessionPublicIdColumn() {
   db.run(`CREATE UNIQUE INDEX IF NOT EXISTS ux_sessions_public_id ON sessions(public_id)`);
 }
 
+// [SECURITY] Masa berlaku token sesi pengunjung. Sesi lama (sebelum kolom ini
+// ada) diberi masa berlaku baru supaya token yang sudah beredar tetap jalan
+// sementara, lalu mati sendiri.
+function migrateAddSessionAccessExpiresAtColumn() {
+  try {
+    db.run(`ALTER TABLE sessions ADD COLUMN access_expires_at TEXT;`);
+    console.log("[migration] kolom sessions.access_expires_at ditambahkan");
+  } catch {
+    // Kolom sudah ada (DB baru). Abaikan error.
+  }
+
+  db.run(
+    `UPDATE sessions SET access_expires_at = datetime('now', '+120 minutes')
+      WHERE access_expires_at IS NULL`
+  );
+}
+
 // [CONCURRENCY] Satu sesi tidak boleh punya dua foto di slot_index yang sama.
 // Index unik ini jaring pengaman terakhir kalau penentuan slot (claimNextSlot)
 // entah bagaimana lolos dua kali. Duplikat lama dirapikan dulu: foto dengan id
@@ -214,17 +239,44 @@ function migratePhotosSlotUnique() {
   }
 }
 
-// [ADMIN] Akun admin default (admin / admin123) hanya kalau tabel kosong.
-// Ganti password segera di produksi — hash bcrypt+salt via Bun.password.
+// [PERF] Index untuk query panel admin: riwayat sesi diurutkan `created_at
+// DESC` dan lookup foto per sesi. Tanpa ini, tabel 50.000 baris membuat tiap
+// halaman riwayat melanggar NFR-05 (waktu respons).
+function ensurePerfIndexes() {
+  db.run(`CREATE INDEX IF NOT EXISTS ix_sessions_created_at ON sessions(created_at DESC)`);
+  db.run(`CREATE INDEX IF NOT EXISTS ix_photos_session ON photos(session_id)`);
+}
+
+// [ADMIN] Akun admin default hanya dibuat kalau tabel `admins` kosong.
+// Di produksi TIDAK PERNAH memakai password bawaan: ADMIN_PASSWORD wajib
+// di-set (min. 12 karakter, bukan "admin123"). Di dev tetap admin/admin123
+// supaya cepat dicoba. Hash bcrypt+salt via Bun.password.
 function seedAdmin() {
   const count = db.query("SELECT COUNT(*) as c FROM admins").get() as { c: number };
   if (count.c > 0) return;
-  const passwordHash = Bun.password.hashSync("admin123");
+
+  const isProduction = process.env.NODE_ENV === "production";
+  const envPassword = process.env.ADMIN_PASSWORD?.trim();
+  const username = process.env.ADMIN_USERNAME?.trim() || "admin";
+
+  if (isProduction && (!envPassword || envPassword.length < 12 || envPassword === "admin123")) {
+    console.error(
+      "[admin] akun default DIBATALKAN: set ADMIN_PASSWORD (min. 12 karakter, bukan 'admin123') lalu jalankan ulang server."
+    );
+    return;
+  }
+
+  const password = envPassword || "admin123";
+  const passwordHash = Bun.password.hashSync(password);
   db.prepare("INSERT INTO admins (username, password_hash) VALUES ($username, $password_hash)").run({
-    $username: "admin",
+    $username: username,
     $password_hash: passwordHash,
   });
-  console.log("[admin] akun default dibuat: admin / admin123 (segera ganti password)");
+  console.log(
+    isProduction
+      ? `[admin] akun admin "${username}" dibuat dari ADMIN_PASSWORD`
+      : `[admin] akun default dibuat: ${username} / admin123 (segera ganti password)`
+  );
 }
 
 // [ADMIN] Nilai awal pengaturan: caption WA & masa simpan file foto (hari).

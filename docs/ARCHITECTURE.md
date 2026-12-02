@@ -10,6 +10,7 @@
 | Image processing | sharp | Resize slot (`fit: cover`), composite frame PNG & decorations |
 | WhatsApp | `baileys` 7 | Terbukti kompatibel dengan runtime Bun; kredensial persist di `storage/wa-auth/` |
 | Panel Admin | React (halaman `/admin/*`) + auth cookie httpOnly | Login username+password (bcrypt via `Bun.password`); token sesi di memory backend; akun dibuat lewat DB (tabel `admins`) |
+| Riwayat sesi admin | `routes/admin.ts` | `GET /admin/sessions?limit=&offset=` (default 25, maks 100) + index `sessions(created_at)` — dijaga di bawah NFR-05 |
 | Job harian | `service/cleanupService.ts` | Hapus file foto sesi kedaluwarsa; baris DB tetap ada; cek tiap 1 jam, eksekusi maks 1×/hari kalender |
 | Cloud storage | `googleapis` | OAuth2 Drive — backend aktif, UI disembunyikan |
 | Frontend | React 19 + Vite | CSS Modules co-located, react-router v7 |
@@ -36,7 +37,7 @@ Server Bun (port 3000) — API /api + menyajikan build client (dist/)
 
 > Niat pemilik produk: Memoire di-host di server, pelanggan mengakses via browser tanpa akun. Di bawah ini implikasi teknis yang harus dipenuhi agar repo siap di-host — dipisah dari arsitektur yang sudah berjalan di atas.
 
-- **Deployment:** satu proses Bun yang menyajikan build client (`dist/`) + API `/api` di belakang HTTPS + domain (reverse proxy cukup meneruskan ke port 3000). Tidak ada CORS karena UI & API satu origin; `VITE_API_BASE_URL` hanya perlu diisi kalau client sengaja dipisah. `bun:sqlite` masih memadai untuk skala mono-instance (WAL mode disarankan).
+- **Deployment:** satu proses Bun yang menyajikan build client (`dist/`) + API `/api` di belakang HTTPS + domain (reverse proxy cukup meneruskan ke port 3000). Image produksi sudah disediakan: `Dockerfile` (build multi-stage, `bun install --frozen-lockfile`, port dari env `PORT`) + `.dockerignore`; semua state runtime (`memoire.sqlite`, foto, `storage/wa-auth`) diarahkan ke volume `/data` lewat `DATABASE_PATH` dan `LOCAL_STORAGE_PATH`. Tidak ada CORS karena UI & API satu origin; `VITE_API_BASE_URL` hanya perlu diisi kalau client sengaja dipisah. `bun:sqlite` masih memadai untuk skala mono-instance (WAL mode disarankan).
 - **Isolasi sesi pelanggan (perubahan terbesar):** saat ini alur mengandalkan satu sesi aktif per mesin; targetnya API session (POST /sessions, capture, composite, download, send-whatsapp) wajib dipindah ke **sesi per token/tautan** — membuat sesi menghasilkan URL tamu yang di-share ke pelanggan, dan semua endpoint sesi memvalidasi kepemilikan token agar sesi antar pelanggan tidak saling terlihat.
 - **Baileys per tenant:** `startWhatsAppService()` adalah singleton satu akun; targetnya satu koneksi per tenant/event dengan kredensial di `storage/wa-auth/<tenant>/`, ditautkan via QR per tenant, dan pemilihan akun pengirim per sesi/receipt.
 - **Storage & cron:** foto tetap di disk server dengan masa simpan (default 14 hari) + cron harian pertah hi handbook; pertimbangkan volume/backup terpisah untuk foto pelanggan.
@@ -80,7 +81,7 @@ memoire-photobooth/
 
 - **`admins`** — id, username (unique), password_hash, created_at. Dibuat lewat DB (insert manual / seed), tanpa UI pembuatan akun.
 - **`templates`** — id, name, slug (unique), slot_count, layout_type (`vertical`|`grid`), canvas_width, canvas_height, slot_layout (JSON `[{x,y,width,height},…]`), frame_asset_path, `is_active` (soft delete; default 1), is_custom, created_at. Di-seed di `seedTemplates()` (`storage/db.ts`).
-- **`sessions`** — id, created_at, source, template_id (FK), status (`in_progress`|`completed`), final_local_path, final_drive_file_id (tidak dipakai UI), upload_status (`pending`/`success`/`failed` — direuse untuk status kirim WA), wa_message_id, decorations (JSON, nullable), **`files_deleted_at`** (penanda cron; NULL = file masih ada).
+- **`sessions`** — id, created_at, source, template_id (FK), status (`in_progress`|`completed`), final_local_path, final_drive_file_id (tidak dipakai UI), upload_status (`pending`/`success`/`failed` — direuse untuk status kirim WA), wa_message_id, decorations (JSON, nullable), **`files_deleted_at`** (penanda cron; NULL = file masih ada), **`access_expires_at`** (batas berlaku token sesi pengunjung).
 - **`photos`** — id, session_id (FK), slot_index, raw_path (asli, tak pernah ditimpa), local_path (versi aktif hasil filter), drive_file_id, filter_used, created_at.
 - **`settings`** — key-value: refresh token Drive, **`wa_caption`** (caption kirim WA, awal: "Hai, ini hasil photonya. Terima kasih sudah mencoba!"), **`session_retention_days`** (masa simpan file foto, default 14).
 
@@ -111,7 +112,7 @@ Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
 `slot_index` diklaim atomik oleh backend di dalam satu transaksi (`utils/sessionSlots.ts` → `claimNextSlot`), dijaga `UNIQUE INDEX photos(session_id, slot_index)`; sesi penuh/`completed` menolak capture baru.
 
-**Token sesi.** `POST /sessions` membalas `{ id, token }` (`sessions.public_id`, UUID). Semua endpoint `:id` mewajibkan token itu: header `x-session-token` untuk request fetch biasa, atau query `?token=` untuk `/sessions/:id/download` (URL-nya dipakai sebagai `<img src>`, yang tidak bisa mengirim header). Tanpa token / token salah → 404 — sengaja tidak dibedakan dari "sesi tidak ada" supaya id berurutan tidak bisa dipakai menebak sesi orang lain. `GET /sessions` (riwayat seluruh sesi) hanya untuk admin: 401 tanpa cookie `memoire_admin_session`. Composite dan `PATCH decorations` dijalankan lewat lock per sesi (`utils/sessionLock.ts`), jadi dua request untuk sesi yang sama mengantre, tidak menghasilkan dua file final yang saling menimpa.
+**Token sesi.** `POST /sessions` membalas `{ id, token }` (`sessions.public_id`, UUID). Semua endpoint `:id` mewajibkan token itu: header `x-session-token` untuk request fetch biasa, atau query `?token=` untuk `/sessions/:id/download` (URL-nya dipakai sebagai `<img src>`, yang tidak bisa mengirim header). Tanpa token / token salah → 404 — sengaja tidak dibedakan dari "sesi tidak ada" supaya id berurutan tidak bisa dipakai menebak sesi orang lain. Token **tidak berlaku selamanya**: masa berlakunya ada di `sessions.access_expires_at` — 2 jam sejak sesi dibuat (selama pengunjung mengambil foto), lalu diperbarui menjadi 60 menit saat composite menandai sesi `completed` (masa tenggang melihat/mengunduh hasil). Lewat dari itu token mati dan endpoint sesi menjawab 404 "Sesi sudah berakhir". Sesi admin terpisah: cookie `memoire_admin_session` berlaku 24 jam. `GET /sessions` (riwayat seluruh sesi) hanya untuk admin: 401 tanpa cookie `memoire_admin_session`. Composite dan `PATCH decorations` dijalankan lewat lock per sesi (`utils/sessionLock.ts`), jadi dua request untuk sesi yang sama mengantre, tidak menghasilkan dua file final yang saling menimpa.
 
 ### Endpoint Admin (`/api/admin/*`, semua butuh autentikasi kecuali login)
 
@@ -130,7 +131,7 @@ Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
 Validasi tambah/ubah template: PNG valid & tidak rusak (dicek via `sharp` metadata), slug unik, kombinasi layout+slot didukung (1×3 = 3 slot, 1×4 vertikal = 4 slot, 2×2 grid = 4 slot), jumlah koordinat = jumlah slot, tiap slot di dalam canvas & berukuran > 0. Tambah/ubah template memakai `multipart/form-data` (field PNG `file` + field form); `slot_layout` dikirim sebagai string JSON — Elysia otomatis meng-parse nilai multipart berawalan `[`, jadi backend menerima keduanya. Canvas w×h selalu mengikuti dimensi PNG yang diunggah.
 
-> **Catatan admin routes**: semua route di bawah `/admin/login` dibungkus `.guard()` bawaan Elysia yang memverifikasi cookie `memoire_admin_session` per-request (401 kalau tidak valid). Tabel `admins` di-seed akun `admin`/`admin123` saat boot pertama.
+> **Catatan admin routes**: semua route di bawah `/admin/login` dibungkus `.guard()` bawaan Elysia yang memverifikasi cookie `memoire_admin_session` per-request (401 kalau tidak valid). Tabel `admins` di-seed sekali saat boot pertama kalau masih kosong: di dev `admin`/`admin123`, di produksi wajib `ADMIN_USERNAME`/`ADMIN_PASSWORD` (tanpa akun default; `admin/admin123` ditolak login).
 
 ### Cron pembersihan file (job harian, `service/cleanupService.ts`)
 

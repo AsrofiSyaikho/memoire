@@ -3,7 +3,12 @@ import { existsSync } from "node:fs";
 import { db } from "../storage/db";
 import { compositePhotostrip } from "../processing/pipeline";
 import { uploadToDrive } from "../storage/drive";
-import { requireSession, sessionTokenFrom } from "../utils/sessionAccess";
+import {
+  accessExpiryModifier,
+  requireSession,
+  sessionTokenFrom,
+  SESSION_ACCESS_TTL_MINUTES,
+} from "../utils/sessionAccess";
 import { withSessionLock } from "../utils/sessionLock";
 import { ADMIN_COOKIE_NAME, isAdminAuthenticated } from "../service/adminAuth";
 
@@ -24,16 +29,19 @@ export const sessionsRoutes = new Elysia()
     ({ body }) => {
       // Token publik sesi dibuat di sini (bukan id) supaya id berurutan tidak
       // bisa dipakai menebak sesi orang lain — lihat utils/sessionAccess.ts.
+      // Token baru untuk setiap sesi foto dan hanya berlaku selama pengunjung
+      // mengambil foto (lihat SESSION_ACCESS_TTL_MINUTES).
       const publicId = crypto.randomUUID();
       const result = db
         .prepare(
-          `INSERT INTO sessions (source, template_id, public_id)
-           VALUES ($source, $template_id, $public_id)`
+          `INSERT INTO sessions (source, template_id, public_id, access_expires_at)
+           VALUES ($source, $template_id, $public_id, datetime('now', $access_ttl))`
         )
         .run({
           $source: body.source,
           $template_id: body.template_id,
           $public_id: publicId,
+          $access_ttl: accessExpiryModifier(SESSION_ACCESS_TTL_MINUTES),
         });
       return { id: result.lastInsertRowid, token: publicId };
     },

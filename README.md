@@ -30,6 +30,20 @@ bun run start      # http://localhost:3000
 
 Script lain: `bun run typecheck`, `bun run lint`, `bun run dev:server`, `bun run dev:client`.
 
+### Docker (produksi)
+
+`Dockerfile` membangun client lalu menjalankan server Bun yang sama; SQLite, foto, dan kredensial WhatsApp disimpan di volume `/data` supaya tidak hilang saat redeploy.
+
+```bash
+docker build -t memoire .
+docker run -p 3000:3000 -v memoire-data:/data \
+  -e ADMIN_USERNAME=admin -e ADMIN_PASSWORD='password-kuat-12+' \
+  -e GOOGLE_CLIENT_ID=... -e GOOGLE_CLIENT_SECRET=... -e GOOGLE_DRIVE_FOLDER_ID=... \
+  memoire
+```
+
+Platform yang menyediakan domain + TLS (Railway dkk.) cukup memakai image ini apa adanya: server membaca `PORT` dari env, dan seluruh state ada di volume `/data` (`DATABASE_PATH=/data/memoire.sqlite`, `LOCAL_STORAGE_PATH=/data/storage`).
+
 ## Setup WhatsApp (sekali saja)
 
 1. Buka `http://localhost:3000/whatsapp` (saat `bun run dev`: `http://localhost:5173/whatsapp`)
@@ -41,7 +55,7 @@ Script lain: `bun run typecheck`, `bun run lint`, `bun run dev:server`, `bun run
 ## Panel Admin
 
 1. Buka `http://localhost:3000/admin/login` (saat `bun run dev`: port 5173)
-2. Login dengan akun default **admin / admin123** (di-seed otomatis saat boot pertama; ganti lewat DB)
+2. Login admin: di dev memakai **admin / admin123**; di produksi akun default **tidak pernah** dibuat — wajib set `ADMIN_USERNAME` + `ADMIN_PASSWORD` (min. 12 karakter, bukan `admin123`) sebelum boot pertama
 3. Fitur: kelola template (tambah/ubah/nonaktifkan via form PNG + koordinat slot), riwayat sesi (read-only + unduh ulang), pengaturan caption WA & masa simpan
 4. Cron harian otomatis menghapus file foto sesi yang lebih tua dari masa simpan (default 14 hari); data sesi tetap tersimpan sebagai riwayat
 

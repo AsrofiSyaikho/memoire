@@ -7,12 +7,17 @@
 // lewat PATCH /sessions/:id/decorations di DecoratePage, setelah foto jadi.
 // URL tetap /customize selama modal terbuka; refresh browser = modal ketutup
 // (kembali ke CustomizePage awal) karena memang tidak ada state di URL.
+//
+// [QRIS] Setelah sumber dipilih, muncul popup QRIS (mockup, lihat
+// QrisPaymentModal.tsx) SEBELUM POST /sessions. Alur jadi:
+//   Mulai → Pilih template → (Kamera|Galeri) → Popup QRIS → lanjut normal
 import { useEffect, useState, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, ApiError, setSessionToken } from "../api/client";
 import type { SessionSource, Template } from "../api/types";
 import { useSession } from "../context/SessionContext";
 import CameraSourceCard from "./CameraSourceCard";
+import QrisPaymentModal from "./QrisPaymentModal";
 import styles from "./SourceSelectModal.module.css";
 
 // const CAMERA_TIPS = [
@@ -37,22 +42,36 @@ export default function SourceSelectModal({ template, onClose }: SourceSelectMod
 
   const [submitting, setSubmitting] = useState<SessionSource | null>(null);
   const [errorMessage, setErrorMessage] = useState<string>("");
+  // Sumber yang sudah dipilih tapi belum dibayar — selama terisi, popup QRIS tampil.
+  const [pendingSource, setPendingSource] = useState<SessionSource | null>(null);
 
-  // Tutup modal pakai tombol Escape, kecuali sedang submit (POST /sessions berjalan).
+  // Tutup modal pakai tombol Escape, kecuali sedang submit (POST /sessions
+  // berjalan). Kalau popup QRIS terbuka, Escape menutup popup itu dulu.
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && !submitting) {
-        onClose();
+      if (e.key !== "Escape" || submitting) return;
+      if (pendingSource) {
+        setPendingSource(null);
+        return;
       }
+      onClose();
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [submitting, onClose]);
+  }, [submitting, onClose, pendingSource]);
 
-  async function handleSelect(source: SessionSource) {
+  // Pilih sumber = buka popup QRIS dulu; sesi baru dibuat setelah "bayar".
+  function handleSelect(source: SessionSource) {
     if (submitting) return;
     setErrorMessage("");
+    setPendingSource(source);
+  }
+
+  async function handleQrisPaid() {
+    const source = pendingSource;
+    if (!source || submitting) return;
     setSubmitting(source);
+    setPendingSource(null);
     try {
       const result = await api.createSession({
         template_id: template.id,
@@ -121,6 +140,17 @@ export default function SourceSelectModal({ template, onClose }: SourceSelectMod
             disabled={submitting !== null && submitting !== "upload"}
           />
         </div>
+
+        {/* [QRIS] Mockup pembayaran — di atas modal ini, sebelum sesi dibuat. */}
+        {pendingSource && (
+          <QrisPaymentModal
+            templateName={template.name}
+            sourceLabel={pendingSource === "upload" ? "Galeri" : "Kamera"}
+            amount={10000}
+            onPaid={() => void handleQrisPaid()}
+            onCancel={() => setPendingSource(null)}
+          />
+        )}
       </div>
     </div>
   );

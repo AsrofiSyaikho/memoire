@@ -87,4 +87,4 @@ Memoire adalah software photobooth yang saat ini **dijalankan lokal di Windows**
 
 **Panel Admin: selesai diimplementasi** — tabel `admins`, kolom `templates.is_active` / `sessions.files_deleted_at` / `sessions.wa_sent_at` / `photos.deleted_at`, kunci settings `wa_caption` & `session_retention_days`, endpoint `/admin/*` (auth cookie), cron harian pembersihan file, dan halaman frontend `/admin/*` (login, templates, sessions, settings).
 
-**Menambah template frame baru**: upload PNG frame ke `backend/assets/frames/`, daftarkan baris template di `seedTemplates()` (`backend/src/storage/db.ts`), dan selaraskan koordinat `slot_layout` dengan area transparan foto pada PNG. Panduan lengkap: `docs/ARCHITECTURE.md` → "Menambah template". Setelah panel admin jadi, langkah ini bisa dilakukan lewat UI admin.
+**Menambah template frame baru**: upload PNG frame ke `assets/frames/`, daftarkan baris template di `seedTemplates()` (`src/server/storage/db.ts`), dan selaraskan koordinat `slot_layout` dengan area transparan foto pada PNG. Panduan lengkap: `docs/ARCHITECTURE.md` → "Menambah template". Setelah panel admin jadi, langkah ini bisa dilakukan lewat UI admin.

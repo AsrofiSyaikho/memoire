@@ -15,7 +15,7 @@ Vibe akhir 80an–90an: bentuk geometris playful, warna cerah kontras, aksen squ
 | Krem lembut | `#FAF7F0` | Background utama |
 | Hitam tinta | `#1A1A1A` | Teks / border / shadow |
 
-Token lengkap (termasuk `--wash-a/b`, `--dots-image`, `--shadow-*`, `--radius-*`) ada di `frontend/src/index.css`; sinkron dengan `frontend/src/theme/tokens.ts`.
+Token lengkap (termasuk `--wash-a/b`, `--dots-image`, `--shadow-*`, `--radius-*`) ada di `src/client/index.css`; sinkron dengan `src/client/theme/tokens.ts`.
 
 ## Tipografi
 

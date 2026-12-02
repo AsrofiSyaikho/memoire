@@ -5,7 +5,7 @@
 | Layer | Teknologi | Catatan |
 |---|---|---|
 | Runtime backend | Bun | `bun:sqlite` built-in, native WebSocket |
-| Framework | Elysia | CORS via `@elysiajs/cors` (origin dari env `FRONTEND_ORIGIN`, default `http://localhost:5173`) |
+| Framework | Elysia | Semua API di bawah `/api`; server juga menyajikan build client (`dist/`) di origin & port yang sama — tanpa CORS |
 | Database | SQLite (`memoire.sqlite`) | Single-file, zero-config |
 | Image processing | sharp | Resize slot (`fit: cover`), composite frame PNG & decorations |
 | WhatsApp | `baileys` 7 | Terbukti kompatibel dengan runtime Bun; kredensial persist di `storage/wa-auth/` |
@@ -25,7 +25,7 @@ Browser (React + Vite)
   └─ Kirim hasil ke backend
         │
         ▼
-Elysia backend (Bun, port 3000)
+Server Bun (port 3000) — API /api + menyajikan build client (dist/)
   ├─ processing/pipeline.ts → sharp: resize slot + frame PNG + decorations
   ├─ SQLite (memoire.sqlite) → metadata template/sesi/foto
   ├─ service/whatsappService.ts → Baileys: QR linking, kirim gambar
@@ -36,7 +36,7 @@ Elysia backend (Bun, port 3000)
 
 > Niat pemilik produk: Memoire di-host di server, pelanggan mengakses via browser tanpa akun. Di bawah ini implikasi teknis yang harus dipenuhi agar repo siap di-host — dipisah dari arsitektur yang sudah berjalan di atas.
 
-- **Deployment:** satu server (Bun backend + frontend build statis) di belakang HTTPS + domain; CORS `FRONTEND_ORIGIN` & `VITE_API_BASE_URL` menunjuk domain publik. `bun:sqlite` masih memadai untuk skala mono-instance (WAL mode disarankan).
+- **Deployment:** satu proses Bun yang menyajikan build client (`dist/`) + API `/api` di belakang HTTPS + domain (reverse proxy cukup meneruskan ke port 3000). Tidak ada CORS karena UI & API satu origin; `VITE_API_BASE_URL` hanya perlu diisi kalau client sengaja dipisah. `bun:sqlite` masih memadai untuk skala mono-instance (WAL mode disarankan).
 - **Isolasi sesi pelanggan (perubahan terbesar):** saat ini alur mengandalkan satu sesi aktif per mesin; targetnya API session (POST /sessions, capture, composite, download, send-whatsapp) wajib dipindah ke **sesi per token/tautan** — membuat sesi menghasilkan URL tamu yang di-share ke pelanggan, dan semua endpoint sesi memvalidasi kepemilikan token agar sesi antar pelanggan tidak saling terlihat.
 - **Baileys per tenant:** `startWhatsAppService()` adalah singleton satu akun; targetnya satu koneksi per tenant/event dengan kredensial di `storage/wa-auth/<tenant>/`, ditautkan via QR per tenant, dan pemilihan akun pengirim per sesi/receipt.
 - **Storage & cron:** foto tetap di disk server dengan masa simpan (default 14 hari) + cron harian pertah hi handbook; pertimbangkan volume/backup terpisah untuk foto pelanggan.
@@ -45,34 +45,36 @@ Elysia backend (Bun, port 3000)
 ## Struktur folder (aktual)
 
 ```
-memoire/
-├─ backend/
-│  ├─ assets/frames/              # PNG frame template (full canvas)
-│  ├─ src/
-│  │  ├─ index.ts                 # entry Elysia + wiring routes + start WA service
+memoire-photobooth/
+├─ src/
+│  ├─ server/                     # Bun + Elysia: API /api, WhatsApp, cron, penyaji dist/
+│  │  ├─ index.ts                 # entry: wiring routes + start WA/cron + static & SPA
 │  │  ├─ camera/webcam.ts         # handleWebcamFrame (base64 dari browser)
 │  │  ├─ service/whatsappService.ts  # singleton Baileys: QR, reconnect, sendImage
 │  │  ├─ processing/pipeline.ts   # applyFilter + compositePhotostrip
-│  │  ├─ decorations/             # katalog & render stiker/emoji (duplikat identik dgn frontend)
-│  │  ├─ routes/                  # templates, sessions, capture, photos, frames, whatsapp, oauth
+│  │  ├─ decorations/render.ts    # rasterize stiker/emoji (sharp) dari katalog shared
+│  │  ├─ routes/                  # templates, sessions, capture, photos, frames, whatsapp, oauth, admin
 │  │  ├─ storage/                 # db.ts (schema+seed+migrasi), drive.ts
 │  │  └─ utils/sessionSlots.ts    # resolveNextSlot (dipakai jalur upload & webcam)
-│  └─ storage/                    # [ignored] foto lokal + wa-auth kredensial
-├─ frontend/
-│  └─ src/
-│     ├─ api/                     # client.ts (fetch wrapper) + types.ts
-│     ├─ context/SessionContext.tsx
-│     ├─ components/              # SourceSelectModal, CameraSourceCard, DecorationEditor,
-│     │                           # CountdownOverlay, UploadStatusBadge, WhatsappSendModal,
-│     │                           # AmbientShapes
-│     ├─ decorations/catalog.ts   # katalog stiker/emoji (duplikat identik dgn backend)
-│     ├─ pages/                   # Home, TemplateSelect, LivePreview, Countdown,
-│     │                           # Review, Decorate, Done, WhatsappSetup
-│     └─ theme/tokens.ts          # palet & tipografi (sinkron dgn index.css)
+│  ├─ client/                     # React + Vite
+│  │  ├─ api/                     # client.ts (fetch wrapper) + types.ts
+│  │  ├─ context/SessionContext.tsx
+│  │  ├─ components/              # SourceSelectModal, CameraSourceCard, DecorationEditor,
+│  │  │                           # CountdownOverlay, UploadStatusBadge, WhatsappSendModal, AmbientShapes
+│  │  ├─ pages/                   # Home, TemplateSelect, LivePreview, Countdown, Review,
+│  │  │                           # Decorate, Done, WhatsappSetup, admin/*
+│  │  └─ theme/tokens.ts          # palet & tipografi (sinkron dgn index.css)
+│  └─ shared/decorations/catalog.ts  # katalog stiker/emoji — dipakai server & client
+├─ assets/frames/                 # PNG frame template (full canvas)
+├─ public/                        # aset statis client (favicon, icons.svg)
+├─ scripts/dev.ts                 # `bun run dev`: server watch + Vite bersamaan
+├─ storage/                       # [ignored] foto lokal + wa-auth kredensial
+├─ memoire.sqlite                 # [ignored] database runtime
+├─ index.html · vite.config.ts · tsconfig*.json · package.json · bun.lock
 └─ docs/
 ```
 
-> **Duplikasi katalog yang disengaja**: `backend/src/decorations/catalog.ts` dan `frontend/src/decorations/catalog.ts` harus identik (2 runtime tanpa shared package). Kalau satu diubah, salin ke sisi lain.
+> **Katalog dekorasi satu sumber**: `src/shared/decorations/catalog.ts` dipakai server (render final via sharp) dan client (preview + editor), jadi hasil akhir dan preview otomatis identik — tidak ada lagi salinan manual.
 
 ## Database (SQLite)
 
@@ -85,6 +87,8 @@ memoire/
 Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
 ## Endpoint API
+
+> Semua endpoint di bawah ini berawalan `/api` — contoh: `GET /api/templates`, `POST /api/sessions`, dan admin: `/api/admin/*`. Prefix ini memisahkan API dari rute halaman React Router (`/admin/templates`, `/whatsapp`, `/review`, ...) karena UI disajikan dari origin yang sama.
 
 | Method | Path | Fungsi |
 |---|---|---|
@@ -107,7 +111,7 @@ Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 
 `slot_index` selalu dihitung backend (`COUNT(*) photos`), sesi penuh/`completed` menolak capture baru.
 
-### Endpoint Admin (`/admin/*`, semua butuh autentikasi kecuali login)
+### Endpoint Admin (`/api/admin/*`, semua butuh autentikasi kecuali login)
 
 | Method | Path | Fungsi |
 |---|---|---|
@@ -157,20 +161,20 @@ Validasi tambah/ubah template: PNG valid & tidak rusak (dicek via `sharp` metada
 
 Template = 1 baris di tabel `templates` + 1 PNG frame. Composite menempel **foto dulu, frame PNG di atasnya** — jadi area foto pada PNG harus **transparan**, dan `slot_layout` harus pas dengan area transparan itu.
 
-1. Siapkan PNG full-canvas (contoh ukuran existing: 591×1772, 600×1760, 1200×1800) dengan lubang foto transparan. Simpan di `backend/assets/frames/`.
-2. Tambahkan insert di `seedTemplates()` (`backend/src/storage/db.ts`):
+1. Siapkan PNG full-canvas (contoh ukuran existing: 591×1772, 600×1760, 1200×1800) dengan lubang foto transparan. Simpan di `assets/frames/`.
+2. Tambahkan insert di `seedTemplates()` (`src/server/storage/db.ts`):
    - `canvas_width`/`canvas_height` **harus sama dengan dimensi PNG**.
    - `slot_layout`: JSON array `[{ x, y, width, height }, …]` dalam piksel — koordinat area transparan tiap foto (relatif kiri-atas canvas).
    - `slot_count` = jumlah elemen; `layout_type` = `vertical` (strip) atau `grid`.
    - `frame_asset_path`: path relatif, mis. `assets/frames/nama-template.png`.
    - `slug` unik, `name` bebas (tampil di UI).
-3. Hapus `backend/memoire.sqlite` (seed ulang) atau INSERT manual, lalu restart backend.
+3. Hapus `memoire.sqlite` (seed ulang) atau INSERT manual, lalu restart server.
 4. Tab di frontend memfilter: **1×3** → `slot_count === 3`; **1×4** → `slot_count === 4 && layout_type === 'vertical'`; **2×2** → `slot_count === 4 && layout_type === 'grid'`. Template baru harus masuk salah satu filter (atau sesuaikan `LAYOUT_OPTIONS`/filter di `TemplateSelectPage.tsx`).
 5. Tips penyelarasan: buka PNG di editor (Figma/Photoshop), baca posisi bounding-box tiap lubang transparan, masukkan sebagai `x,y,width,height`. Verifikasi dengan capture 1 sesi lalu cek hasil composite di `/review`.
 
 ## Checklist setup
 
-- Backend `bun run dev` (port 3000) + frontend `npm run dev` (port 5173); sesuaikan `FRONTEND_ORIGIN` & `VITE_API_BASE_URL` kalau port beda.
+- `bun install` lalu `bun run dev` (server :3000 + Vite :5173), atau `bun run build` + `bun run start` untuk satu port :3000.
 - WhatsApp: buka `/whatsapp`, scan QR sekali.
 - Admin: buat akun lewat DB (insert ke tabel `admins`), lalu login di `/admin/login`.
 - (Opsional, jika Drive diaktifkan lagi) kredensial OAuth2 Google Cloud Console.

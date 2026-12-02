@@ -6,6 +6,21 @@ desktop.ini
 # Logs
 *.log
 
-# File sementara generator docx (script + gambar sumber) dan marker Freebuff
+# Dependensi & hasil build
+node_modules/
+dist/
+
+# File sementara (generator docx) & marker Freebuff
 .tmp-srs/
 .freebuff/
+
+# Rahasia & data runtime
+.env
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Foto lokal (raw/processed/final) + kredensial sesi WhatsApp (storage/wa-auth).
+# Kredensial ini SENSITIF — jangan pernah di-commit.
+storage/

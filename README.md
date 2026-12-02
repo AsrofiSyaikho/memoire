@@ -6,41 +6,41 @@ Software photobooth lokal (Windows, single-user). Ambil foto → susun jadi phot
 
 | Layer | Teknologi |
 |---|---|
-| Backend | Bun + Elysia + SQLite (`bun:sqlite`) + `sharp` |
-| Frontend | React 19 + Vite + CSS Modules |
+| Server | Bun + Elysia + SQLite (`bun:sqlite`) + `sharp` — sekaligus menyajikan build client |
+| Client | React 19 + Vite + CSS Modules (di-build ke `dist/`, disajikan server yang sama → satu origin, tanpa CORS) |
 | Kirim hasil | WhatsApp via Baileys (akun pribadi, linking QR sekali) |
 | Panel Admin | Login admin (`/admin`) — kelola template, riwayat sesi (read-only), caption WA & masa simpan; cron harian hapus file foto kedaluwarsa |
-| Simpan lain | Google Drive (backend utuh, tombol UI disembunyikan — flag `SHOW_DRIVE_SECTION` di `ReviewPage`) |
+| Simpan lain | Google Drive (server utuh, tombol UI disembunyikan — flag `SHOW_DRIVE_SECTION` di `ReviewPage`) |
 
 ## Menjalankan
 
-Backend (butuh [Bun](https://bun.sh)):
+Butuh [Bun](https://bun.sh) — satu runtime untuk server **dan** client (tidak perlu Node/npm).
 
 ```bash
-cd backend
 bun install
-bun run dev        # port 3000
+bun run dev        # server http://localhost:3000 (API /api) + Vite http://localhost:5173 (HMR)
 ```
 
-Frontend:
+Mode satu port (UI + API dari server yang sama):
 
 ```bash
-cd frontend
-npm install
-npm run dev        # port 5173
+bun run build      # tsc -b && vite build → dist/
+bun run start      # http://localhost:3000
 ```
+
+Script lain: `bun run typecheck`, `bun run lint`, `bun run dev:server`, `bun run dev:client`.
 
 ## Setup WhatsApp (sekali saja)
 
-1. Buka `http://localhost:5173/whatsapp`
+1. Buka `http://localhost:3000/whatsapp` (saat `bun run dev`: `http://localhost:5173/whatsapp`)
 2. Scan QR dengan HP yang jadi akun pengirim (WhatsApp → Setelan → Perangkat Tertaut)
-3. Sesi tersimpan di `backend/storage/wa-auth/` dan auto-reconnect saat backend jalan lagi
+3. Sesi tersimpan di `storage/wa-auth/` dan auto-reconnect saat server jalan lagi
 
 > Baileys adalah API tidak resmi — gunakan nomor pribadi dengan risiko pembatasan akun disadari.
 
 ## Panel Admin
 
-1. Buka `http://localhost:5173/admin/login`
+1. Buka `http://localhost:3000/admin/login` (saat `bun run dev`: port 5173)
 2. Login dengan akun default **admin / admin123** (di-seed otomatis saat boot pertama; ganti lewat DB)
 3. Fitur: kelola template (tambah/ubah/nonaktifkan via form PNG + koordinat slot), riwayat sesi (read-only + unduh ulang), pengaturan caption WA & masa simpan
 4. Cron harian otomatis menghapus file foto sesi yang lebih tua dari masa simpan (default 14 hari); data sesi tetap tersimpan sebagai riwayat
@@ -48,12 +48,21 @@ npm run dev        # port 5173
 ## Struktur project
 
 ```
-memoire/
-├─ backend/    # Bun + Elysia — lihat backend/src
-├─ frontend/   # React + Vite — lihat frontend/src
-├─ docs/       # PRD, arsitektur, flow, desain UI
-└─ usecase/    # diagram UML (pengguna + brief diagram admin)
+memoire-photobooth/
+├─ src/
+│  ├─ server/       # Bun + Elysia — API /api, WhatsApp, cron, penyaji dist/
+│  ├─ client/       # React + Vite — halaman, komponen, api client
+│  └─ shared/       # kode dipakai dua sisi (katalog stiker/emoji)
+├─ assets/frames/   # PNG frame template (full canvas)
+├─ public/          # aset statis client (favicon, icons.svg)
+├─ scripts/dev.ts   # `bun run dev`: server watch + Vite bersamaan
+├─ storage/         # [ignored] foto lokal + kredensial wa-auth
+├─ memoire.sqlite   # [ignored] database runtime
+├─ docs/            # PRD, arsitektur, flow, desain UI
+└─ usecase/         # diagram UML (pengguna + brief diagram admin)
 ```
+
+Satu `package.json` dan satu `bun.lock` di root: server dan client berbagi dependensi, tipe, dan riwayat versi.
 
 ## Status
 

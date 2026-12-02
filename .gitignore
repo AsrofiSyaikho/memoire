@@ -5,6 +5,7 @@ desktop.ini
 
 # Logs
 *.log
-.freebuff/*
-.tmp-srs/*
-usecase/*
+
+# File sementara generator docx (script + gambar sumber) dan marker Freebuff
+.tmp-srs/
+.freebuff/

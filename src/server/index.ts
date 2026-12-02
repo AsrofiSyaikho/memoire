@@ -12,6 +12,7 @@ import { whatsappRoutes } from "./routes/whatsapp";
 import { startWhatsAppService } from "./service/whatsappService";
 import { startCleanupService } from "./service/cleanupService";
 import { adminRoutes } from "./routes/admin";
+import { SessionAccessError } from "./utils/sessionAccess";
 
 initSchema();
 
@@ -33,6 +34,14 @@ const DIST_INDEX = join(DIST_DIR, "index.html");
 // halaman React Router (/admin/templates, /whatsapp, /review, ...) yang
 // disajikan dari dist/ pada origin yang sama.
 const api = new Elysia({ prefix: "/api" })
+  // Error otorisasi sesi (utils/sessionAccess.ts) sudah membawa status HTTP:
+  // 404 untuk sesi/token yang tidak cocok, 400 untuk id tidak valid.
+  .onError(({ error, set }) => {
+    if (error instanceof SessionAccessError) {
+      set.status = error.status;
+      return { error: error.message };
+    }
+  })
   .use(templatesRoutes)
   .use(sessionsRoutes)
   .use(captureRoutes)
@@ -69,7 +78,7 @@ function serveSpa(pathname: string): Response {
   });
 }
 
-const app = new Elysia()
+new Elysia()
   .use(api)
   // Aset statis frame template (PNG). Path di database: "assets/frames/*.png".
   .get("/assets/*", ({ params }) => {

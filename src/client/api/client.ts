@@ -31,6 +31,15 @@ import type { DecorationItem } from "../../shared/decorations/catalog";
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 const API = `${API_BASE}/api`;
 
+// Token publik sesi aktif (lihat src/server/utils/sessionAccess.ts). Disimpan
+// di level modul supaya setiap request sesi otomatis membawa header
+// `x-session-token` tanpa mengubah signature tiap method.
+let sessionToken: string | null = null;
+
+export function setSessionToken(token: string | null): void {
+  sessionToken = token;
+}
+
 export class ApiError extends Error {
   status: number;
 
@@ -43,15 +52,15 @@ export class ApiError extends Error {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const isFormData = init?.body instanceof FormData;
+  const headers = new Headers(init?.headers);
+  if (!isFormData && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+  if (sessionToken) headers.set("x-session-token", sessionToken);
 
   let response: Response;
   try {
-    response = await fetch(`${API}${path}`, {
-      ...init,
-      headers: isFormData
-        ? init?.headers
-        : { "Content-Type": "application/json", ...(init?.headers ?? {}) },
-    });
+    response = await fetch(`${API}${path}`, { ...init, headers });
   } catch {
     // fetch() sendiri gagal (network error / backend belum jalan / CORS ditolak browser)
     throw new ApiError(
@@ -85,8 +94,10 @@ export const api = {
     });
   },
 
+  /** Riwayat SEMUA sesi — hanya bisa dipakai admin (endpoint membalas 401
+   *  kalau cookie sesi admin tidak ada). */
   getSessions(): Promise<SessionRow[]> {
-    return request<SessionRow[]>("/sessions");
+    return request<SessionRow[]>("/sessions", { credentials: "include" });
   },
 
   getSessionProgress(sessionId: number): Promise<SessionProgress> {
@@ -119,8 +130,13 @@ export const api = {
    * <img src> (preview) MAUPUN sebagai target fetch()->blob untuk tombol
    * "Download Hasil" (lihat ReviewPage). Endpoint balikin file, bukan JSON.
    */
-  getSessionDownloadUrl(sessionId: number): string {
-    return `${API}/sessions/${sessionId}/download`;
+  getSessionDownloadUrl(sessionId: number, version?: number): string {
+    const params = new URLSearchParams();
+    // <img src> tidak bisa mengirim header, jadi token lewat query di sini.
+    if (sessionToken) params.set("token", sessionToken);
+    if (version) params.set("v", String(version));
+    const query = params.toString();
+    return `${API}/sessions/${sessionId}/download${query ? `?${query}` : ""}`;
   },
 
   /** [ADMIN] URL aset statis backend (mis. frame PNG template). */

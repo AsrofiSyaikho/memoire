@@ -154,29 +154,31 @@ export default function HomePage() {
 }
 
 /** Banner teks berjalan di tepi atas — elemen retro khas Memphis/Retro Pop. */
+const MARQUEE_WORDS = ["photobooth pribadimu", "ambil foto", "hias stiker & emoji", "simpan otomatis"];
+
+// Didefinisikan di level modul supaya tidak dibuat ulang tiap render
+// (komponen baru per render = seluruh isi marquee di-mount ulang).
+function MarqueeHalf() {
+  return (
+    <>
+      {Array.from({ length: 3 }).flatMap((_, round) =>
+        MARQUEE_WORDS.map((word, i) => (
+          <span key={`${round}-${i}`} className={styles.marqueeItem}>
+            {word}
+            <span className={styles.marqueeStar}>✦</span>
+          </span>
+        ))
+      )}
+    </>
+  );
+}
+
 function TopMarquee() {
-  const words = ["photobooth pribadimu", "ambil foto", "hias stiker & emoji", "simpan otomatis"];
-
-  function Half() {
-    return (
-      <>
-        {Array.from({ length: 3 }).flatMap((_, round) =>
-          words.map((word, i) => (
-            <span key={`${round}-${i}`} className={styles.marqueeItem}>
-              {word}
-              <span className={styles.marqueeStar}>✦</span>
-            </span>
-          ))
-        )}
-      </>
-    );
-  }
-
   return (
     <div className={styles.marquee} aria-hidden="true">
       <div className={styles.marqueeTrack}>
-        <Half />
-        <Half />
+        <MarqueeHalf />
+        <MarqueeHalf />
       </div>
     </div>
   );

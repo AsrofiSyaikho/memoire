@@ -24,6 +24,9 @@ export function initSchema() {
   db.run(`
     CREATE TABLE IF NOT EXISTS sessions (
       id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+      -- Token publik sesi: id saja tidak cukup untuk mengakses sesi
+      -- (lihat utils/sessionAccess.ts).
+      public_id           TEXT UNIQUE,
       created_at          TEXT NOT NULL DEFAULT (datetime('now')),
       source              TEXT NOT NULL, -- 'dslr' | 'webcam' | 'upload'
       template_id         INTEGER NOT NULL REFERENCES templates(id),
@@ -76,6 +79,8 @@ export function initSchema() {
   migrateAddSessionFilesDeletedAtColumn();
   migrateAddSessionWaSentAtColumn();
   migrateAddPhotoDeletedAtColumn();
+  migrateAddSessionPublicIdColumn();
+  migratePhotosSlotUnique();
   seedAdmin();
   seedSettings();
   seedTemplates();
@@ -145,6 +150,67 @@ function migrateAddPhotoDeletedAtColumn() {
     console.log("[migration] kolom photos.deleted_at ditambahkan");
   } catch {
     // Kolom sudah ada. Abaikan error.
+  }
+}
+
+// [SECURITY] Kolom sessions.public_id — token per sesi pengunjung. Sesi lama
+// (dibuat sebelum kolom ini ada) langsung diberi token baru di sini.
+function migrateAddSessionPublicIdColumn() {
+  try {
+    db.run(`ALTER TABLE sessions ADD COLUMN public_id TEXT;`);
+    console.log("[migration] kolom sessions.public_id ditambahkan");
+  } catch {
+    // Kolom sudah ada (DB baru). Abaikan error.
+  }
+
+  const rows = db
+    .query("SELECT id FROM sessions WHERE public_id IS NULL OR public_id = ''")
+    .all() as { id: number }[];
+  if (rows.length > 0) {
+    const update = db.prepare("UPDATE sessions SET public_id = ? WHERE id = ?");
+    for (const row of rows) update.run(crypto.randomUUID(), row.id);
+    console.log(`[migration] public_id dibuat untuk ${rows.length} sesi lama`);
+  }
+
+  db.run(`CREATE UNIQUE INDEX IF NOT EXISTS ux_sessions_public_id ON sessions(public_id)`);
+}
+
+// [CONCURRENCY] Satu sesi tidak boleh punya dua foto di slot_index yang sama.
+// Index unik ini jaring pengaman terakhir kalau penentuan slot (claimNextSlot)
+// entah bagaimana lolos dua kali. Duplikat lama dirapikan dulu: foto dengan id
+// terbesar dipindah ke slot kosong berikutnya — tidak ada data yang dibuang.
+function migratePhotosSlotUnique() {
+  const duplicates = db
+    .query(
+      `SELECT session_id, slot_index, COUNT(*) AS c
+         FROM photos GROUP BY session_id, slot_index HAVING c > 1`
+    )
+    .all() as { session_id: number; slot_index: number; c: number }[];
+
+  if (duplicates.length > 0) {
+    const maxSlot = db.prepare(
+      "SELECT COALESCE(MAX(slot_index), -1) AS m FROM photos WHERE session_id = ?"
+    );
+    const listIds = db.prepare(
+      "SELECT id FROM photos WHERE session_id = ? AND slot_index = ? ORDER BY id ASC"
+    );
+    const move = db.prepare("UPDATE photos SET slot_index = ? WHERE id = ?");
+
+    for (const dup of duplicates) {
+      let next = (maxSlot.get(dup.session_id) as { m: number }).m + 1;
+      const ids = listIds.all(dup.session_id, dup.slot_index) as { id: number }[];
+      for (const row of ids.slice(1)) {
+        move.run(next, row.id);
+        next += 1;
+      }
+    }
+    console.log(`[migration] slot ganda dirapikan di ${duplicates.length} sesi`);
+  }
+
+  try {
+    db.run(`CREATE UNIQUE INDEX IF NOT EXISTS ux_photos_slot ON photos(session_id, slot_index)`);
+  } catch (err) {
+    console.warn("[migration] gagal membuat index unik slot foto:", err);
   }
 }
 

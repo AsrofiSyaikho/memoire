@@ -9,7 +9,7 @@
 // (kembali ke CustomizePage awal) karena memang tidak ada state di URL.
 import { useEffect, useState, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { api, ApiError } from "../api/client";
+import { api, ApiError, setSessionToken } from "../api/client";
 import type { SessionSource, Template } from "../api/types";
 import { useSession } from "../context/SessionContext";
 import CameraSourceCard from "./CameraSourceCard";
@@ -60,6 +60,7 @@ export default function SourceSelectModal({ template, onClose }: SourceSelectMod
       });
       setSource(source);
       setSessionId(Number(result.id));
+      setSessionToken(result.token);
       navigate("/preview");
     } catch (err) {
       setErrorMessage(err instanceof ApiError ? err.message : "Gagal membuat sesi baru.");

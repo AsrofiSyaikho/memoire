@@ -2,7 +2,9 @@
 // - Admin TIDAK bisa mengirim ulang WhatsApp, mengubah, atau menghapus sesi.
 // - Satu-satunya aksi: "Unduh" file final (disabled + keterangan kalau file
 //   sudah dibersihkan Scheduler — keterangan "Foto sudah dihapus").
-import { useCallback, useEffect, useState } from "react";
+// - Klik id (#) untuk membuka detail sesi: public_id (token), waktu, template,
+//   sumber, jumlah foto vs slot, status, WhatsApp, dan status file.
+import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
 import { api, ApiError } from "../../api/client";
 import type { AdminSessionRow } from "../../api/types";
 import styles from "./AdminSessionsPage.module.css";
@@ -24,6 +26,8 @@ export default function AdminSessionsPage() {
   const [sessions, setSessions] = useState<AdminSessionRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -43,6 +47,20 @@ export default function AdminSessionsPage() {
 
   function downloadUrl(id: number): string {
     return api.getAdminSessionDownloadUrl(id);
+  }
+
+  async function copyToken(session: AdminSessionRow) {
+    if (!session.public_id) return;
+    try {
+      await navigator.clipboard.writeText(session.public_id);
+      setCopiedId(session.id);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === session.id ? null : current));
+      }, 1500);
+    } catch {
+      // Clipboard bisa diblokir browser (butuh https / izin) — token tetap
+      // terbaca di layar, jadi tidak perlu perlakuan khusus.
+    }
   }
 
   return (
@@ -81,42 +99,139 @@ export default function AdminSessionsPage() {
               </tr>
             </thead>
             <tbody>
-              {sessions.map((s) => (
-                <tr key={s.id}>
-                  <td>{s.id}</td>
-                  <td>{formatDate(s.created_at)}</td>
-                  <td>{s.template_name ?? `#${s.template_id}`}</td>
-                  <td>{SOURCE_LABEL[s.source] ?? s.source}</td>
-                  <td>{s.photo_count}</td>
-                  <td>{s.status}</td>
-                  <td>
-                    {s.wa_sent_at ? (
-                      <span className={styles.waOk} title={s.wa_sent_at}>
-                        Terkirim
-                      </span>
-                    ) : (
-                      "—"
+              {sessions.map((s) => {
+                const expanded = expandedId === s.id;
+                return (
+                  <Fragment key={s.id}>
+                    <tr>
+                      <td>
+                        <button
+                          type="button"
+                          className={styles.idButton}
+                          aria-expanded={expanded}
+                          onClick={() => setExpandedId(expanded ? null : s.id)}
+                          title="Lihat detail sesi"
+                        >
+                          <span className={styles.chevron} aria-hidden="true">
+                            {expanded ? "▾" : "▸"}
+                          </span>
+                          {s.id}
+                        </button>
+                      </td>
+                      <td>{formatDate(s.created_at)}</td>
+                      <td>{s.template_name ?? `#${s.template_id}`}</td>
+                      <td>{SOURCE_LABEL[s.source] ?? s.source}</td>
+                      <td>{s.photo_count}</td>
+                      <td>{s.status}</td>
+                      <td>
+                        {s.wa_sent_at ? (
+                          <span className={styles.waOk} title={s.wa_sent_at}>
+                            Terkirim
+                          </span>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
+                      <td>
+                        {s.files_deleted_at || !s.has_final_file ? (
+                          <span className={styles.deleted}>Foto sudah dihapus</span>
+                        ) : (
+                          <a
+                            className={styles.downloadLink}
+                            href={downloadUrl(s.id)}
+                            download={`photostrip-session-${s.id}.jpg`}
+                          >
+                            Unduh
+                          </a>
+                        )}
+                      </td>
+                    </tr>
+
+                    {expanded && (
+                      <tr className={styles.detailRow}>
+                        <td colSpan={8}>
+                          <div className={styles.detailGrid}>
+                            <DetailItem label="ID sesi" value={`#${s.id}`} />
+                            <DetailItem
+                              label="Token sesi"
+                              value={
+                                s.public_id ? (
+                                  <span className={styles.tokenWrap}>
+                                    <code className={styles.token}>{s.public_id}</code>
+                                    <button
+                                      type="button"
+                                      className={styles.copyButton}
+                                      onClick={() => void copyToken(s)}
+                                    >
+                                      {copiedId === s.id ? "Tersalin" : "Salin"}
+                                    </button>
+                                  </span>
+                                ) : (
+                                  "—"
+                                )
+                              }
+                            />
+                            <DetailItem label="Dibuat" value={formatDate(s.created_at)} />
+                            <DetailItem
+                              label="Template"
+                              value={
+                                <>
+                                  {s.template_name ?? `#${s.template_id}`}
+                                  {s.template_slug ? ` · ${s.template_slug}` : ""} (id{" "}
+                                  {s.template_id})
+                                </>
+                              }
+                            />
+                            <DetailItem
+                              label="Sumber"
+                              value={SOURCE_LABEL[s.source] ?? s.source}
+                            />
+                            <DetailItem
+                              label="Foto terisi"
+                              value={
+                                s.template_slot_count
+                                  ? `${s.photo_count} / ${s.template_slot_count} slot`
+                                  : String(s.photo_count)
+                              }
+                            />
+                            <DetailItem label="Status" value={s.status} />
+                            <DetailItem
+                              label="WhatsApp terkirim"
+                              value={s.wa_sent_at ? formatDate(s.wa_sent_at) : "—"}
+                            />
+                            <DetailItem
+                              label="File hasil"
+                              value={
+                                s.files_deleted_at
+                                  ? `Dihapus ${formatDate(s.files_deleted_at)}`
+                                  : s.has_final_file
+                                    ? "Tersedia"
+                                    : "Tidak ada"
+                              }
+                            />
+                            {s.wa_message_id && (
+                              <DetailItem label="ID pesan WhatsApp" value={s.wa_message_id} />
+                            )}
+                          </div>
+                        </td>
+                      </tr>
                     )}
-                  </td>
-                  <td>
-                    {s.files_deleted_at || !s.has_final_file ? (
-                      <span className={styles.deleted}>Foto sudah dihapus</span>
-                    ) : (
-                      <a
-                        className={styles.downloadLink}
-                        href={downloadUrl(s.id)}
-                        download={`photostrip-session-${s.id}.jpg`}
-                      >
-                        Unduh
-                      </a>
-                    )}
-                  </td>
-                </tr>
-              ))}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>
       )}
     </section>
+  );
+}
+
+function DetailItem({ label, value }: { label: string; value: ReactNode }) {
+  return (
+    <div className={styles.detailItem}>
+      <span className={styles.detailLabel}>{label}</span>
+      <span className={styles.detailValue}>{value}</span>
+    </div>
   );
 }

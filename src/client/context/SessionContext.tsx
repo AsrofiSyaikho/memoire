@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import type { SessionSource, Template } from "../api/types";
+import { setSessionToken } from "../api/client";
 
 interface SessionContextValue {
   template: Template | null;
@@ -30,6 +31,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [countdownDuration, setCountdownDuration] = useState<3 | 5 | null>(null);
 
   const reset = useCallback(() => {
+    // Token API sesi ikut dibuang supaya tidak ada sesi "yatim" yang masih bisa
+    // dipanggil setelah context dikosongkan.
+    setSessionToken(null);
     setTemplate(null);
     setSource(null);
     setSessionId(null);

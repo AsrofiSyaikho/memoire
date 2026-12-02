@@ -128,7 +128,8 @@ function polaroidStripPath(w: number, h: number): string {
   const insetSide = minDim * 0.05;
   const insetTop = insetSide;
   const insetBottom = insetSide;
-  const r = minDim * 0;
+  // Sudut polaroid sengaja tidak dibulatkan (r = 0).
+  const r = 0;
   const x0 = insetSide;
   const y0 = insetTop;
   const x1 = w - insetSide;

@@ -109,7 +109,9 @@ Migrasi kolom memakai pola try/catch `ALTER TABLE` di `initSchema()`.
 | POST | `/whatsapp/logout` | Putuskan sesi + hapus kredensial |
 | GET | `/oauth2/authorize·callback·status`, POST `/sessions/:id/upload-drive` | Google Drive — backend aktif, UI disembunyikan |
 
-`slot_index` selalu dihitung backend (`COUNT(*) photos`), sesi penuh/`completed` menolak capture baru.
+`slot_index` diklaim atomik oleh backend di dalam satu transaksi (`utils/sessionSlots.ts` → `claimNextSlot`), dijaga `UNIQUE INDEX photos(session_id, slot_index)`; sesi penuh/`completed` menolak capture baru.
+
+**Token sesi.** `POST /sessions` membalas `{ id, token }` (`sessions.public_id`, UUID). Semua endpoint `:id` mewajibkan token itu: header `x-session-token` untuk request fetch biasa, atau query `?token=` untuk `/sessions/:id/download` (URL-nya dipakai sebagai `<img src>`, yang tidak bisa mengirim header). Tanpa token / token salah → 404 — sengaja tidak dibedakan dari "sesi tidak ada" supaya id berurutan tidak bisa dipakai menebak sesi orang lain. `GET /sessions` (riwayat seluruh sesi) hanya untuk admin: 401 tanpa cookie `memoire_admin_session`. Composite dan `PATCH decorations` dijalankan lewat lock per sesi (`utils/sessionLock.ts`), jadi dua request untuk sesi yang sama mengantre, tidak menghasilkan dua file final yang saling menimpa.
 
 ### Endpoint Admin (`/api/admin/*`, semua butuh autentikasi kecuali login)
 
@@ -146,7 +148,7 @@ Validasi tambah/ubah template: PNG valid & tidak rusak (dicek via `sharp` metada
 3. Semua foto ditempel ke canvas sesuai posisi `x,y`.
 4. **Frame PNG full-canvas ditempel DI ATAS foto** (`frame_asset_path`) — area foto pada PNG harus transparan.
 5. Layer decorations (stiker/emoji) paling atas.
-6. Simpan ke `storage/local/final/`, set `status='completed'`. Endpoint idempotent; `PATCH decorations` memicu composite ulang dari `photos.local_path` (filter diproses dari `raw_path`, jadi ganti filter tidak degradasi kualitas).
+6. Simpan ke `storage/local/final/`, set `status='completed'`. Endpoint idempotent dan dijalankan lewat lock per sesi; `PATCH decorations` memicu composite ulang dari `photos.local_path` (filter diproses dari `raw_path`, jadi ganti filter tidak degradasi kualitas).
 
 ## WhatsApp service (`service/whatsappService.ts`)
 

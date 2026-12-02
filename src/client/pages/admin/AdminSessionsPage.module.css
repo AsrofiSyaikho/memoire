@@ -125,9 +125,102 @@
   box-shadow: none;
 }
 
+/* --- Detail sesi (buka lewat tombol id) ---------------------------------- */
+
+.idButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.idButton:hover {
+  background: var(--color-soft-cream);
+}
+
+.idButton[aria-expanded="true"] {
+  background: var(--color-sun-yellow);
+}
+
+.chevron {
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.detailRow > td {
+  background: var(--color-soft-cream);
+  white-space: normal;
+  padding: 14px 16px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 24px;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.detailLabel {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #666;
+}
+
+.detailValue {
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.tokenWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.token {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+
+.copyButton {
+  padding: 3px 10px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 6px;
+  background: var(--color-teal-bright);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.copyButton:hover {
+  filter: brightness(1.05);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .refreshButton,
-  .downloadLink {
+  .downloadLink,
+  .idButton {
     transition: none;
   }
 }

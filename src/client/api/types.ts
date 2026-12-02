@@ -60,6 +60,8 @@ export interface CreateSessionPayload {
 
 export interface CreateSessionResponse {
   id: number | bigint;
+  /** Token publik sesi — wajib ikut di setiap request sesi (lihat sessionAccess.ts). */
+  token: string;
 }
 
 export interface SessionProgress {
@@ -146,15 +148,19 @@ export interface AdminTemplate extends Omit<Template, "is_custom"> {
 
 export interface AdminSessionRow {
   id: number;
+  /** Token publik sesi (sessions.public_id) — dikembalikan ke pengunjung saat sesi dibuat. */
+  public_id: string | null;
   created_at: string;
   source: string;
   status: string;
   template_id: number;
   template_name: string | null;
   template_slug: string | null;
+  template_slot_count: number | null;
   photo_count: number;
   files_deleted_at: string | null;
   wa_sent_at: string | null;
+  wa_message_id: string | null;
   has_final_file: boolean;
 }
 

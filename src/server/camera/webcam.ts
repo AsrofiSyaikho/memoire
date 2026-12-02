@@ -3,8 +3,7 @@
 // di sini cuma terima base64 JPEG per slot, simpan sebagai raw file, catat ke DB.
 import { mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
-import { db } from "../storage/db";
-import { resolveNextSlot } from "../utils/sessionSlots";
+import { claimNextSlot, discardPhoto, setPhotoFiles } from "../utils/sessionSlots";
 
 const LOCAL_STORAGE_PATH = process.env.LOCAL_STORAGE_PATH || "./storage/local";
 const MAX_FRAME_BYTES = 15 * 1024 * 1024; // 15MB, samain batas dengan jalur upload
@@ -46,29 +45,28 @@ export async function handleWebcamFrame(
     );
   }
 
-  const { nextSlotIndex } = resolveNextSlot(session_id);
+  // Slot diklaim secara atomik SEBELUM ada await, jadi dua capture paralel
+  // untuk sesi yang sama tidak mungkin mendapat slot_index yang sama.
+  const claim = claimNextSlot(session_id);
 
-  const filename = `raw-session-${session_id}-slot-${nextSlotIndex}-${Date.now()}.jpg`;
+  const filename = `raw-session-${session_id}-slot-${claim.slotIndex}-${Date.now()}.jpg`;
   const rawPath = join(LOCAL_STORAGE_PATH, "raw", filename);
-  await ensureDir(rawPath);
-  await Bun.write(rawPath, buffer);
 
-  const result = db
-    .prepare(
-      "INSERT INTO photos (session_id, slot_index, raw_path, local_path) VALUES ($session_id, $slot_index, $raw_path, $local_path)"
-    )
-    .run({
-      $session_id: session_id,
-      $slot_index: nextSlotIndex,
-      $raw_path: rawPath,
-      $local_path: rawPath,
-    });
+  try {
+    await ensureDir(rawPath);
+    await Bun.write(rawPath, buffer);
+  } catch (err) {
+    // File gagal ditulis: lepas klaim slotnya supaya tidak jadi slot kosong.
+    discardPhoto(claim.photoId);
+    throw err;
+  }
+  setPhotoFiles(claim.photoId, rawPath);
 
   return {
     status: "received",
-    photo_id: result.lastInsertRowid,
+    photo_id: claim.photoId,
     session_id,
-    slot_index: nextSlotIndex,
+    slot_index: claim.slotIndex,
     raw_path: rawPath,
   };
 }

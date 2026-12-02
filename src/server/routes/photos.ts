@@ -1,7 +1,8 @@
 // POST /photos/:id/process — apply filter ke foto tertentu (per slot)
 import { Elysia, t } from "elysia";
-import { applyFilter, type FilterPreset } from "../processing/pipeline";
+import { applyFilter } from "../processing/pipeline";
 import { db } from "../storage/db";
+import { requireSession, sessionTokenFrom } from "../utils/sessionAccess";
 
 interface PhotoRow {
   id: number;
@@ -16,7 +17,7 @@ const FILTER_PRESETS = ["pop", "pastel", "bold", "klasik"] as const;
 
 export const photosRoutes = new Elysia().post(
   "/photos/:id/process",
-  async ({ params, body }) => {
+  async ({ params, body, headers, query }) => {
     const photoId = Number(params.id);
     const { filter } = body;
 
@@ -26,6 +27,8 @@ export const photosRoutes = new Elysia().post(
     if (!photo) {
       throw new Error(`Foto ${photoId} tidak ditemukan`);
     }
+    // Foto milik sesi tertentu — wajib bawa token sesi tersebut.
+    requireSession(photo.session_id, sessionTokenFrom({ headers, query }));
     if (!photo.raw_path) {
       throw new Error(
         `Foto ${photoId} tidak punya raw_path — kemungkinan data lama sebelum migrasi kolom ini`

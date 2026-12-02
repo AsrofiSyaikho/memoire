@@ -34,7 +34,6 @@ import {
   WA_CAPTION_DEFAULT,
 } from "../utils/settings";
 
-const LOCAL_STORAGE_PATH = process.env.LOCAL_STORAGE_PATH || "./storage/local";
 const FRAMES_DIR = join(process.cwd(), "assets", "frames");
 const MAX_FRAME_BYTES = 15 * 1024 * 1024; // 15MB
 const LAYOUT_TYPES = ["vertical", "grid", "mixed"] as const;
@@ -349,9 +348,9 @@ export const adminRoutes = new Elysia({ prefix: "/admin" })
   .get("/sessions", () => {
     const rows = db
       .query(
-        `SELECT s.id, s.created_at, s.source, s.status, s.template_id,
-                s.final_local_path, s.files_deleted_at, s.wa_sent_at,
-                t.name AS template_name, t.slug AS template_slug,
+        `SELECT s.id, s.public_id, s.created_at, s.source, s.status, s.template_id,
+                s.final_local_path, s.files_deleted_at, s.wa_sent_at, s.wa_message_id,
+                t.name AS template_name, t.slug AS template_slug, t.slot_count AS template_slot_count,
                 (SELECT COUNT(*) FROM photos p WHERE p.session_id = s.id) AS photo_count
          FROM sessions s
          LEFT JOIN templates t ON t.id = s.template_id
@@ -359,6 +358,7 @@ export const adminRoutes = new Elysia({ prefix: "/admin" })
       )
       .all() as Array<{
       id: number;
+      public_id: string | null;
       created_at: string;
       source: string;
       status: string;
@@ -366,8 +366,10 @@ export const adminRoutes = new Elysia({ prefix: "/admin" })
       final_local_path: string | null;
       files_deleted_at: string | null;
       wa_sent_at: string | null;
+      wa_message_id: string | null;
       template_name: string | null;
       template_slug: string | null;
+      template_slot_count: number | null;
       photo_count: number;
     }>;
     return rows.map((r) => ({

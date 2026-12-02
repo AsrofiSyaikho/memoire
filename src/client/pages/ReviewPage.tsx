@@ -7,7 +7,7 @@
 // dibuat comment saja"). Set flag ke true untuk mengaktifkan kembali.
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { api, ApiError } from "../api/client";
+import { api, ApiError, setSessionToken } from "../api/client";
 import { useSession } from "../context/SessionContext";
 import UploadStatusBadge, { type UploadStatus } from "../components/UploadStatusBadge";
 import WhatsappSendModal from "../components/WhatsappSendModal";
@@ -143,6 +143,7 @@ export default function ReviewPage() {
         source,
       });
       setSessionId(Number(result.id));
+      setSessionToken(result.token);
       navigate("/preview");
     } catch {
       setRetaking(false);
@@ -175,7 +176,7 @@ export default function ReviewPage() {
           </div>
         ) : (
           <img
-            src={`${api.getSessionDownloadUrl(sessionId)}${refreshedAt ? `?v=${refreshedAt}` : ""}`}
+            src={api.getSessionDownloadUrl(sessionId, refreshedAt)}
             alt="Hasil photostrip"
             className={styles.previewImage}
             onError={() => setImageFailed(true)}

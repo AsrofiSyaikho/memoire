@@ -14,6 +14,7 @@ import {
   logoutWhatsapp,
   sendImage,
 } from "../service/whatsappService";
+import { requireSession, sessionTokenFrom } from "../utils/sessionAccess";
 
 export const whatsappRoutes = new Elysia()
   .get("/whatsapp/status", () => {
@@ -35,9 +36,10 @@ export const whatsappRoutes = new Elysia()
   })
   .post(
     "/sessions/:id/send-whatsapp",
-    async ({ params, body }) => {
+    async ({ params, body, headers, query }) => {
       const sessionId = Number(params.id);
-      const session = db.query("SELECT * FROM sessions WHERE id = ?").get(sessionId) as any;
+      // Wajib bawa token sesi — lihat utils/sessionAccess.ts.
+      const session = requireSession(sessionId, sessionTokenFrom({ headers, query }));
       if (!session?.final_local_path) {
         throw new Error("Sesi belum punya photostrip final untuk dikirim");
       }

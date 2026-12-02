@@ -44,6 +44,8 @@ docker run -p 3000:3000 -v memoire-data:/data \
 
 Platform yang menyediakan domain + TLS (Railway dkk.) cukup memakai image ini apa adanya: server membaca `PORT` dari env, dan seluruh state ada di volume `/data` (`DATABASE_PATH=/data/memoire.sqlite`, `LOCAL_STORAGE_PATH=/data/storage`).
 
+Di Railway, tambahkan **Volume** dengan mount path `/data` (bukan lewat instruksi `VOLUME` di Dockerfile — Railway menolaknya). Isi volume (`memoire.sqlite`, `storage/`) tetap ada saat redeploy.
+
 ## Setup WhatsApp (sekali saja)
 
 1. Buka `http://localhost:3000/whatsapp` (saat `bun run dev`: `http://localhost:5173/whatsapp`)

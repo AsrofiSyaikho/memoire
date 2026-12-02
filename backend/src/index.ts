@@ -9,6 +9,8 @@ import { oauthRoutes } from "./routes/oauth";
 import { framesRoutes } from "./routes/frames";
 import { whatsappRoutes } from "./routes/whatsapp";
 import { startWhatsAppService } from "./service/whatsappService";
+import { startCleanupService } from "./service/cleanupService";
+import { adminRoutes } from "./routes/admin";
 
 initSchema();
 
@@ -16,6 +18,9 @@ initSchema();
 // (kredensial ada di storage/wa-auth), langsung reconnect tanpa scan.
 // Kalau belum, QR tersedia di GET /whatsapp/qr untuk halaman setup frontend.
 startWhatsAppService();
+
+// [ADMIN] Cron harian hapus file foto kedaluwarsa (lihat cleanupService).
+startCleanupService();
 
 // Frontend (Vite dev server) jalan di origin berbeda (default localhost:5173)
 // dari backend ini (localhost:3000) — tanpa CORS, browser akan block semua
@@ -31,6 +36,7 @@ const app = new Elysia()
   .use(oauthRoutes)
   .use(framesRoutes)
   .use(whatsappRoutes)
+  .use(adminRoutes)
   .get("/assets/*", ({ params }) => {
   const filePath = `assets/${params["*"]}`;
   return Bun.file(filePath);

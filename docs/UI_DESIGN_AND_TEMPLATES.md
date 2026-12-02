@@ -31,6 +31,16 @@ Token lengkap (termasuk `--wash-a/b`, `--dots-image`, `--shadow-*`, `--radius-*`
 - Elemen signature: confetti burst saat capture sukses (Countdown), marquee + parallax (Home).
 - Nomor langkah konsisten "Langkah X dari 4": 1 template, 2 sumber, 3 ambil foto, 4 hasil.
 
+## Daftar layar admin (rute: `/admin/login`, `/admin/templates`, `/admin/sessions`, `/admin/settings`) — SUDAH DIIMPLEMENTASI
+
+Satu keluarga layout terpisah dari alur pengguna (`AdminLayout` = sidebar kiri + konten, tanpa AmbientShapes — panel terasa "alat kerja"), tetap tema Memphis/Retro Pop lewat token CSS (`--wash-b` + dots + krem). Nomor langkah "Langkah X dari 4" **tidak dipakai** di admin. Semua halaman admin nested route di bawah `/admin` (`App.tsx`); tanpa sesi → redirect ke `/admin/login`.
+
+1. **Login Admin** (`/admin/login`) — form username + password, pesan error inline "Username atau password salah". Tanpa link lupa password/pembuatan akun (akun dibuat lewat DB).
+2. **Kelola Template** (`/admin/templates`) — daftar semua template: thumbnail frame, nama, slug, layout, jumlah slot, badge status Aktif/Nonaktif; filter per layout (1×3/1×4/2×2). Aksi: Tambah, Ubah, Nonaktifkan/Aktifkan (dengan modal konfirmasi).
+3. **Form Template** (modal/halaman dari menu Template) — field angka: nama, slug, tipe layout, jumlah slot; unggah PNG frame (canvas terisi otomatis dari dimensi PNG); tabel input koordinat per slot (x, y, lebar, tinggi); error validasi per field. Editor minimal berbasis form — bukan visual editor.
+4. **Riwayat Sesi** (`/admin/sessions`) — tabel read-only urut terbaru: id, tanggal, template, sumber, jumlah foto, status, badge "Terkirim" WA, tombol "Unduh" (diganti keterangan "Foto sudah dihapus" kalau file sudah dibersihkan cron). Tombol "↻ Muat ulang".
+5. **Pengaturan** (`/admin/settings`) — dua form: Caption WhatsApp (textarea maks 500 karakter, awal: "Hai, ini hasil photonya. Terima kasih sudah mencoba!") dan Masa Simpan Sesi (angka hari 1–3650, default 14). Notifikasi berhasil setelah simpan.
+
 ## Daftar layar (rute aktif: `/`, `/template`, `/preview`, `/countdown`, `/review`, `/decorate`, `/done`, `/whatsapp`)
 
 1. **Home** — marquee berjalan di atas, photostrip miring bergoyang + parallax kursor, judul per-huruf interaktif, CTA "Ayo mulai!", chip fitur.
@@ -53,7 +63,7 @@ Template menentukan jumlah slot & layout; desain visual melekat pada PNG frame p
 | Polaroid (1×3) | vertical | 3 | 600×1760 |
 | Perunggu (2×2) | grid | 4 | 1200×1800 |
 
-Spesifikasi teknis pembuatan template baru (PNG + `slot_layout`) → `docs/ARCHITECTURE.md` → "Menambah template".
+Spesifikasi teknis pembuatan template baru (PNG + `slot_layout`) → `docs/ARCHITECTURE.md` → "Menambah template". Setelah Panel Admin jadi, pembuatan template bisa dilakukan lewat form admin (`/admin/templates`) tanpa menyentuh kode.
 
 ## Stiker & emoji (`/decorate`)
 

@@ -1,0 +1,133 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.refreshButton {
+  padding: 10px 16px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: var(--color-sun-yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  transition: translate 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.refreshButton:hover {
+  translate: -2px -2px;
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+}
+
+.refreshButton:active {
+  translate: 2px 2px;
+  box-shadow: none;
+}
+
+.error {
+  padding: 10px 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: #ffe3e6;
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.stateText {
+  font-weight: 600;
+  color: #555;
+}
+
+.tableWrap {
+  background: #ffffff;
+  border: 3px solid var(--color-ink-black);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 760px;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3e3e3;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th {
+  background: var(--color-soft-cream);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  border-bottom: 2px solid var(--color-ink-black);
+  position: sticky;
+  top: 0;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.waOk {
+  color: var(--color-success-deep);
+  font-weight: 700;
+}
+
+.deleted {
+  color: #888;
+  font-style: italic;
+}
+
+.downloadLink {
+  padding: 6px 14px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: var(--radius-md);
+  background: var(--color-teal-bright);
+  color: var(--color-ink-black);
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-block;
+  transition: translate 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.downloadLink:hover {
+  translate: -1px -1px;
+  box-shadow: var(--shadow-xs);
+  filter: brightness(1.05);
+}
+
+.downloadLink:active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refreshButton,
+  .downloadLink {
+    transition: none;
+  }
+}

@@ -1,0 +1,476 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="sc-sesi" name="Statechart - Sesi Photobooth">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sc1-title" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0A2540;" value="Statechart — Sesi Photobooth &quot;Memoire&quot;">
+          <mxGeometry height="40" width="780" x="60" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-init" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="70" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-beranda" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Beranda">
+          <mxGeometry height="56" width="150" x="130" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-program" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="PilihTemplate">
+          <mxGeometry height="56" width="180" x="330" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-csumber" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#fbfbf9;strokeColor=#1d9e75;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=14;fontColor=#085041;" value="PilihSumber (modal)">
+          <mxGeometry height="170" width="280" x="560" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-init2" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="16" width="16" x="585" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-modal" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="ModalSumber">
+          <mxGeometry height="52" width="190" x="620" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-cambil" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#fbfbf9;strokeColor=#1d9e75;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=14;fontColor=#085041;" value="Pengambilan Foto">
+          <mxGeometry height="545" width="630" x="890" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-regkamera" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b9b9b9;dashed=1;verticalAlign=top;fontStyle=2;fontSize=12;fontColor=#555555;" value="region Kamera">
+          <mxGeometry height="200" width="590" x="910" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-init3" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="16" width="16" x="925" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-preview" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Preview">
+          <mxGeometry height="50" width="130" x="950" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-countdown" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="HitungMundur">
+          <mxGeometry height="50" width="160" x="1120" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-jepret" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Jepret">
+          <mxGeometry height="50" width="130" x="1330" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-reggaleri" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b9b9b9;dashed=1;verticalAlign=top;fontStyle=2;fontSize=12;fontColor=#555555;" value="region Galeri">
+          <mxGeometry height="200" width="590" x="910" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-init4" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="16" width="16" x="925" y="333" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-dropzone" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Dropzone">
+          <mxGeometry height="50" width="130" x="950" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-validasi" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Validasi File">
+          <mxGeometry height="50" width="170" x="1120" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-menyusun" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Menyusun&#10;Photostrip">
+          <mxGeometry height="64" width="200" x="1580" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-review" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#fff3d6;strokeColor=#d8a928;fontColor=#7a5a08;fontStyle=1;fontSize=12;" value="Review&#10;(photostrip jadi)">
+          <mxGeometry height="70" width="180" x="1840" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-dekorasi" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="Dekorasi">
+          <mxGeometry height="60" width="200" x="1580" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-ckirim" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#fbfbf9;strokeColor=#1d9e75;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=14;fontColor=#085041;" value="Kirim ke WhatsApp">
+          <mxGeometry height="330" width="380" x="2080" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-init5" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="16" width="16" x="2100" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-isinomor" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="IsiNomor">
+          <mxGeometry height="50" width="160" x="2130" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-mengirim" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Mengirim">
+          <mxGeometry height="50" width="160" x="2130" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-terkirim" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Terkirim">
+          <mxGeometry height="50" width="150" x="2110" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-gagal" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#fdeaea;strokeColor=#c8475a;fontColor=#8c1f2f;fontStyle=1;fontSize=12;" value="Gagal">
+          <mxGeometry height="50" width="140" x="2310" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-endkirim" parent="1" vertex="1" style="ellipse;html=1;shape=endState;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="2105" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-chubung" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#fbfbf9;strokeColor=#1d9e75;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=14;fontColor=#085041;" value="Hubungkan WhatsApp (setup QR)">
+          <mxGeometry height="190" width="380" x="2080" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-init6" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="16" width="16" x="2100" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-menungguqr" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="MenungguScanQR">
+          <mxGeometry height="50" width="160" x="2130" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-terhubung" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Terhubung">
+          <mxGeometry height="50" width="160" x="2130" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-end" parent="1" vertex="1" style="ellipse;html=1;shape=endState;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="24" width="24" x="2150" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-note-review" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Aksi internal Review (tidak mengubah state):&#10;• Unduh hasil — GET /sessions/:id/download&#10;• Kirim ulang ke WhatsApp&#10;• Ambil ulang = state baru via POST /sessions">
+          <mxGeometry height="90" width="440" x="1300" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-note-region" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Hanya satu region yang aktif — Kamera atau Galeri — sesuai sumber yang dipilih pada modal.">
+          <mxGeometry height="60" width="320" x="960" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-note-legend" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Legenda simbol statechart:&#10;● initial state (pseudo-state awal)&#10;◉ final state (pseudo-state akhir)&#10;Kotak membulat = state; kotak besar = composite state&#10;Transisi: event [guard] / action&#10;Garis putus-putus hanya penanda region / catatan.">
+          <mxGeometry height="110" width="420" x="60" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-note-hosted" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#5b8fd0;fontSize=11;align=left;verticalAlign=top;" value="Versi hosted (target, BELUM diimplementasi):&#10;tambahkan state MenungguPelanggan (tautan/token dibagikan)&#10;sebelum PilihTemplate, guard [token_valid] pada tiap transisi,&#10;state SesiKedaluwarsa, dan akun WA per tenant.">
+          <mxGeometry height="100" width="420" x="60" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e1" parent="1" edge="1" source="sc1-init" target="sc1-beranda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e2" parent="1" edge="1" source="sc1-beranda" target="sc1-program" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" value="&quot;Ayo mulai!&quot;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e3" parent="1" edge="1" source="sc1-program" target="sc1-beranda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" value="&quot;Kembali&quot;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e4" parent="1" edge="1" source="sc1-program" target="sc1-csumber" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="template dipilih / &quot;Lanjut&quot;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e5" parent="1" edge="1" source="sc1-init2" target="sc1-modal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e6" parent="1" edge="1" source="sc1-csumber" target="sc1-cambil" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;entryX=0;entryY=0.46;entryDx=0;entryDy=0;" value="sumber dipilih / POST /sessions (status = in_progress)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="865" y="130" /><mxPoint x="865" y="276" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e7" parent="1" edge="1" source="sc1-init3" target="sc1-preview" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e8" parent="1" edge="1" source="sc1-preview" target="sc1-countdown" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="&quot;Ambil gambar&quot; [slot &lt; total]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e9" parent="1" edge="1" source="sc1-countdown" target="sc1-jepret" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="countdown habis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e10" parent="1" edge="1" source="sc1-jepret" target="sc1-preview" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="[slot_filled &lt; slot_total]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1395" y="230" /><mxPoint x="1015" y="230" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e11" parent="1" edge="1" source="sc1-jepret" target="sc1-menyusun" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" value="[slot_filled = slot_total]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e12" parent="1" edge="1" source="sc1-init4" target="sc1-dropzone" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e13" parent="1" edge="1" source="sc1-dropzone" target="sc1-validasi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="file dipilih">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e14" parent="1" edge="1" source="sc1-validasi" target="sc1-dropzone" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="tidak valid / &gt; 15 MB">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1171" y="445" /><mxPoint x="1015" y="445" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e15" parent="1" edge="1" source="sc1-validasi" target="sc1-menyusun" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[slot_filled = slot_total]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1550" y="343" /><mxPoint x="1550" y="132" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e16" parent="1" edge="1" source="sc1-menyusun" target="sc1-review" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="final tersimpan / status = completed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e17" parent="1" edge="1" source="sc1-menyusun" target="sc1-menyusun" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" value="gagal composite / pesan error">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1620" y="70" /><mxPoint x="1740" y="70" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e18" parent="1" edge="1" source="sc1-review" target="sc1-dekorasi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.22;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="&quot;Tambah stiker/emoji&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1880" y="430" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e19" parent="1" edge="1" source="sc1-dekorasi" target="sc1-menyusun" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="&quot;Terapkan&quot; / PATCH decorations → composite ulang">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e20" parent="1" edge="1" source="sc1-review" target="sc1-ckirim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.55;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.06;entryDx=0;entryDy=0;" value="&quot;Kirim&quot; [wa_connected = true]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1940" y="80" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e21" parent="1" edge="1" source="sc1-review" target="sc1-chubung" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.43;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[wa_connected = false]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="2060" y="130" /><mxPoint x="2060" y="525" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e22" parent="1" edge="1" source="sc1-chubung" target="sc1-review" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0;exitY=0.68;exitDx=0;exitDy=0;entryX=1;entryY=0.86;entryDx=0;entryDy=0;" value="connection = open / kembali ke /review">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="2045" y="560" /><mxPoint x="2045" y="160" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e23" parent="1" edge="1" source="sc1-review" target="sc1-end" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.67;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="&quot;Selesai&quot; / reset context">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1960" y="702" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e24" parent="1" edge="1" source="sc1-review" target="sc1-cambil" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.78;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.04;entryDx=0;entryDy=0;" value="&quot;Ambil ulang&quot; / POST /sessions baru">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1980" y="35" /><mxPoint x="1560" y="35" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e25" parent="1" edge="1" source="sc1-init5" target="sc1-isinomor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e26" parent="1" edge="1" source="sc1-isinomor" target="sc1-mengirim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="nomor valid / POST /send-whatsapp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e27" parent="1" edge="1" source="sc1-mengirim" target="sc1-terkirim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="sukses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e28" parent="1" edge="1" source="sc1-mengirim" target="sc1-gagal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="nomor invalid / koneksi putus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e29" parent="1" edge="1" source="sc1-gagal" target="sc1-mengirim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="&quot;Kirim ulang&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="2380" y="215" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e30" parent="1" edge="1" source="sc1-isinomor" target="sc1-endkirim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="batal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="2095" y="148" /><mxPoint x="2095" y="370" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e31" parent="1" edge="1" source="sc1-init6" target="sc1-menungguqr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc1-e32" parent="1" edge="1" source="sc1-menungguqr" target="sc1-menungguqr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" value="&quot;Refresh QR&quot; (cooldown 10 detik)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="2194" y="445" /><mxPoint x="2242" y="445" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc1-e33" parent="1" edge="1" source="sc1-menungguqr" target="sc1-terhubung" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="connection = open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sc-data" name="Statechart - Status Data Sesi">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sc2-title" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0A2540;" value="Statechart — Status Data Sesi (tabel sessions)">
+          <mxGeometry height="40" width="800" x="60" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-init" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="70" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-inprogress" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="in_progress&#10;(sesi dibuat)">
+          <mxGeometry height="62" width="200" x="110" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-completed" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="completed&#10;(final_local_path terisi)">
+          <mxGeometry height="62" width="200" x="380" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-deleted" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#fff3d6;strokeColor=#d8a928;fontColor=#7a5a08;fontStyle=1;fontSize=12;" value="file_dihapus&#10;(files_deleted_at terisi)">
+          <mxGeometry height="62" width="220" x="650" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-end" parent="1" vertex="1" style="ellipse;html=1;shape=endState;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="24" width="24" x="940" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e1" parent="1" edge="1" source="sc2-init" target="sc2-inprogress" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e2" parent="1" edge="1" source="sc2-inprogress" target="sc2-completed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="POST /composite sukses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e3" parent="1" edge="1" source="sc2-inprogress" target="sc2-inprogress" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" value="capture slot / photos bertambah">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="150" y="142" /><mxPoint x="270" y="142" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc2-e4" parent="1" edge="1" source="sc2-completed" target="sc2-completed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" value="PATCH decorations / composite ulang (idempotent)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="420" y="142" /><mxPoint x="540" y="142" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc2-e5" parent="1" edge="1" source="sc2-completed" target="sc2-deleted" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="cron: sesi &gt; N hari (default 14)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e6" parent="1" edge="1" source="sc2-deleted" target="sc2-end" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-note" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Baris sessions tidak pernah dihapus: cron hanya menghapus file foto (raw, lokal, final) lalu mengisi files_deleted_at. Riwayat sesi tetap tampil di Panel Admin dengan keterangan &quot;Foto sudah dihapus&quot;.">
+          <mxGeometry height="80" width="480" x="110" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-cregion" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#fbfbf9;strokeColor=#7a6fd8;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#3c3489;" value="Region paralel — status pengiriman hasil (kolom upload_status)">
+          <mxGeometry height="220" width="820" x="110" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-init2" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="18" width="18" x="135" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-belum" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="belum_dikirim&#10;(NULL)">
+          <mxGeometry height="56" width="170" x="170" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-mengirim" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="mengirim&#10;(pending)">
+          <mxGeometry height="56" width="170" x="400" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-sukses" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="sukses">
+          <mxGeometry height="50" width="170" x="640" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-gagal" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#fdeaea;strokeColor=#c8475a;fontColor=#8c1f2f;fontStyle=1;fontSize=12;" value="gagal">
+          <mxGeometry height="50" width="170" x="640" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-end2" parent="1" vertex="1" style="ellipse;html=1;shape=endState;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="22" width="22" x="870" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e7" parent="1" edge="1" source="sc2-init2" target="sc2-belum" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e8" parent="1" edge="1" source="sc2-belum" target="sc2-mengirim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="kirim WA / upload Drive">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e9" parent="1" edge="1" source="sc2-mengirim" target="sc2-sukses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="wa_message_id / file_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e10" parent="1" edge="1" source="sc2-mengirim" target="sc2-gagal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="nomor invalid / error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc2-e11" parent="1" edge="1" source="sc2-gagal" target="sc2-mengirim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" value="&quot;Kirim ulang&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="725" y="490" /><mxPoint x="519" y="490" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc2-e12" parent="1" edge="1" source="sc2-sukses" target="sc2-end2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="850" y="355" /><mxPoint x="850" y="477" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc2-note2" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="upload_status bukan state sesi — ia atribut orthogonal yang berjalan paralel untuk dua kanal (WhatsApp dan Google Drive). Satu sesi bisa &quot;Terkirim WA&quot; sekaligus &quot;Gagal Drive&quot;.">
+          <mxGeometry height="70" width="520" x="110" y="560" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sc-wa" name="Statechart - Koneksi WhatsApp">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sc3-title" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0A2540;" value="Statechart — Koneksi WhatsApp (Baileys)">
+          <mxGeometry height="40" width="900" x="60" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-init" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="70" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-terputus" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#fdeaea;strokeColor=#c8475a;fontColor=#8c1f2f;fontStyle=1;fontSize=12;" value="Terputus">
+          <mxGeometry height="56" width="170" x="110" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-menghubungkan" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#fff3d6;strokeColor=#d8a928;fontColor=#7a5a08;fontStyle=1;fontSize=12;" value="Menghubungkan">
+          <mxGeometry height="56" width="200" x="340" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-qr" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="MenungguScanQR">
+          <mxGeometry height="56" width="210" x="600" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-terhubung" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Terhubung&#10;(nomor tersimpan)">
+          <mxGeometry height="56" width="170" x="870" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-hapus" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#fdeaea;strokeColor=#c8475a;fontColor=#8c1f2f;fontStyle=1;fontSize=12;" value="MenghapusKredensial">
+          <mxGeometry height="56" width="210" x="600" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-e1" parent="1" edge="1" source="sc3-init" target="sc3-terputus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-e2" parent="1" edge="1" source="sc3-terputus" target="sc3-menghubungkan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="boot / startWhatsAppService()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-e3" parent="1" edge="1" source="sc3-menghubungkan" target="sc3-qr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="event qr / QR → data-url">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-e4" parent="1" edge="1" source="sc3-qr" target="sc3-qr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" value="QR baru tiap ~60 detik">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="684" y="150" /><mxPoint x="747" y="150" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc3-e5" parent="1" edge="1" source="sc3-qr" target="sc3-terhubung" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="connection = open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc3-e6" parent="1" edge="1" source="sc3-terhubung" target="sc3-menghubungkan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;" value="close (bukan loggedOut) / reconnect 4 detik">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1014" y="52" /><mxPoint x="520" y="52" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc3-e7" parent="1" edge="1" source="sc3-terhubung" target="sc3-hapus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="close + loggedOut">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="921" y="258" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc3-e8" parent="1" edge="1" source="sc3-hapus" target="sc3-menghubungkan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.9;entryY=1;entryDx=0;entryDy=0;" value="hapus storage/wa-auth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="520" y="258" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc3-e9" parent="1" edge="1" source="sc3-terhubung" target="sc3-terputus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="POST /whatsapp/logout / hapus kredensial">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1090" y="90" /><mxPoint x="1090" y="180" /><mxPoint x="195" y="180" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc3-note" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Satu instance Baileys per akun pengirim. Pada target hosted, diagram ini digambar per tenant: kredensial di storage/wa-auth/&lt;tenant&gt;/ dan penautan QR dilakukan Admin tenant, sehingga kegagalan satu akun tidak memengaruhi tenant lain.">
+          <mxGeometry height="90" width="520" x="600" y="330" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sc-admin" name="Statechart - Login Admin">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="380" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sc4-title" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0A2540;" value="Statechart — Sesi Login Admin">
+          <mxGeometry height="40" width="460" x="60" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-init" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="60" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-tamu" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="Tamu&#10;(belum login)">
+          <mxGeometry height="56" width="150" x="100" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-form" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=12;" value="FormLogin">
+          <mxGeometry height="56" width="160" x="320" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-panel" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#fbfbf9;strokeColor=#1d9e75;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=14;fontColor=#085041;" value="Terautentikasi (Panel Admin)">
+          <mxGeometry height="270" width="460" x="560" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-init2" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="16" width="16" x="580" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-tpl" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="KelolaTemplate">
+          <mxGeometry height="50" width="200" x="620" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-riwayat" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="RiwayatSesi">
+          <mxGeometry height="50" width="200" x="620" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-setting" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=12;" value="Pengaturan">
+          <mxGeometry height="50" width="200" x="620" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-e1" parent="1" edge="1" source="sc4-init" target="sc4-tamu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-e2" parent="1" edge="1" source="sc4-tamu" target="sc4-form" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="buka /admin/*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-e3" parent="1" edge="1" source="sc4-form" target="sc4-tamu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" value="kredensial salah">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="368" y="160" /><mxPoint x="205" y="160" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc4-e4" parent="1" edge="1" source="sc4-form" target="sc4-panel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.43;entryDx=0;entryDy=0;" value="cookie httpOnly diset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-e5" parent="1" edge="1" source="sc4-init2" target="sc4-tpl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sc4-e6" parent="1" edge="1" source="sc4-panel" target="sc4-tamu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="Logout / cookie kedaluwarsa (401)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="330" y="236" /><mxPoint x="175" y="236" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc4-e7" parent="1" edge="1" source="sc4-panel" target="sc4-form" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;strokeColor=#888888;strokeWidth=2;fontSize=11;fontColor=#444444;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="401 saat request admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="440" y="263" /><mxPoint x="400" y="263" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sc4-note" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Tidak ada pembuatan akun di UI dan tidak ada penguncian akun setelah N kali gagal login (di luar cakupan). Akun admin di-seed / dibuat lewat tabel admins.">
+          <mxGeometry height="70" width="460" x="560" y="300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -27,6 +27,45 @@
 
 Halaman setup: **/whatsapp** — scan QR sekali di server untuk link akun WhatsApp pengirim. QR di-generate sekali saat halaman dibuka; tombol "Refresh QR" (cooldown 10 detik) untuk generate ulang. Setelah connect, otomatis balik ke halaman asal (/review).
 
+## Alur Panel Admin
+
+```
+1. /admin/login — isi username & password (default seeded: admin / admin123)
+   ├─ [salah] → pesan "Username atau password salah" → ulangi
+   └─ [benar] → cookie sesi httpOnly diset → /admin/templates
+2. Menu Template (/admin/templates) — daftar semua template (aktif + nonaktif, filter per layout)
+   ├─ "+ Tambah Template" → form: nama, slug, layout, jumlah slot
+   │    → unggah frame PNG (canvas terisi otomatis dari dimensi PNG)
+   │    → tabel koordinat slot (x, y, lebar, tinggi per slot)
+   │    → "Simpan" → validasi → tersimpan status aktif
+   ├─ "Ubah" → form berisi data saat ini → simpan (validasi sama, PNG opsional)
+   └─ "Nonaktifkan/Aktifkan" → konfirmasi → toggle is_active (soft delete)
+3. Menu Riwayat Sesi (/admin/sessions, read-only) — tabel sesi urut terbaru
+   ├─ tanggal, template, sumber, jumlah foto, status, badge "Terkirim" WA
+   ├─ "Foto sudah dihapus" kalau file sudah dibersihkan cron
+   └─ "Unduh" → unduh file final (404/410 kalau file sudah tidak ada)
+4. Menu Pengaturan (/admin/settings)
+   ├─ Caption WhatsApp — textarea maks 500 karakter, dipakai kirim berikutnya
+   └─ Masa Simpan Sesi — angka hari 1–3650 (default 14), dipakai job harian
+5. "Logout" → sesi berakhir → kembali ke /admin/login
+```
+
+Semua route `/admin/*` (kecuali login) di-guard per-request: cookie tidak valid → 401 → layout me-redirect ke `/admin/login`. Halaman admin tidak memakai AmbientShapes/marquee — tema Memphis tetap lewat token CSS.
+
+Semua halaman admin (kecuali login) memerlukan sesi login; tanpa sesi → redirect ke `/admin/login`. Akun admin dibuat lewat database (tabel `admins`), tidak ada pembuatan akun di UI.
+
+## Alur cron pembersihan file (harian, Scheduler)
+
+```
+Picu job harian → baca masa simpan (N hari, default 14)
+→ cari sesi lebih tua dari N hari dengan file belum dihapus
+→ per sesi: hapus file foto (raw, lokal, final) → tandai files_deleted_at
+   └─ gagal hapus → catat error → lanjut sesi berikutnya (job tidak berhenti)
+→ catat jumlah sesi diproses → selesai
+```
+
+Baris database sesi **tidak pernah dihapus** — hanya file fotonya. Sesi yang gagal diproses dicoba lagi pada job berikutnya.
+
 ## Detail per tahap
 
 ### 2. Pilih template (`/template`)
@@ -70,3 +109,8 @@ Halaman setup: **/whatsapp** — scan QR sekali di server untuk link akun WhatsA
 | Sesi WA di-logout dari HP | Backend hapus kredensial lama + konek ulang otomatis (QR baru) |
 | Download gagal | Pesan error + coba lagi; tidak memengaruhi kirim WA |
 | Akses halaman alur tanpa context | Redirect ke `/template` (guard per halaman) |
+| Login admin salah | Pesan "Username atau password salah", tetap di halaman login (tanpa penguncian akun) |
+| Akses halaman admin tanpa sesi | Redirect ke `/admin/login` |
+| Slug template duplikat / data tidak valid | Error per field, form tetap terisi, tidak ada yang tersimpan |
+| Template dinonaktifkan | Hilang dari layar pemilihan pengguna; sesi lama yang merujuknya tetap aman |
+| Unduh ulang hasil dari admin, file sudah dihapus cron | Pesan "file tidak tersedia lagi"; baris sesi tetap tampil di riwayat |

@@ -1,0 +1,764 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="ucd-all" name="Use Case Diagram (All)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="1780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=18;fillColor=none;strokeColor=#000000;" value="Software Photobooth &quot;Memoire&quot;">
+          <mxGeometry height="1700" width="1470" x="200" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-admin" parent="1" vertex="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#C8475A;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#1F2937;" value="Admin">
+          <mxGeometry height="90" width="45" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-user" parent="1" vertex="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#C8475A;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#1F2937;" value="Pengguna">
+          <mxGeometry height="90" width="45" x="40" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-wa" parent="1" vertex="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#C8475A;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#1F2937;" value="WhatsApp&lt;br&gt;(Sistem Eksternal)">
+          <mxGeometry height="90" width="45" x="1690" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-sched" parent="1" vertex="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#C8475A;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#1F2937;" value="Scheduler&lt;br&gt;(Sistem Eksternal)">
+          <mxGeometry height="90" width="45" x="1690" y="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a01" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Login Admin">
+          <mxGeometry height="64" width="230" x="900" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a02" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Logout Admin">
+          <mxGeometry height="64" width="230" x="900" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a03" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Melihat Daftar Template">
+          <mxGeometry height="64" width="230" x="900" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a04" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Menambah Template">
+          <mxGeometry height="64" width="230" x="900" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a05" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Mengunggah Frame PNG">
+          <mxGeometry height="60" width="215" x="1200" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a06" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Mengisi Koordinat Slot">
+          <mxGeometry height="60" width="215" x="1200" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a07" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Mengubah Template">
+          <mxGeometry height="64" width="230" x="900" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a08" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Menonaktifkan/Mengaktifkan Template">
+          <mxGeometry height="70" width="230" x="900" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a09" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Melihat Riwayat Sesi">
+          <mxGeometry height="64" width="230" x="900" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a10" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Mengunduh Ulang Hasil">
+          <mxGeometry height="64" width="215" x="1200" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a11" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Mengatur Caption WhatsApp">
+          <mxGeometry height="64" width="230" x="900" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a12" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Mengatur Masa Simpan Sesi">
+          <mxGeometry height="64" width="230" x="900" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-a13" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="Menghapus File Foto Kedaluwarsa">
+          <mxGeometry height="70" width="230" x="1200" y="1490" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u01" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-01&lt;br&gt;Memilih Template Photostrip">
+          <mxGeometry height="64" width="230" x="260" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u02" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-02&lt;br&gt;Mengambil Foto">
+          <mxGeometry height="64" width="230" x="260" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u03" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-03&lt;br&gt;Mengambil Foto dengan Kamera">
+          <mxGeometry height="70" width="215" x="230" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u04" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-04&lt;br&gt;Mengunggah Foto dari Galeri">
+          <mxGeometry height="70" width="215" x="470" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u05" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-05&lt;br&gt;Menyusun Photostrip">
+          <mxGeometry height="64" width="230" x="560" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u06" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-06&lt;br&gt;Meninjau Hasil Photostrip">
+          <mxGeometry height="64" width="230" x="260" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u07" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-07&lt;br&gt;Mengambil Ulang Foto">
+          <mxGeometry height="64" width="230" x="560" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u08" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-08&lt;br&gt;Menghias dengan Stiker/Emoji">
+          <mxGeometry height="64" width="230" x="560" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u10" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-10&lt;br&gt;Mengunduh Hasil">
+          <mxGeometry height="64" width="230" x="260" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u09" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-09&lt;br&gt;Mengirim ke WhatsApp">
+          <mxGeometry height="64" width="230" x="560" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-u11" parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A7F9C;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#1F2937;" value="UC-11&lt;br&gt;Menghubungkan Akun WhatsApp">
+          <mxGeometry height="64" width="230" x="560" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="as-uc-u01" parent="1" edge="1" source="actor-user" target="uc-u01" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-u02" parent="1" edge="1" source="actor-user" target="uc-u02" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-u06" parent="1" edge="1" source="actor-user" target="uc-u06" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-u09" parent="1" edge="1" source="actor-user" target="uc-u09" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-u10" parent="1" edge="1" source="actor-user" target="uc-u10" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-u11" parent="1" edge="1" source="actor-user" target="uc-u11" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a01" parent="1" edge="1" source="actor-admin" target="uc-a01" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a02" parent="1" edge="1" source="actor-admin" target="uc-a02" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a03" parent="1" edge="1" source="actor-admin" target="uc-a03" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a04" parent="1" edge="1" source="actor-admin" target="uc-a04" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a07" parent="1" edge="1" source="actor-admin" target="uc-a07" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a08" parent="1" edge="1" source="actor-admin" target="uc-a08" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a09" parent="1" edge="1" source="actor-admin" target="uc-a09" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a11" parent="1" edge="1" source="actor-admin" target="uc-a11" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-uc-a12" parent="1" edge="1" source="actor-admin" target="uc-a12" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-wa1" parent="1" edge="1" source="actor-wa" target="uc-u09" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-wa2" parent="1" edge="1" source="actor-wa" target="uc-u11" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="as-sch" parent="1" edge="1" source="actor-sched" target="uc-a13" style="html=1;rounded=0;endSize=0;strokeColor=#1A7F9C;strokeWidth=1.5;endArrow=none;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen1" parent="1" edge="1" source="uc-u03" target="uc-u02" style="html=1;rounded=0;endSize=10;strokeColor=#0A2540;strokeWidth=2;endArrow=block;endFill=0;endSize=16;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen2" parent="1" edge="1" source="uc-u04" target="uc-u02" style="html=1;rounded=0;endSize=10;strokeColor=#0A2540;strokeWidth=2;endArrow=block;endFill=0;endSize=16;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inc-u1" parent="1" edge="1" source="uc-u02" target="uc-u05" style="html=1;rounded=0;endSize=10;strokeColor=#1A7F9C;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#1A7F9C;labelBackgroundColor=#EDF6F9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-u1" parent="1" edge="1" source="uc-u04" target="uc-u03" style="html=1;rounded=0;endSize=10;strokeColor=#C8475A;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#C8475A;labelBackgroundColor=#EDF6F9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-u2" parent="1" edge="1" source="uc-u05" target="uc-u03" style="html=1;rounded=0;endSize=10;strokeColor=#C8475A;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#C8475A;labelBackgroundColor=#EDF6F9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-u3" parent="1" edge="1" source="uc-u11" target="uc-u09" style="html=1;rounded=0;endSize=10;strokeColor=#C8475A;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#C8475A;labelBackgroundColor=#EDF6F9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-u4" parent="1" edge="1" source="uc-u07" target="uc-u06" style="html=1;rounded=0;endSize=10;strokeColor=#C8475A;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#C8475A;labelBackgroundColor=#EDF6F9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-u5" parent="1" edge="1" source="uc-u08" target="uc-u06" style="html=1;rounded=0;endSize=10;strokeColor=#C8475A;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#C8475A;labelBackgroundColor=#EDF6F9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inc-a1" parent="1" edge="1" source="uc-a04" target="uc-a05" style="html=1;rounded=0;endSize=10;strokeColor=#1A7F9C;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#1A7F9C;labelBackgroundColor=#EDF6F9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inc-a2" parent="1" edge="1" source="uc-a04" target="uc-a06" style="html=1;rounded=0;endSize=10;strokeColor=#1A7F9C;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#1A7F9C;labelBackgroundColor=#EDF6F9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-a1" parent="1" edge="1" source="uc-a10" target="uc-a09" style="html=1;rounded=0;endSize=10;strokeColor=#C8475A;strokeWidth=2;endArrow=open;endFill=0;dashed=1;fontStyle=2;fontColor=#C8475A;labelBackgroundColor=#EDF6F9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-auth" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Semua use case kecuali Login Admin&lt;br&gt;memerlukan autentikasi.">
+          <mxGeometry height="80" width="260" x="1240" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nl-auth" parent="1" edge="1" source="note-auth" target="bound" style="endArrow=none;endFill=0;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-cron" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B8A24A;fontSize=11;align=left;verticalAlign=top;" value="Batas hari mengikuti nilai dari Mengatur Masa Simpan Sesi (default 14 hari). Hanya file foto yang dihapus, data sesi tetap tersimpan.">
+          <mxGeometry height="70" width="300" x="1200" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="nl-cron" parent="1" edge="1" source="note-cron" target="uc-a12" style="endArrow=none;endFill=0;dashed=1;html=1;strokeColor=#999999;strokeWidth=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1180" y="1655" /><mxPoint x="1180" y="1100" /></Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="act-all" name="Activity Diagram (All)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="2460" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ln-user" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#bbbbbb;fontStyle=1;fontSize=16;verticalAlign=top;" value="Pengguna">
+          <mxGeometry height="2400" width="400" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ln-sys" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#bbbbbb;fontStyle=1;fontSize=16;verticalAlign=top;" value="Sistem Memoire">
+          <mxGeometry height="2400" width="360" x="420" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ln-sch" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#bbbbbb;fontStyle=1;fontSize=16;verticalAlign=top;" value="Scheduler">
+          <mxGeometry height="2400" width="300" x="780" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="210" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Pilih template photostrip">
+          <mxGeometry height="53" width="252" x="94" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Siapkan slot foto&lt;br&gt;&lt;font style='font-weight:normal'&gt;sesuai template&lt;/font&gt;">
+          <mxGeometry height="53" width="240" x="480" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" vertex="1" style="rhombus;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;" value="">
+          <mxGeometry height="29" width="29" x="215" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Sumber foto?">
+          <mxGeometry height="62" width="168" x="136" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Ambil dengan kamera">
+          <mxGeometry height="53" width="170" x="30" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Unggah dari galeri">
+          <mxGeometry height="53" width="170" x="230" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" parent="1" vertex="1" style="rhombus;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;" value="">
+          <mxGeometry height="29" width="29" x="215" y="441" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Foto">
+          <mxGeometry height="31" width="84" x="290" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Slot penuh?">
+          <mxGeometry height="62" width="144" x="528" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="b11" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Simpan foto ke slot">
+          <mxGeometry height="53" width="240" x="480" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="b12" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Susun photostrip">
+          <mxGeometry height="53" width="240" x="480" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="b13" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Photostrip">
+          <mxGeometry height="31" width="108" x="560" y="822" as="geometry" />
+        </mxCell>
+        <mxCell id="b14" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Tampilkan photostrip">
+          <mxGeometry height="53" width="240" x="480" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="b15" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Hasil sudah sesuai?">
+          <mxGeometry height="62" width="180" x="130" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="b16" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Ambil ulang foto">
+          <mxGeometry height="53" width="170" x="30" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="b17" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Hias stiker/emoji">
+          <mxGeometry height="53" width="170" x="230" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="b18" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Terapkan hiasan&lt;br&gt;&lt;font style='font-weight:normal'&gt;memperbarui photostrip&lt;/font&gt;">
+          <mxGeometry height="53" width="240" x="480" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="b19" parent="1" vertex="1" style="rhombus;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;" value="">
+          <mxGeometry height="29" width="29" x="227" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="b20" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Pilih tindakan?">
+          <mxGeometry height="62" width="180" x="130" y="1215" as="geometry" />
+        </mxCell>
+        <mxCell id="b21" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Hubungkan WhatsApp">
+          <mxGeometry height="53" width="170" x="30" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="b22" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Isi nomor WhatsApp yang dituju">
+          <mxGeometry height="53" width="170" x="30" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="b23" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Kirim photostrip ke WhatsApp">
+          <mxGeometry height="53" width="240" x="480" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="b24" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Download hasil">
+          <mxGeometry height="53" width="170" x="240" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="b25" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="File terdownload">
+          <mxGeometry height="53" width="240" x="480" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="b26" parent="1" vertex="1" style="ellipse;html=1;shape=endState;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="24" width="24" x="208" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="210" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Buka halaman login admin">
+          <mxGeometry height="53" width="252" x="94" y="1550" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Tampilkan form login">
+          <mxGeometry height="53" width="240" x="480" y="1550" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" vertex="1" style="rhombus;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;" value="">
+          <mxGeometry height="29" width="29" x="215" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Isi username dan password">
+          <mxGeometry height="53" width="252" x="94" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Klik “Login”">
+          <mxGeometry height="53" width="252" x="94" y="1790" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Verifikasi kredensial">
+          <mxGeometry height="53" width="240" x="480" y="1790" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Kredensial benar?">
+          <mxGeometry height="62" width="168" x="516" y="1880" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Tampilkan pesan&lt;br&gt;“Username atau password salah”">
+          <mxGeometry height="62" width="240" x="480" y="1990" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Mulai sesi login admin">
+          <mxGeometry height="53" width="240" x="480" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Kelola template, riwayat sesi,&lt;br&gt;dan pengaturan">
+          <mxGeometry height="62" width="252" x="94" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeecfd;strokeColor=#7a6fd8;fontColor=#3c3489;fontStyle=1;fontSize=14;" value="Klik “Logout”">
+          <mxGeometry height="53" width="252" x="94" y="2200" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Akhiri sesi login admin">
+          <mxGeometry height="53" width="240" x="480" y="2200" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" vertex="1" style="ellipse;html=1;shape=endState;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="24" width="24" x="208" y="2300" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" vertex="1" style="ellipse;html=1;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="20" width="20" x="920" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3d6;strokeColor=#d8a928;fontColor=#7a5a08;fontStyle=1;fontSize=14;" value="Picu job harian">
+          <mxGeometry height="53" width="200" x="830" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Baca masa simpan&lt;br&gt;(N hari, default 14)">
+          <mxGeometry height="62" width="200" x="830" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Cari sesi kedaluwarsa&lt;br&gt;yang file belum dihapus">
+          <mxGeometry height="62" width="200" x="830" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Ada sesi&lt;br&gt;kedaluwarsa?">
+          <mxGeometry height="70" width="140" x="860" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" parent="1" vertex="1" style="rhombus;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;" value="">
+          <mxGeometry height="29" width="29" x="915" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="d7" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Ambil sesi berikutnya">
+          <mxGeometry height="53" width="200" x="830" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="d8" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Hapus file foto sesi&lt;br&gt;(raw, lokal, final)">
+          <mxGeometry height="62" width="200" x="830" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="d9" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Penghapusan&lt;br&gt;berhasil?">
+          <mxGeometry height="70" width="140" x="860" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="d10" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Catat error, lanjut ke&lt;br&gt;sesi berikutnya">
+          <mxGeometry height="62" width="200" x="830" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="d11" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Tandai file sesi&lt;br&gt;sudah dihapus">
+          <mxGeometry height="62" width="200" x="830" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="d12" parent="1" vertex="1" style="rhombus;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;" value="">
+          <mxGeometry height="29" width="29" x="915" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="d13" parent="1" vertex="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbfbf9;strokeColor=#cccccc;fontColor=#555555;fontSize=13;" value="Masih ada&lt;br&gt;sesi lain?">
+          <mxGeometry height="70" width="140" x="860" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="d14" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5ee;strokeColor=#1d9e75;fontColor=#085041;fontStyle=1;fontSize=14;" value="Catat jumlah sesi&lt;br&gt;yang diproses">
+          <mxGeometry height="62" width="200" x="830" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="d15" parent="1" vertex="1" style="ellipse;html=1;shape=endState;fillColor=#111111;strokeColor=#111111;" value="">
+          <mxGeometry height="24" width="24" x="918" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="b1" target="b2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="b2" target="b3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="b3" target="b4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="620" y="210" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="b4" target="b5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="b5" target="b6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[kamera]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="128" y="291" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="b5" target="b7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[galeri]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="344" y="291" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="b6" target="b8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="115" y="456" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="b7" target="b8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="315" y="456" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" parent="1" edge="1" source="b8" target="b9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="236" y="520" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" parent="1" edge="1" source="b9" target="b10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="620" y="520" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" parent="1" edge="1" source="b10" target="b11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[belum]">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" parent="1" edge="1" source="b10" target="b12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[penuh]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="476" y="591" /><mxPoint x="476" y="776" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" parent="1" edge="1" source="b11" target="b4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="770" y="686" /><mxPoint x="770" y="210" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" parent="1" edge="1" source="b12" target="b13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" parent="1" edge="1" source="b13" target="b14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" parent="1" edge="1" source="b14" target="b15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="620" y="975" /><mxPoint x="248" y="975" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" parent="1" edge="1" source="b15" target="b16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[ulang]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="128" y="1031" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" parent="1" edge="1" source="b15" target="b17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[hias]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="374" y="1031" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" parent="1" edge="1" source="b16" target="b4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="24" y="1121" /><mxPoint x="24" y="176" /><mxPoint x="236" y="176" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" parent="1" edge="1" source="b17" target="b18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" parent="1" edge="1" source="b18" target="b14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="770" y="1121" /><mxPoint x="770" y="911" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" parent="1" edge="1" source="b15" target="b19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[selesai]">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" parent="1" edge="1" source="b19" target="b20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" parent="1" edge="1" source="b20" target="b21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[kirim whatsapp]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="128" y="1246" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" parent="1" edge="1" source="b20" target="b24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[download hasil]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="374" y="1246" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" parent="1" edge="1" source="b20" target="b26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[selesai]">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" parent="1" edge="1" source="b21" target="b22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" parent="1" edge="1" source="b22" target="b23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e29" parent="1" edge="1" source="b23" target="b19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="776" y="1426" /><mxPoint x="776" y="1179" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" parent="1" edge="1" source="b24" target="b25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e31" parent="1" edge="1" source="b25" target="b19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="764" y="1341" /><mxPoint x="764" y="1179" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f1" parent="1" edge="1" source="c1" target="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f2" parent="1" edge="1" source="c2" target="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f3" parent="1" edge="1" source="c3" target="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="230" y="1621" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f4" parent="1" edge="1" source="c4" target="c5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f5" parent="1" edge="1" source="c5" target="c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6" parent="1" edge="1" source="c6" target="c7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f7" parent="1" edge="1" source="c7" target="c8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f8" parent="1" edge="1" source="c8" target="c9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[salah]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="470" y="1911" /><mxPoint x="470" y="2021" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f9" parent="1" edge="1" source="c9" target="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="360" y="2021" /><mxPoint x="360" y="1655" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f10" parent="1" edge="1" source="c8" target="c10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[benar]">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f11" parent="1" edge="1" source="c10" target="c11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f12" parent="1" edge="1" source="c11" target="c12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f13" parent="1" edge="1" source="c12" target="c13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f14" parent="1" edge="1" source="c13" target="c14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="220" y="2280" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g1" parent="1" edge="1" source="d1" target="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g2" parent="1" edge="1" source="d2" target="d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g3" parent="1" edge="1" source="d3" target="d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g4" parent="1" edge="1" source="d4" target="d5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g5" parent="1" edge="1" source="d5" target="d15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[tidak ada]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="820" y="435" /><mxPoint x="820" y="1352" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g6" parent="1" edge="1" source="d5" target="d6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[ada]">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g7" parent="1" edge="1" source="d6" target="d7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g8" parent="1" edge="1" source="d7" target="d8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g9" parent="1" edge="1" source="d8" target="d9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g10" parent="1" edge="1" source="d9" target="d10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="[gagal]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="810" y="795" /><mxPoint x="810" y="901" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g11" parent="1" edge="1" source="d9" target="d11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="[berhasil]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1045" y="795" /><mxPoint x="1045" y="1001" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g12" parent="1" edge="1" source="d10" target="d12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g13" parent="1" edge="1" source="d11" target="d12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g14" parent="1" edge="1" source="d12" target="d13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g15" parent="1" edge="1" source="d13" target="d6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="[ya]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1060" y="1165" /><mxPoint x="1060" y="520" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g16" parent="1" edge="1" source="d13" target="d14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="[tidak]">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g17" parent="1" edge="1" source="d14" target="d15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=8;strokeColor=#888888;strokeWidth=2;fontSize=13;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ucd-desc-all" name="Use Case Description">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="5560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="desc-0" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Login Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Login Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin masuk ke panel admin dengan username dan password.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Akun admin sudah tersedia.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin membuka halaman login.&lt;/li&gt;&lt;li&gt;Sistem menampilkan form login.&lt;/li&gt;&lt;li&gt;Admin mengisi username dan password.&lt;/li&gt;&lt;li&gt;Admin mengklik “Login”.&lt;/li&gt;&lt;li&gt;Sistem memverifikasi kredensial.&lt;/li&gt;&lt;li&gt;Sistem memulai sesi login.&lt;/li&gt;&lt;li&gt;Sistem menampilkan halaman admin.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;5a) Kredensial salah: sistem menampilkan pesan “Username atau password salah”, kembali ke langkah 3.&lt;br/&gt;3a) Kolom kosong: sistem menandai kolom yang wajib diisi.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin terautentikasi dan dapat mengakses fitur admin.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin tetap di halaman login.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="420" width="620" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-1" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Logout Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Logout Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin mengakhiri sesi login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin mengklik “Logout”.&lt;/li&gt;&lt;li&gt;Sistem mengakhiri sesi login.&lt;/li&gt;&lt;li&gt;Sistem menampilkan halaman login.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Sesi sudah berakhir sebelumnya: sistem langsung menampilkan halaman login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Sesi login berakhir, halaman admin tidak dapat diakses tanpa login ulang.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="340" width="620" x="700" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-2" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-01 Memilih Template Photostrip&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Memilih Template Photostrip&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna memilih layout dan desain frame template photostrip.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aplikasi berjalan dan backend terhubung.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna membuka halaman template.&lt;/li&gt;&lt;li&gt;Sistem menampilkan tab layout (1×3, 1×4, 2×2).&lt;/li&gt;&lt;li&gt;Pengguna memilih satu tab layout.&lt;/li&gt;&lt;li&gt;Sistem menampilkan desain frame template pada tab tersebut.&lt;/li&gt;&lt;li&gt;Pengguna memilih salah satu desain.&lt;/li&gt;&lt;li&gt;Pengguna menekan “Lanjut”.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;4a) Belum ada template pada tab: sistem menampilkan pesan kosong.&lt;br/&gt;6a) Belum memilih desain: tombol “Lanjut” terkunci.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Template terpilih tersimpan pada sesi baru.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna tetap di halaman template.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="420" width="620" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-3" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-02 Mengambil Foto&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengambil Foto&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna mengisi seluruh slot foto sesuai template yang dipilih.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Template sudah dipilih dan sesi aktif.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna memilih sumber foto.&lt;/li&gt;&lt;li&gt;Pengguna mengambil/mengunggah foto hingga seluruh slot terisi.&lt;/li&gt;&lt;li&gt;Sistem menyusun photostrip dari foto-foto tersebut.&lt;/li&gt;&lt;li&gt;Sistem menampilkan hasil untuk ditinjau.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;1a) Kamera tidak terdeteksi: sistem menampilkan pesan error dan tombol coba lagi.&lt;br/&gt;2a) File galeri tidak valid/melebihi 15MB: sistem menolak dengan pesan jelas.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Seluruh slot terisi dan photostrip tersusun.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Slot tidak terisi penuh, photostrip tidak tersusun.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="700" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-4" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-03 Mengambil Foto dengan Kamera&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengambil Foto dengan Kamera&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna mengambil foto secara langsung dari kamera dengan countdown.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Kamera/webcam tersedia dan diizinkan oleh browser.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna memilih device kamera dan durasi countdown (3/5 detik).&lt;/li&gt;&lt;li&gt;Pengguna menekan “Ambil gambar”.&lt;/li&gt;&lt;li&gt;Sistem menampilkan countdown per slot.&lt;/li&gt;&lt;li&gt;Sistem menangkap frame dan mengirimkannya ke backend.&lt;/li&gt;&lt;li&gt;Sistem menandai slot terisi dan melanjutkan ke slot berikutnya.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Kamera terputus di tengah sesi: sistem menampilkan notifikasi dan meminta memilih ulang device.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Frame tersimpan di backend dan slot bertambah.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Slot kosong, pengguna dapat mencoba lagi.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="400" width="620" x="40" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-5" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-04 Mengunggah Foto dari Galeri&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengunggah Foto dari Galeri&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna mengunggah file gambar lokal untuk mengisi slot foto.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Sesi aktif dengan jalur sumber Galeri.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna memilih/menarik file gambar (JPG/PNG/WebP, maks 15MB).&lt;/li&gt;&lt;li&gt;Sistem memvalidasi tipe dan ukuran file.&lt;/li&gt;&lt;li&gt;Sistem menyimpan foto dan menandai slot terisi.&lt;/li&gt;&lt;li&gt;Setelah slot terakhir terisi, sistem menyusun photostrip.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) File bukan gambar atau rusak: sistem menolak dengan pesan jelas.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Foto tersimpan pada slot terkait.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;File ditolak, slot tetap kosong.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="700" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-6" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-05 Menyusun Photostrip&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Menyusun Photostrip&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Sistem menyusun foto-foto menjadi satu photostrip berframe template.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Seluruh slot terisi.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Sistem memvalidasi jumlah foto sesuai slot template.&lt;/li&gt;&lt;li&gt;Sistem me-resize tiap foto ke area slot (fit: cover).&lt;/li&gt;&lt;li&gt;Sistem menempelkan frame PNG di atas foto.&lt;/li&gt;&lt;li&gt;Sistem menyimpan hasil final dan menandai sesi selesai.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;1a) Jumlah foto tidak sesuai: composite ditolak.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;File photostrip final tersimpan di server.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Sesi tetap in_progress, pengguna dapat memperbaiki.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="40" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-7" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-06 Meninjau Hasil Photostrip&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Meninjau Hasil Photostrip&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna melihat hasil photostrip final sebelum dibagikan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Photostrip sudah tersusun.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Sistem menampilkan preview photostrip.&lt;/li&gt;&lt;li&gt;Pengguna meninjau hasil.&lt;/li&gt;&lt;li&gt;Pengguna memilih tindakan lanjutan (ambil ulang, hias, kirim, unduh, selesai).&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna melanjutkan ke tindakan pilihan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="340" width="620" x="700" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-8" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-07 Mengambil Ulang Foto&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengambil Ulang Foto&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna mengulang sesi capture dengan template yang sama.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna berada di halaman review.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna menekan “Ambil ulang”.&lt;/li&gt;&lt;li&gt;Sistem membuat sesi baru dengan template dan sumber yang sama.&lt;/li&gt;&lt;li&gt;Sistem mengarahkan pengguna kembali ke halaman preview.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Sesi baru aktif, sesi lama tetap tersimpan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="340" width="620" x="40" y="1820" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-9" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-08 Menghias dengan Stiker/Emoji&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Menghias dengan Stiker/Emoji&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna menambahkan stiker/emoji pada photostrip hasil.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Photostrip final sudah ada.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna membuka halaman dekorasi.&lt;/li&gt;&lt;li&gt;Pengguna memilih stiker/emoji dan mengatur posisi, ukuran, dan rotasi.&lt;/li&gt;&lt;li&gt;Pengguna menekan “Terapkan”.&lt;/li&gt;&lt;li&gt;Sistem melakukan composite ulang dari foto asli beserta dekorasi.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;4a) Pengguna membatalkan: dekorasi tidak disimpan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Photostrip final diperbarui dengan dekorasi.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Photostrip final tidak berubah.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="700" y="1820" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-10" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-09 Mengirim ke WhatsApp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengirim ke WhatsApp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna mengirim photostrip ke nomor WhatsApp tujuan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Akun WhatsApp pengirim sudah terhubung di server.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna membuka modal kirim WhatsApp.&lt;/li&gt;&lt;li&gt;Pengguna mengisi nomor tujuan.&lt;/li&gt;&lt;li&gt;Sistem menormalkan nomor (08xx/+62xx/8xx → 62xx).&lt;/li&gt;&lt;li&gt;Sistem mengirim gambar + caption via akun pengirim.&lt;/li&gt;&lt;li&gt;Sistem menampilkan status terkirim.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Nomor tidak valid: sistem menolak dengan pesan.&lt;br/&gt;4a) Pengiriman gagal: sistem menampilkan badge gagal, pengguna dapat mengirim ulang.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Gambar terkirim ke nomor tujuan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;File tetap aman di server, tidak ada yang terkirim.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="400" width="620" x="40" y="2240" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-11" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-10 Mengunduh Hasil&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengunduh Hasil&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna mengunduh file photostrip final lewat browser.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Photostrip final sudah ada.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna menekan “Download Hasil”.&lt;/li&gt;&lt;li&gt;Sistem menyiapkan file dari server.&lt;/li&gt;&lt;li&gt;Browser mengunduh file.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Unduhan gagal: sistem menampilkan pesan error dan pengguna dapat mencoba lagi.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;File tersimpan di perangkat pengguna.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Tidak ada file terunduh.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="340" width="620" x="700" y="2240" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-12" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;UC-11 Menghubungkan Akun WhatsApp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Menghubungkan Akun WhatsApp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengguna menautkan akun WhatsApp pengirim lewat scan QR di server.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Backend berjalan dan sesi WA belum terhubung.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Pengguna membuka halaman /whatsapp.&lt;/li&gt;&lt;li&gt;Sistem menerbitkan QR.&lt;/li&gt;&lt;li&gt;Pengguna memindai QR dari HP (Perangkat Tertaut).&lt;/li&gt;&lt;li&gt;Sistem menyimpan kredensial dan menandai terhubung.&lt;/li&gt;&lt;li&gt;Sistem mengembalikan pengguna ke halaman sebelumnya.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;3a) QR kedaluwarsa: pengguna menekan “Refresh QR” (cooldown 10 detik).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Akun terhubung; boot berikutnya auto-reconnect.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Akun belum terhubung, kirim WhatsApp ditolak.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="40" y="2680" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-13" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Melihat Daftar Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Melihat Daftar Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin melihat seluruh template photostrip, baik aktif maupun nonaktif.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin membuka menu Template.&lt;/li&gt;&lt;li&gt;Sistem menampilkan daftar template berisi pratinjau frame, nama, layout, jumlah slot, dan status aktif/nonaktif.&lt;/li&gt;&lt;li&gt;Admin dapat memfilter berdasarkan layout (1×3, 1×4, 2×2).&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Belum ada template: sistem menampilkan pesan daftar kosong.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Daftar template tampil.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Sistem menampilkan pesan gagal memuat data.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="700" y="2680" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-14" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Menambah Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Menambah Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin menambahkan template baru dengan mengunggah frame PNG dan mengisi koordinat slot foto.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin membuka menu Template dan memilih “Tambah Template”.&lt;/li&gt;&lt;li&gt;Sistem menampilkan form.&lt;/li&gt;&lt;li&gt;Admin mengisi nama, slug, tipe layout, dan jumlah slot.&lt;/li&gt;&lt;li&gt;Admin mengunggah frame PNG (include: Mengunggah Frame PNG).&lt;/li&gt;&lt;li&gt;Sistem membaca dimensi PNG dan mengisi ukuran canvas otomatis.&lt;/li&gt;&lt;li&gt;Admin mengisi koordinat x, y, lebar, tinggi tiap slot (include: Mengisi Koordinat Slot).&lt;/li&gt;&lt;li&gt;Admin mengklik “Simpan”.&lt;/li&gt;&lt;li&gt;Sistem memvalidasi data.&lt;/li&gt;&lt;li&gt;Sistem menyimpan file PNG dan data template dengan status aktif.&lt;/li&gt;&lt;li&gt;Sistem menampilkan notifikasi berhasil.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;4a) File bukan PNG atau rusak: sistem menolak dengan pesan error, kembali ke langkah 4.&lt;br/&gt;8a) Slug sudah dipakai: error, kembali ke langkah 3.&lt;br/&gt;8b) Jumlah koordinat tidak sama dengan jumlah slot: error, kembali ke langkah 6.&lt;br/&gt;8c) Slot di luar batas canvas: error pada slot terkait, kembali ke langkah 6.&lt;br/&gt;8d) Kombinasi layout dan jumlah slot tidak didukung: error, kembali ke langkah 3.&lt;br/&gt;*a) Admin membatalkan kapan saja: tidak ada yang disimpan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Template tersimpan, aktif, dan tampil di layar pemilihan template pengguna sesuai tab layoutnya.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Tidak ada data atau file yang tersimpan.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="560" width="620" x="40" y="3100" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-15" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Mengunggah Frame PNG&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengunggah Frame PNG&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin mengunggah file PNG frame template (bagian dari Menambah Template).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Form template sedang terbuka.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin memilih file PNG.&lt;/li&gt;&lt;li&gt;Sistem memeriksa tipe dan keutuhan file.&lt;/li&gt;&lt;li&gt;Sistem membaca dimensi (lebar × tinggi).&lt;/li&gt;&lt;li&gt;Sistem mengisi ukuran canvas otomatis.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Bukan PNG atau rusak: sistem menolak dan meminta file lain.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;File terpilih dan ukuran canvas terisi.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Tidak ada file yang dipilih.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="360" width="620" x="700" y="3100" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-16" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Mengisi Koordinat Slot&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengisi Koordinat Slot&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin mengisi posisi dan ukuran area foto (dalam piksel) untuk setiap slot, sesuai lubang transparan pada frame PNG.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Jumlah slot sudah diisi dan frame PNG sudah diunggah.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Sistem menampilkan satu baris input per slot.&lt;/li&gt;&lt;li&gt;Admin mengisi x, y, lebar, tinggi tiap slot (relatif terhadap kiri-atas canvas).&lt;/li&gt;&lt;li&gt;Sistem menerima isian.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Nilai bukan angka atau negatif: sistem menandai input tidak valid.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Koordinat seluruh slot terisi.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Koordinat belum lengkap, template tidak dapat disimpan.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="40" y="3700" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-17" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Mengubah Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengubah Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin mengubah data template yang sudah ada (nama, slug, layout, jumlah slot, frame PNG, koordinat slot).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login, template sudah ada.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin memilih template dari daftar dan mengklik “Ubah”.&lt;/li&gt;&lt;li&gt;Sistem menampilkan form berisi data saat ini.&lt;/li&gt;&lt;li&gt;Admin mengubah data yang diperlukan.&lt;/li&gt;&lt;li&gt;Admin mengklik “Simpan”.&lt;/li&gt;&lt;li&gt;Sistem memvalidasi data dengan aturan yang sama seperti Menambah Template.&lt;/li&gt;&lt;li&gt;Sistem menyimpan perubahan.&lt;/li&gt;&lt;li&gt;Sistem menampilkan notifikasi berhasil.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;5a) Validasi gagal: sistem menampilkan error, kembali ke langkah 3.&lt;br/&gt;*a) Admin membatalkan: tidak ada perubahan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Template diperbarui. Hasil final sesi lama tidak ikut berubah karena sudah tersimpan sebagai file.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Data template lama tetap utuh.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="420" width="620" x="700" y="3700" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-18" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Menonaktifkan/Mengaktifkan Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Menonaktifkan/Mengaktifkan Template&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin menyembunyikan atau menampilkan kembali template di layar pengguna (soft delete lewat is_active).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login, template sudah ada.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin memilih template dan mengklik tombol nonaktifkan atau aktifkan.&lt;/li&gt;&lt;li&gt;Sistem meminta konfirmasi.&lt;/li&gt;&lt;li&gt;Admin mengonfirmasi.&lt;/li&gt;&lt;li&gt;Sistem mengubah status is_active.&lt;/li&gt;&lt;li&gt;Sistem menampilkan status terbaru.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;3a) Admin membatalkan: status tidak berubah.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Template nonaktif tidak muncul di layar pengguna. Sesi lama yang merujuk template tersebut tetap aman.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Status tidak berubah.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="40" y="4160" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-19" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Melihat Riwayat Sesi&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Melihat Riwayat Sesi&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin melihat daftar sesi photobooth yang pernah berlangsung (read-only).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin membuka menu Riwayat Sesi.&lt;/li&gt;&lt;li&gt;Sistem menampilkan daftar sesi berisi thumbnail hasil, tanggal, template, sumber (kamera/galeri), dan status.&lt;/li&gt;&lt;li&gt;Admin dapat menelusuri daftar (urut terbaru).&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) Belum ada sesi: pesan daftar kosong.&lt;br/&gt;2b) File foto sudah dihapus oleh Scheduler: baris tetap tampil dengan keterangan “Foto sudah dihapus” tanpa thumbnail.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Riwayat tampil, tidak ada data yang berubah.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pesan gagal memuat data.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="400" width="620" x="700" y="4160" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-20" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Mengunduh Ulang Hasil&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengunduh Ulang Hasil&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin mengunduh file photostrip final dari sebuah sesi (extend dari Melihat Riwayat Sesi).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin berada di Riwayat Sesi dan file final sesi masih ada.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin mengklik “Unduh” pada sebuah sesi.&lt;/li&gt;&lt;li&gt;Sistem mengambil file final.&lt;/li&gt;&lt;li&gt;Browser mengunduh file.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;2a) File sudah dihapus oleh Scheduler: sistem menampilkan pesan bahwa file tidak tersedia lagi.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;File tersimpan di perangkat admin.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pesan error, tidak ada file terunduh.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="360" width="620" x="40" y="4600" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-21" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Mengatur Caption WhatsApp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengatur Caption WhatsApp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin mengubah teks caption yang dikirim bersama gambar ke WhatsApp pengguna.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin membuka menu Pengaturan.&lt;/li&gt;&lt;li&gt;Sistem menampilkan caption saat ini (awal: “Hai, ini hasil photonya. Terima kasih sudah mencoba!”).&lt;/li&gt;&lt;li&gt;Admin mengubah caption.&lt;/li&gt;&lt;li&gt;Admin mengklik “Simpan”.&lt;/li&gt;&lt;li&gt;Sistem memvalidasi.&lt;/li&gt;&lt;li&gt;Sistem menyimpan caption.&lt;/li&gt;&lt;li&gt;Sistem menampilkan notifikasi berhasil.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;5a) Caption kosong atau melebihi batas panjang: sistem menampilkan error, kembali ke langkah 3.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pengiriman WhatsApp berikutnya memakai caption baru.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Caption lama tetap dipakai.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="400" width="620" x="700" y="4600" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-22" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Mengatur Masa Simpan Sesi&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Mengatur Masa Simpan Sesi&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin menentukan berapa hari file foto disimpan sebelum dihapus otomatis.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Admin sudah login.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Admin membuka menu Pengaturan.&lt;/li&gt;&lt;li&gt;Sistem menampilkan masa simpan saat ini (default 14 hari).&lt;/li&gt;&lt;li&gt;Admin mengubah jumlah hari.&lt;/li&gt;&lt;li&gt;Admin mengklik “Simpan”.&lt;/li&gt;&lt;li&gt;Sistem memvalidasi.&lt;/li&gt;&lt;li&gt;Sistem menyimpan nilai.&lt;/li&gt;&lt;li&gt;Sistem menampilkan notifikasi berhasil.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;5a) Nilai bukan bilangan bulat atau kurang dari 1: error, kembali ke langkah 3.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Job berikutnya memakai nilai baru.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nilai lama tetap dipakai.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="380" width="620" x="40" y="5040" as="geometry" />
+        </mxCell>
+        <mxCell id="desc-23" parent="1" vertex="1" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background-color:#1A7F9C;color:#FFFFFF;font-weight:bold;font-size:13px;padding:6px;border:1px solid #CCCCCC;&quot;&gt;Menghapus File Foto Kedaluwarsa&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Menghapus File Foto Kedaluwarsa&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Aktor&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Scheduler&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Deskripsi&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Job terjadwal harian menghapus file foto di storage untuk sesi yang lebih tua dari masa simpan. Data sesi di database tetap dipertahankan sebagai riwayat.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Prasyarat&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Masa simpan (N hari) tersedia di pengaturan.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Utama&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;&lt;ol&gt;&lt;li&gt;Scheduler memicu job harian.&lt;/li&gt;&lt;li&gt;Sistem membaca masa simpan.&lt;/li&gt;&lt;li&gt;Sistem mencari sesi lebih tua dari N hari yang filenya belum dihapus.&lt;/li&gt;&lt;li&gt;Untuk setiap sesi, sistem menghapus file foto (raw, lokal, final).&lt;/li&gt;&lt;li&gt;Sistem menandai file sesi sudah dihapus.&lt;/li&gt;&lt;li&gt;Sistem mencatat jumlah sesi yang diproses.&lt;/li&gt;&lt;/ol&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Alur Alternatif&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;3a) Tidak ada sesi kedaluwarsa: job selesai tanpa perubahan.&lt;br/&gt;4a) Penghapusan file gagal: sistem mencatat error dan lanjut ke sesi berikutnya tanpa menghentikan job.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (berhasil)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;File foto sesi kedaluwarsa hilang dari storage, baris sesi tetap ada.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background-color:#EDE9FE;font-weight:bold;width:130px;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Pascakondisi (gagal)&lt;/td&gt;&lt;td style=&quot;padding:4px 6px;border:1px solid #CCCCCC;vertical-align:top;&quot;&gt;Sesi yang gagal diproses akan dicoba lagi pada job berikutnya.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;">
+          <mxGeometry height="440" width="620" x="700" y="5040" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

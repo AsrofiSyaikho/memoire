@@ -55,12 +55,29 @@ export function initSchema() {
     );
   `);
 
+  // [ADMIN] Akun admin dibuat lewat DB (tanpa UI pendaftaran) — lihat
+  // docs/PRD.md "Fitur Panel Admin". Seed admin default hanya kalau tabel kosong.
+  db.run(`
+    CREATE TABLE IF NOT EXISTS admins (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      username      TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+
   // [REWRITE] Hapus tabel FRAMES
   db.run(`DROP TABLE IF EXISTS frames;`);
 
   // Migrasi kolom lama (jika user punya DB lawas)
   migrateRemoveBorderColumn();
   migrateAddWaMessageIdColumn();
+  migrateAddTemplateIsActiveColumn();
+  migrateAddSessionFilesDeletedAtColumn();
+  migrateAddSessionWaSentAtColumn();
+  migrateAddPhotoDeletedAtColumn();
+  seedAdmin();
+  seedSettings();
   seedTemplates();
 }
 
@@ -85,6 +102,76 @@ function migrateAddWaMessageIdColumn() {
     console.log("[migration] kolom sessions.wa_message_id ditambahkan");
   } catch {
     // Kolom sudah ada (DB yang lebih baru). Abaikan error.
+  }
+}
+
+// [ADMIN] Kolom is_active — soft delete template (hapus = sembunyikan dari
+// layar pengguna; riwayat sesi yang merujuk template tetap aman).
+function migrateAddTemplateIsActiveColumn() {
+  try {
+    db.run(`ALTER TABLE templates ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1;`);
+    console.log("[migration] kolom templates.is_active ditambahkan");
+  } catch {
+    // Kolom sudah ada (DB yang lebih baru). Abaikan error.
+  }
+}
+
+// [ADMIN] Penanda file foto sesi sudah dihapus cron harian. NULL = file masih
+// ada. Baris sesi TIDAK pernah dihapus — riwayat tetap tampil di panel admin
+// dengan keterangan "Foto sudah dihapus".
+function migrateAddSessionFilesDeletedAtColumn() {
+  try {
+    db.run(`ALTER TABLE sessions ADD COLUMN files_deleted_at TEXT;`);
+    console.log("[migration] kolom sessions.files_deleted_at ditambahkan");
+  } catch {
+    // Kolom sudah ada. Abaikan error.
+  }
+}
+
+// [ADMIN] Waktu terakhir sesi terkirim ke WhatsApp (untuk riwayat admin).
+function migrateAddSessionWaSentAtColumn() {
+  try {
+    db.run(`ALTER TABLE sessions ADD COLUMN wa_sent_at TEXT;`);
+    console.log("[migration] kolom sessions.wa_sent_at ditambahkan");
+  } catch {
+    // Kolom sudah ada. Abaikan error.
+  }
+}
+
+// [ADMIN] Penanda file foto individual sudah dihapus cron (tabel photos).
+function migrateAddPhotoDeletedAtColumn() {
+  try {
+    db.run(`ALTER TABLE photos ADD COLUMN deleted_at TEXT;`);
+    console.log("[migration] kolom photos.deleted_at ditambahkan");
+  } catch {
+    // Kolom sudah ada. Abaikan error.
+  }
+}
+
+// [ADMIN] Akun admin default (admin / admin123) hanya kalau tabel kosong.
+// Ganti password segera di produksi — hash bcrypt+salt via Bun.password.
+function seedAdmin() {
+  const count = db.query("SELECT COUNT(*) as c FROM admins").get() as { c: number };
+  if (count.c > 0) return;
+  const passwordHash = Bun.password.hashSync("admin123");
+  db.prepare("INSERT INTO admins (username, password_hash) VALUES ($username, $password_hash)").run({
+    $username: "admin",
+    $password_hash: passwordHash,
+  });
+  console.log("[admin] akun default dibuat: admin / admin123 (segera ganti password)");
+}
+
+// [ADMIN] Nilai awal pengaturan: caption WA & masa simpan file foto (hari).
+function seedSettings() {
+  const defaults: Array<[string, string]> = [
+    ["wa_caption", "Hai, ini hasil photonya. Terima kasih sudah mencoba!"],
+    ["session_retention_days", "14"],
+  ];
+  const insert = db.prepare(
+    "INSERT OR IGNORE INTO settings (key, value) VALUES ($key, $value)"
+  );
+  for (const [key, value] of defaults) {
+    insert.run({ $key: key, $value: value });
   }
 }
 

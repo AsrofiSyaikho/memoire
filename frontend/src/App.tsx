@@ -22,6 +22,12 @@ import ReviewPage from "./pages/ReviewPage";
 import DecoratePage from "./pages/DecoratePage";
 import DonePage from "./pages/DonePage";
 import WhatsappSetupPage from "./pages/WhatsappSetupPage";
+// [ADMIN] Panel admin — layout dengan guard sesi + 4 halaman.
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminLoginPage from "./pages/admin/AdminLoginPage";
+import AdminTemplatesPage from "./pages/admin/AdminTemplatesPage";
+import AdminSessionsPage from "./pages/admin/AdminSessionsPage";
+import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
 
 function App() {
   return (
@@ -35,6 +41,15 @@ function App() {
       <Route path="/done" element={<DonePage />} />
       {/* [W1] Setup WhatsApp — halaman server, scan QR sekali saja */}
       <Route path="/whatsapp" element={<WhatsappSetupPage />} />
+
+      {/* [ADMIN] Panel admin — di luar layout pengguna; tanpa AmbientShapes */}
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminTemplatesPage />} />
+        <Route path="templates" element={<AdminTemplatesPage />} />
+        <Route path="sessions" element={<AdminSessionsPage />} />
+        <Route path="settings" element={<AdminSettingsPage />} />
+      </Route>
     </Routes>
   );
 }
